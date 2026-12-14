@@ -1218,6 +1218,312 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Entrenamiento libre'**
   String get freeWorkout;
+
+  /// No description provided for @nutritionTabToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get nutritionTabToday;
+
+  /// No description provided for @nutritionTabPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi plan'**
+  String get nutritionTabPlan;
+
+  /// No description provided for @today.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayer'**
+  String get yesterday;
+
+  /// No description provided for @previousDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Día anterior'**
+  String get previousDay;
+
+  /// No description provided for @nextDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Día siguiente'**
+  String get nextDay;
+
+  /// No description provided for @mealBreakfast.
+  ///
+  /// In es, this message translates to:
+  /// **'Desayuno'**
+  String get mealBreakfast;
+
+  /// No description provided for @mealLunch.
+  ///
+  /// In es, this message translates to:
+  /// **'Almuerzo'**
+  String get mealLunch;
+
+  /// No description provided for @mealDinner.
+  ///
+  /// In es, this message translates to:
+  /// **'Cena'**
+  String get mealDinner;
+
+  /// No description provided for @mealSnack.
+  ///
+  /// In es, this message translates to:
+  /// **'Merienda'**
+  String get mealSnack;
+
+  /// No description provided for @foodCategoryArepas.
+  ///
+  /// In es, this message translates to:
+  /// **'Arepas, cachapas y frituras'**
+  String get foodCategoryArepas;
+
+  /// No description provided for @foodCategoryDishes.
+  ///
+  /// In es, this message translates to:
+  /// **'Platos'**
+  String get foodCategoryDishes;
+
+  /// No description provided for @foodCategoryProteins.
+  ///
+  /// In es, this message translates to:
+  /// **'Carnes y proteínas'**
+  String get foodCategoryProteins;
+
+  /// No description provided for @foodCategorySides.
+  ///
+  /// In es, this message translates to:
+  /// **'Contornos'**
+  String get foodCategorySides;
+
+  /// No description provided for @foodCategoryDairyEggs.
+  ///
+  /// In es, this message translates to:
+  /// **'Huevos y lácteos'**
+  String get foodCategoryDairyEggs;
+
+  /// No description provided for @foodCategoryBreads.
+  ///
+  /// In es, this message translates to:
+  /// **'Panes y desayunos'**
+  String get foodCategoryBreads;
+
+  /// No description provided for @foodCategoryFruits.
+  ///
+  /// In es, this message translates to:
+  /// **'Frutas'**
+  String get foodCategoryFruits;
+
+  /// No description provided for @foodCategorySweets.
+  ///
+  /// In es, this message translates to:
+  /// **'Dulces'**
+  String get foodCategorySweets;
+
+  /// No description provided for @foodCategoryDrinks.
+  ///
+  /// In es, this message translates to:
+  /// **'Bebidas'**
+  String get foodCategoryDrinks;
+
+  /// No description provided for @foodCategoryOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis comidas'**
+  String get foodCategoryOther;
+
+  /// No description provided for @addFood.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar comida'**
+  String get addFood;
+
+  /// No description provided for @searchFood.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar comida (arepa, pabellón…)'**
+  String get searchFood;
+
+  /// No description provided for @noFoodFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontramos esa comida.'**
+  String get noFoodFound;
+
+  /// No description provided for @createFoodNamed.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear «{name}»'**
+  String createFoodNamed(Object name);
+
+  /// No description provided for @createFood.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear comida'**
+  String get createFood;
+
+  /// No description provided for @approxValuesNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Valores aproximados por porción típica: cada receta casera es distinta.'**
+  String get approxValuesNote;
+
+  /// No description provided for @kcalValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{kcal} kcal'**
+  String kcalValue(String kcal);
+
+  /// No description provided for @kcalOfTarget.
+  ///
+  /// In es, this message translates to:
+  /// **'{eaten} de {target} kcal'**
+  String kcalOfTarget(String eaten, String target);
+
+  /// No description provided for @kcalLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Te quedan {kcal} kcal'**
+  String kcalLeft(String kcal);
+
+  /// No description provided for @kcalOver.
+  ///
+  /// In es, this message translates to:
+  /// **'Te pasaste por {kcal} kcal'**
+  String kcalOver(String kcal);
+
+  /// No description provided for @eatenToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Comido: {kcal} kcal'**
+  String eatenToday(String kcal);
+
+  /// No description provided for @noPlanForTargets.
+  ///
+  /// In es, this message translates to:
+  /// **'Crea tu plan en «Mi plan» para ver cuánto te toca comer.'**
+  String get noPlanForTargets;
+
+  /// No description provided for @gramsOfTarget.
+  ///
+  /// In es, this message translates to:
+  /// **'{eaten} / {target} g'**
+  String gramsOfTarget(int eaten, int target);
+
+  /// No description provided for @diaryEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no has anotado comida este día.'**
+  String get diaryEmpty;
+
+  /// No description provided for @servingsOf.
+  ///
+  /// In es, this message translates to:
+  /// **'{servings} × {serving}'**
+  String servingsOf(String servings, String serving);
+
+  /// No description provided for @servingsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Porciones'**
+  String get servingsLabel;
+
+  /// No description provided for @approxGrams.
+  ///
+  /// In es, this message translates to:
+  /// **'≈ {grams} g'**
+  String approxGrams(String grams);
+
+  /// No description provided for @mealLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Comida'**
+  String get mealLabel;
+
+  /// No description provided for @macrosShort.
+  ///
+  /// In es, this message translates to:
+  /// **'P {protein} g · C {carbs} g · G {fat} g'**
+  String macrosShort(int protein, int carbs, int fat);
+
+  /// No description provided for @foodAdded.
+  ///
+  /// In es, this message translates to:
+  /// **'Anotado: {name}'**
+  String foodAdded(Object name);
+
+  /// No description provided for @foodDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Comida borrada'**
+  String get foodDeleted;
+
+  /// No description provided for @newFoodTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva comida'**
+  String get newFoodTitle;
+
+  /// No description provided for @foodNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get foodNameLabel;
+
+  /// No description provided for @servingNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Porción'**
+  String get servingNameLabel;
+
+  /// No description provided for @servingNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej.: 1 empanada, 1 plato, 1 vaso'**
+  String get servingNameHint;
+
+  /// No description provided for @servingGramsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Gramos por porción (opcional)'**
+  String get servingGramsLabel;
+
+  /// No description provided for @kcalPerServingLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Calorías por porción'**
+  String get kcalPerServingLabel;
+
+  /// No description provided for @proteinGLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Proteína (g)'**
+  String get proteinGLabel;
+
+  /// No description provided for @carbsGLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Carbohidratos (g)'**
+  String get carbsGLabel;
+
+  /// No description provided for @fatGLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Grasa (g)'**
+  String get fatGLabel;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Este campo es obligatorio'**
+  String get fieldRequired;
 }
 
 class _AppLocalizationsDelegate

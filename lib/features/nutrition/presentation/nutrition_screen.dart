@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/utils/number_format.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../food/presentation/food_diary_view.dart';
 import '../data/profile_repository.dart';
 import 'nutrition_providers.dart';
 import 'profile_questionnaire_screen.dart';
@@ -10,7 +11,8 @@ import 'widgets/nutrition_tips.dart';
 import 'widgets/plan_card.dart';
 import 'widgets/weight_dialog.dart';
 
-/// The user's nutrition plan: calories, macros, weight and tips.
+/// Two tabs: «Hoy» (food diary, opened first because it is used every day)
+/// and «Mi plan» (calories, macros, weight and tips).
 class NutritionScreen extends ConsumerWidget {
   const NutritionScreen({super.key});
 
@@ -20,26 +22,40 @@ class NutritionScreen extends ConsumerWidget {
     final profile = ref.watch(profileProvider);
     final snapshot = profile.value;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.navNutrition),
-        actions: [
-          if (snapshot != null)
-            IconButton(
-              tooltip: l10n.edit,
-              icon: const Icon(Icons.edit),
-              onPressed: () => _openQuestionnaire(context, snapshot),
-            ),
-        ],
-      ),
-      body: switch (profile) {
-        AsyncData(value: null) => _CreatePlan(
-          onPressed: () => _openQuestionnaire(context, null),
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.navNutrition),
+          actions: [
+            if (snapshot != null)
+              IconButton(
+                tooltip: l10n.edit,
+                icon: const Icon(Icons.edit),
+                onPressed: () => _openQuestionnaire(context, snapshot),
+              ),
+          ],
+          bottom: TabBar(
+            tabs: [
+              Tab(text: l10n.nutritionTabToday),
+              Tab(text: l10n.nutritionTabPlan),
+            ],
+          ),
         ),
-        AsyncData(:final value?) => _buildPlan(context, ref, value),
-        AsyncError() => Center(child: Text(l10n.genericError)),
-        _ => const Center(child: CircularProgressIndicator()),
-      },
+        body: TabBarView(
+          children: [
+            const FoodDiaryView(),
+            switch (profile) {
+              AsyncData(value: null) => _CreatePlan(
+                onPressed: () => _openQuestionnaire(context, null),
+              ),
+              AsyncData(:final value?) => _buildPlan(context, ref, value),
+              AsyncError() => Center(child: Text(l10n.genericError)),
+              _ => const Center(child: CircularProgressIndicator()),
+            },
+          ],
+        ),
+      ),
     );
   }
 

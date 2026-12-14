@@ -23,6 +23,9 @@ void main() {
       workouts: FakeWorkoutRepository(),
       profile: profile,
     );
+    // The diary («Hoy») opens first; these tests are about the plan.
+    await tester.tap(find.text('Mi plan'));
+    await settle(tester);
     return profile;
   }
 

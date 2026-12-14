@@ -5,10 +5,12 @@ import 'package:gym_app/core/theme/app_theme.dart';
 import 'package:gym_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gym_app/features/exercises/data/exercise_repository.dart';
+import 'package:gym_app/features/food/data/food_repository.dart';
 import 'package:gym_app/features/nutrition/data/profile_repository.dart';
 import 'package:gym_app/features/routines/data/routine_repository.dart';
 import 'package:gym_app/features/workouts/data/workout_repository.dart';
 
+import 'fake_food_repository.dart';
 import 'fake_profile_repository.dart';
 import 'fake_routine_repository.dart';
 import 'fake_workout_repository.dart';
@@ -20,6 +22,7 @@ Future<void> pumpApp(
   required FakeWorkoutRepository workouts,
   FakeProfileRepository? profile,
   FakeRoutineRepository? routines,
+  FakeFoodRepository? food,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -32,6 +35,7 @@ Future<void> pumpApp(
         routineRepositoryProvider.overrideWithValue(
           routines ?? FakeRoutineRepository(),
         ),
+        foodRepositoryProvider.overrideWithValue(food ?? FakeFoodRepository()),
       ],
       child: const GymApp(),
     ),
@@ -54,6 +58,7 @@ Future<void> pumpScreen(
   required FakeWorkoutRepository workouts,
   FakeProfileRepository? profile,
   FakeRoutineRepository? routines,
+  FakeFoodRepository? food,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -66,6 +71,7 @@ Future<void> pumpScreen(
         routineRepositoryProvider.overrideWithValue(
           routines ?? FakeRoutineRepository(),
         ),
+        foodRepositoryProvider.overrideWithValue(food ?? FakeFoodRepository()),
       ],
       child: MaterialApp(
         theme: AppTheme.light,

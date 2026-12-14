@@ -665,4 +665,181 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get freeWorkout => 'Entrenamiento libre';
+
+  @override
+  String get nutritionTabToday => 'Hoy';
+
+  @override
+  String get nutritionTabPlan => 'Mi plan';
+
+  @override
+  String get today => 'Hoy';
+
+  @override
+  String get yesterday => 'Ayer';
+
+  @override
+  String get previousDay => 'Día anterior';
+
+  @override
+  String get nextDay => 'Día siguiente';
+
+  @override
+  String get mealBreakfast => 'Desayuno';
+
+  @override
+  String get mealLunch => 'Almuerzo';
+
+  @override
+  String get mealDinner => 'Cena';
+
+  @override
+  String get mealSnack => 'Merienda';
+
+  @override
+  String get foodCategoryArepas => 'Arepas, cachapas y frituras';
+
+  @override
+  String get foodCategoryDishes => 'Platos';
+
+  @override
+  String get foodCategoryProteins => 'Carnes y proteínas';
+
+  @override
+  String get foodCategorySides => 'Contornos';
+
+  @override
+  String get foodCategoryDairyEggs => 'Huevos y lácteos';
+
+  @override
+  String get foodCategoryBreads => 'Panes y desayunos';
+
+  @override
+  String get foodCategoryFruits => 'Frutas';
+
+  @override
+  String get foodCategorySweets => 'Dulces';
+
+  @override
+  String get foodCategoryDrinks => 'Bebidas';
+
+  @override
+  String get foodCategoryOther => 'Mis comidas';
+
+  @override
+  String get addFood => 'Agregar comida';
+
+  @override
+  String get searchFood => 'Buscar comida (arepa, pabellón…)';
+
+  @override
+  String get noFoodFound => 'No encontramos esa comida.';
+
+  @override
+  String createFoodNamed(Object name) {
+    return 'Crear «$name»';
+  }
+
+  @override
+  String get createFood => 'Crear comida';
+
+  @override
+  String get approxValuesNote =>
+      'Valores aproximados por porción típica: cada receta casera es distinta.';
+
+  @override
+  String kcalValue(String kcal) {
+    return '$kcal kcal';
+  }
+
+  @override
+  String kcalOfTarget(String eaten, String target) {
+    return '$eaten de $target kcal';
+  }
+
+  @override
+  String kcalLeft(String kcal) {
+    return 'Te quedan $kcal kcal';
+  }
+
+  @override
+  String kcalOver(String kcal) {
+    return 'Te pasaste por $kcal kcal';
+  }
+
+  @override
+  String eatenToday(String kcal) {
+    return 'Comido: $kcal kcal';
+  }
+
+  @override
+  String get noPlanForTargets =>
+      'Crea tu plan en «Mi plan» para ver cuánto te toca comer.';
+
+  @override
+  String gramsOfTarget(int eaten, int target) {
+    return '$eaten / $target g';
+  }
+
+  @override
+  String get diaryEmpty => 'Todavía no has anotado comida este día.';
+
+  @override
+  String servingsOf(String servings, String serving) {
+    return '$servings × $serving';
+  }
+
+  @override
+  String get servingsLabel => 'Porciones';
+
+  @override
+  String approxGrams(String grams) {
+    return '≈ $grams g';
+  }
+
+  @override
+  String get mealLabel => 'Comida';
+
+  @override
+  String macrosShort(int protein, int carbs, int fat) {
+    return 'P $protein g · C $carbs g · G $fat g';
+  }
+
+  @override
+  String foodAdded(Object name) {
+    return 'Anotado: $name';
+  }
+
+  @override
+  String get foodDeleted => 'Comida borrada';
+
+  @override
+  String get newFoodTitle => 'Nueva comida';
+
+  @override
+  String get foodNameLabel => 'Nombre';
+
+  @override
+  String get servingNameLabel => 'Porción';
+
+  @override
+  String get servingNameHint => 'Ej.: 1 empanada, 1 plato, 1 vaso';
+
+  @override
+  String get servingGramsLabel => 'Gramos por porción (opcional)';
+
+  @override
+  String get kcalPerServingLabel => 'Calorías por porción';
+
+  @override
+  String get proteinGLabel => 'Proteína (g)';
+
+  @override
+  String get carbsGLabel => 'Carbohidratos (g)';
+
+  @override
+  String get fatGLabel => 'Grasa (g)';
+
+  @override
+  String get fieldRequired => 'Este campo es obligatorio';
 }

@@ -325,5 +325,144 @@
     }
   },
   "workoutAlreadyInProgress": "Ya tienes un entrenamiento en curso",
-  "freeWorkout": "Entrenamiento libre"
+  "freeWorkout": "Entrenamiento libre",
+  "nutritionTabToday": "Hoy",
+  "nutritionTabPlan": "Mi plan",
+  "today": "Hoy",
+  "yesterday": "Ayer",
+  "previousDay": "Día anterior",
+  "nextDay": "Día siguiente",
+  "mealBreakfast": "Desayuno",
+  "mealLunch": "Almuerzo",
+  "mealDinner": "Cena",
+  "mealSnack": "Merienda",
+  "foodCategoryArepas": "Arepas, cachapas y frituras",
+  "foodCategoryDishes": "Platos",
+  "foodCategoryProteins": "Carnes y proteínas",
+  "foodCategorySides": "Contornos",
+  "foodCategoryDairyEggs": "Huevos y lácteos",
+  "foodCategoryBreads": "Panes y desayunos",
+  "foodCategoryFruits": "Frutas",
+  "foodCategorySweets": "Dulces",
+  "foodCategoryDrinks": "Bebidas",
+  "foodCategoryOther": "Mis comidas",
+  "addFood": "Agregar comida",
+  "searchFood": "Buscar comida (arepa, pabellón…)",
+  "noFoodFound": "No encontramos esa comida.",
+  "createFoodNamed": "Crear «{name}»",
+  "@createFoodNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "createFood": "Crear comida",
+  "approxValuesNote": "Valores aproximados por porción típica: cada receta casera es distinta.",
+  "kcalValue": "{kcal} kcal",
+  "@kcalValue": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "kcalOfTarget": "{eaten} de {target} kcal",
+  "@kcalOfTarget": {
+    "placeholders": {
+      "eaten": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "kcalLeft": "Te quedan {kcal} kcal",
+  "@kcalLeft": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "kcalOver": "Te pasaste por {kcal} kcal",
+  "@kcalOver": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "eatenToday": "Comido: {kcal} kcal",
+  "@eatenToday": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "noPlanForTargets": "Crea tu plan en «Mi plan» para ver cuánto te toca comer.",
+  "gramsOfTarget": "{eaten} / {target} g",
+  "@gramsOfTarget": {
+    "placeholders": {
+      "eaten": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "diaryEmpty": "Todavía no has anotado comida este día.",
+  "servingsOf": "{servings} × {serving}",
+  "@servingsOf": {
+    "placeholders": {
+      "servings": {
+        "type": "String"
+      },
+      "serving": {
+        "type": "String"
+      }
+    }
+  },
+  "servingsLabel": "Porciones",
+  "approxGrams": "≈ {grams} g",
+  "@approxGrams": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "mealLabel": "Comida",
+  "macrosShort": "P {protein} g · C {carbs} g · G {fat} g",
+  "@macrosShort": {
+    "placeholders": {
+      "protein": {
+        "type": "int"
+      },
+      "carbs": {
+        "type": "int"
+      },
+      "fat": {
+        "type": "int"
+      }
+    }
+  },
+  "foodAdded": "Anotado: {name}",
+  "@foodAdded": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "foodDeleted": "Comida borrada",
+  "newFoodTitle": "Nueva comida",
+  "foodNameLabel": "Nombre",
+  "servingNameLabel": "Porción",
+  "servingNameHint": "Ej.: 1 empanada, 1 plato, 1 vaso",
+  "servingGramsLabel": "Gramos por porción (opcional)",
+  "kcalPerServingLabel": "Calorías por porción",
+  "proteinGLabel": "Proteína (g)",
+  "carbsGLabel": "Carbohidratos (g)",
+  "fatGLabel": "Grasa (g)",
+  "fieldRequired": "Este campo es obligatorio"
 }

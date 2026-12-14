@@ -37,7 +37,9 @@ offline con reglas y datos propios; la IA (cuando haya internet) usa esas piezas
 3. Perfil + cuestionario inicial + calculadora de calorías/macros por objetivo ✅
    (definición, volumen, recomposición/"gordiflaco"; Mifflin-St Jeor)
 4. Generador de rutinas por reglas (objetivo, nivel, días, gym/casa) con el catálogo ✅
-5. Base de comida venezolana + contador de calorías ← *en curso*
+5. Base de comida venezolana + contador de calorías ✅
+
+Siguiente (MVP): gráficas de progreso (peso corporal, volumen/peso por ejercicio) ← *en curso*
 
 **Fase 2 — con internet:** Supabase (cuentas + sync) y chatbot de IA. La clave de la
 API va en una Edge Function, nunca en la app; límite de mensajes por usuario. La IA
@@ -117,7 +119,11 @@ lib/
   cuestionario sirve para editar el perfil (botón ✎ en Nutrición).
 - El plan de nutrición no se guarda: se **deriva** del perfil + último peso
   (`nutritionPlanProvider`), así siempre está actualizado.
-- Pestañas: Inicio, Rutina, Historial, Nutrición.
+- Pestañas: Inicio, Rutina, Historial, Nutrición. Nutrición tiene dos sub-pestañas:
+  **Hoy** (diario de comida, se abre primero) y **Mi plan** (calorías/macros, peso, consejos).
+- Diario: se anota por **porciones** (pasos de ½) y comida (desayuno, almuerzo, merienda,
+  cena; sugerida por la hora). Comidas propias: solo las kcal son obligatorias. En días
+  pasados se guarda a las 12:00 locales. Sin perfil, el diario funciona sin objetivo.
 - **Rutina**: se crea desde el perfil (generador) o eligiendo una prediseñada
   (Principiante, Hipertrofia, En casa sin equipos). Inicio muestra «Hoy te toca» con el
   siguiente día; «Entrenamiento libre» sigue disponible. Al empezar un día, los ejercicios
@@ -214,3 +220,4 @@ lib/
 | 2026-12-14 | Paso 5: navegación, historial, calendario, racha semanal, detalle | Hecho |
 | 2026-12-14 | Paso 6: migración v2, perfil, calculadora, cuestionario, Nutrición | Hecho |
 | 2026-12-14 | Paso 7: migración v3, generador de rutinas, pestaña Rutina, «Hoy te toca» | Hecho |
+| 2026-12-14 | Paso 8: migración v4, catálogo venezolano en código, diario de comida | Hecho |

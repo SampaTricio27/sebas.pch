@@ -97,3 +97,27 @@ extension DayKindLabel on DayKind {
     DayKind.legs => l10n.dayKindLegs,
   };
 }
+
+extension MealLabel on Meal {
+  String label(AppLocalizations l10n) => switch (this) {
+    Meal.breakfast => l10n.mealBreakfast,
+    Meal.lunch => l10n.mealLunch,
+    Meal.dinner => l10n.mealDinner,
+    Meal.snack => l10n.mealSnack,
+  };
+}
+
+extension FoodCategoryLabel on FoodCategory {
+  String label(AppLocalizations l10n) => switch (this) {
+    FoodCategory.arepas => l10n.foodCategoryArepas,
+    FoodCategory.dishes => l10n.foodCategoryDishes,
+    FoodCategory.proteins => l10n.foodCategoryProteins,
+    FoodCategory.sides => l10n.foodCategorySides,
+    FoodCategory.dairyEggs => l10n.foodCategoryDairyEggs,
+    FoodCategory.breads => l10n.foodCategoryBreads,
+    FoodCategory.fruits => l10n.foodCategoryFruits,
+    FoodCategory.sweets => l10n.foodCategorySweets,
+    FoodCategory.drinks => l10n.foodCategoryDrinks,
+    FoodCategory.other => l10n.foodCategoryOther,
+  };
+}
