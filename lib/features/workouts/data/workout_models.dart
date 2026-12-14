@@ -53,3 +53,18 @@ class WorkoutSummary {
 
   Duration get duration => endedAt.difference(startedAt);
 }
+
+/// An exercise to add when a workout starts from a routine day.
+class PlannedWorkoutExercise {
+  const PlannedWorkoutExercise({
+    required this.exerciseId,
+    required this.targetSets,
+    required this.targetRepsMin,
+    required this.targetRepsMax,
+  });
+
+  final String exerciseId;
+  final int targetSets;
+  final int targetRepsMin;
+  final int targetRepsMax;
+}

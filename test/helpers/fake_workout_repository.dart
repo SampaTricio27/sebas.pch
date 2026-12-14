@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:drift/drift.dart' show Value;
+
 import 'package:gym_app/core/database/app_database.dart';
 import 'package:gym_app/core/database/enums.dart';
 import 'package:gym_app/features/exercises/data/exercise_repository.dart';
@@ -95,12 +97,41 @@ class FakeWorkoutRepository implements WorkoutRepository {
     );
   }
 
+  final startedFromRoutine = <String?>[];
+
   @override
-  Future<Workout> startWorkout({String? name}) async {
-    _active ??= newWorkout();
+  Future<Workout> startWorkout({
+    String? name,
+    String? routineDayId,
+    List<PlannedWorkoutExercise> exercises = const [],
+  }) async {
+    if (_active == null) {
+      _active = newWorkout().copyWith(name: Value(name));
+      startedFromRoutine.add(routineDayId);
+      for (final e in exercises) {
+        _entries.add(
+          WorkoutExercise(
+            id: _id('we'),
+            createdAt: _epoch,
+            updatedAt: _epoch,
+            workoutId: _active!.id,
+            exerciseId: e.exerciseId,
+            orderIndex: _entries.length,
+            targetSets: e.targetSets,
+            targetRepsMin: e.targetRepsMin,
+            targetRepsMax: e.targetRepsMax,
+          ),
+        );
+      }
+    }
     _emit();
     return _active!;
   }
+
+  String? lastRoutineDayId;
+
+  @override
+  Stream<String?> watchLastRoutineDayId() => Stream.value(lastRoutineDayId);
 
   @override
   Future<void> finishWorkout(String workoutId) async {

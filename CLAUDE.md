@@ -68,7 +68,7 @@ de bienvenida y luego un inicio con resumen del día y botón al asistente.
 - Enums guardados como texto (`textEnum`): nunca renombrar un valor sin migración.
 - Ejercicios precargados con id estable (`stableId`, UUID v5): la misma clave da el
   mismo id en todos los teléfonos. No cambiar las claves de `default_exercises.dart`.
-- **Migraciones** (versión actual: 2):
+- **Migraciones** (versión actual: 3):
   1. ANTES de tocar tablas, el esquema actual ya debe estar en `drift_schemas/`.
   2. Cambiar tablas, subir `schemaVersion`, `dart run build_runner build`.
   3. `dart run drift_dev make-migrations` → genera `app_database.steps.dart`, la foto
@@ -157,6 +157,20 @@ lib/
   actividad (base por día a día + 0,05 por día de entreno). Objetivo: definición −20 %,
   recomposición −10 %, volumen +10 %. Proteína 2,2/2,0/1,8/1,6 g/kg (peso ajustado si
   IMC > 25). Grasa 25 % (mín. 0,6 g/kg). Mínimo 1500/1200 kcal. Menores: sin déficit.
+
+## Modelo de datos (rutinas, v3)
+- `routines` (name, is_active: solo una activa; las viejas se conservan) → `routine_days`
+  (day_index, name) → `routine_day_exercises` (exercise_id, order_index, sets, reps_min,
+  reps_max, rest_seconds).
+- `workouts.routine_day_id` (nullable): de qué día de rutina salió el entrenamiento.
+- `workout_exercises.target_sets/target_reps_min/target_reps_max` (nullable): objetivo.
+- Generador (`features/routines/domain/routine_generator.dart`), por reglas:
+  1–3 días cuerpo completo A/B/C; 4 torso/pierna; 5 torso/pierna + empuje/tirón/pierna;
+  6 empuje/tirón/pierna ×2. Principiantes máx. 4 días. **En casa siempre cuerpo completo**.
+  Días = patrones de movimiento → ejercicio de gym o de casa (por clave del seed).
+  Reps compuestos: volumen/definición 6–10, recomposición/mantenimiento 8–12, casa 10–20.
+  Definición agrega un ejercicio final de acondicionamiento.
+- Siguiente día = el que sigue al último entrenado de la rutina (`nextDayIndex`).
 
 ## Generación de código
 - Tras cambiar tablas: `dart run build_runner build`.

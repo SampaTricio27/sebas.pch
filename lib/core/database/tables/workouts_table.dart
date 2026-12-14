@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import 'routines_table.dart';
 import 'sync_columns.dart';
 
 /// One gym session. `endedAt == null` means the session is still in progress.
@@ -9,4 +10,11 @@ class Workouts extends Table with SyncColumns {
   DateTimeColumn get startedAt => dateTime()();
   DateTimeColumn get endedAt => dateTime().nullable()();
   TextColumn get notes => text().nullable()();
+
+  /// The routine day this workout came from (null = free workout). Added in v3.
+  TextColumn get routineDayId => text().nullable().references(
+    RoutineDays,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
 }

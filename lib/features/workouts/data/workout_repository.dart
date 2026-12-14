@@ -35,24 +35,66 @@ class WorkoutRepository {
   /// Starts a new workout, or returns the one already in progress.
   ///
   /// Only one workout can be in progress at a time. If the app was closed
-  /// (or the phone died) mid-workout, starting again resumes it.
-  Future<Workout> startWorkout({String? name}) {
+  /// (or the phone died) mid-workout, starting again resumes it (and
+  /// [exercises] are ignored).
+  ///
+  /// From a routine: pass [routineDayId] and the planned [exercises]; they
+  /// are added with their targets so the user only logs the sets.
+  Future<Workout> startWorkout({
+    String? name,
+    String? routineDayId,
+    List<PlannedWorkoutExercise> exercises = const [],
+  }) {
     return _db.transaction(() async {
       final active = await _activeWorkoutQuery().getSingleOrNull();
       if (active != null) return active;
 
       final now = _now();
-      return _db
+      final workout = await _db
           .into(_db.workouts)
           .insertReturning(
             WorkoutsCompanion.insert(
               name: Value(name),
               startedAt: now,
+              routineDayId: Value(routineDayId),
               createdAt: Value(now),
               updatedAt: Value(now),
             ),
           );
+
+      await _db.batch((batch) {
+        batch.insertAll(_db.workoutExercises, [
+          for (final (order, e) in exercises.indexed)
+            WorkoutExercisesCompanion.insert(
+              workoutId: workout.id,
+              exerciseId: e.exerciseId,
+              orderIndex: order,
+              targetSets: Value(e.targetSets),
+              targetRepsMin: Value(e.targetRepsMin),
+              targetRepsMax: Value(e.targetRepsMax),
+              createdAt: Value(now),
+              updatedAt: Value(now),
+            ),
+        ]);
+      });
+      return workout;
     });
+  }
+
+  /// The routine day of the most recent finished workout that came from a
+  /// routine (null if none). Used to suggest the next day.
+  Stream<String?> watchLastRoutineDayId() {
+    return (_db.selectOnly(_db.workouts)
+          ..addColumns([_db.workouts.routineDayId])
+          ..where(
+            _db.workouts.routineDayId.isNotNull() &
+                _db.workouts.endedAt.isNotNull() &
+                _db.workouts.deletedAt.isNull(),
+          )
+          ..orderBy([OrderingTerm.desc(_db.workouts.startedAt)])
+          ..limit(1))
+        .watchSingleOrNull()
+        .map((row) => row?.read(_db.workouts.routineDayId));
   }
 
   /// Marks the workout as finished.

@@ -15,4 +15,9 @@ class WorkoutExercises extends Table with SyncColumns {
       text().references(Exercises, #id, onDelete: KeyAction.restrict)();
   IntColumn get orderIndex => integer()();
   TextColumn get notes => text().nullable()();
+
+  /// Target from the routine ("3 × 8–12"), null for free workouts. Added in v3.
+  IntColumn get targetSets => integer().nullable()();
+  IntColumn get targetRepsMin => integer().nullable()();
+  IntColumn get targetRepsMax => integer().nullable()();
 }

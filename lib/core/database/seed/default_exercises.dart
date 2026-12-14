@@ -158,6 +158,16 @@ const _defaults = <(String, String, MuscleGroup, Equipment)>[
   ('jump_rope', 'Saltar la cuerda', MuscleGroup.cardio, Equipment.other),
 ];
 
+/// Keys of all seeded exercises (used by the routine generator and tests).
+final Set<String> defaultExerciseKeys = {
+  for (final (key, _, _, _) in _defaults) key,
+};
+
+/// Equipment of each seeded exercise, by key.
+final Map<String, Equipment> defaultExerciseEquipment = {
+  for (final (key, _, _, equipment) in _defaults) key: equipment,
+};
+
 /// Ids are stable across devices so syncing never duplicates the catalog.
 String defaultExerciseId(String key) => stableId('exercise/$key');
 

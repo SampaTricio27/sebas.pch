@@ -1,6 +1,6 @@
 // dart format width=80
 // ignore_for_file: unused_local_variable, unused_import
-import 'package:drift/drift.dart';
+import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:gym_app/core/database/app_database.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +9,7 @@ import 'generated/schema.dart';
 
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
+import 'generated/schema_v3.dart' as v3;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -76,6 +77,57 @@ void main() {
       validateItems: (newDb) async {
         expect(await newDb.select(newDb.workouts).get(), expectedWorkouts);
         expect(await newDb.select(newDb.userProfiles).get(), isEmpty);
+      },
+    );
+  });
+
+  test('migration from v2 to v3 keeps workouts and their exercises', () async {
+    const date = '2026-12-01T18:00:00.000Z';
+    // A custom exercise, so the test does not depend on the seed.
+    const oldExercise = v2.ExercisesData(
+      id: 'e1',
+      createdAt: date,
+      updatedAt: date,
+      name: 'Remo en TRX',
+      muscleGroup: 'back',
+      equipment: 'other',
+      isCustom: 1,
+    );
+    const oldWorkout = v2.WorkoutsData(
+      id: 'w1',
+      createdAt: date,
+      updatedAt: date,
+      startedAt: date,
+    );
+    const oldEntry = v2.WorkoutExercisesData(
+      id: 'we1',
+      createdAt: date,
+      updatedAt: date,
+      workoutId: 'w1',
+      exerciseId: 'e1',
+      orderIndex: 0,
+    );
+
+    await verifier.testWithDataIntegrity(
+      oldVersion: 2,
+      newVersion: 3,
+      createOld: v2.DatabaseAtV2.new,
+      createNew: v3.DatabaseAtV3.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) {
+        batch.insert(oldDb.exercises, oldExercise);
+        batch.insert(oldDb.workouts, oldWorkout);
+        batch.insert(oldDb.workoutExercises, oldEntry);
+      },
+      validateItems: (newDb) async {
+        final workout = await newDb.select(newDb.workouts).getSingle();
+        expect(workout.id, 'w1');
+        expect(workout.routineDayId, isNull);
+
+        final entry = await newDb.select(newDb.workoutExercises).getSingle();
+        expect(entry.id, 'we1');
+        expect(entry.targetSets, isNull);
+        expect(await newDb.select(newDb.routines).get(), isEmpty);
       },
     );
   });

@@ -8,6 +8,7 @@ import 'app_database.steps.dart';
 import 'tables/body_weight_entries_table.dart';
 import 'tables/exercise_sets_table.dart';
 import 'tables/exercises_table.dart';
+import 'tables/routines_table.dart';
 import 'tables/workout_exercises_table.dart';
 import 'tables/user_profiles_table.dart';
 import 'tables/workouts_table.dart';
@@ -22,6 +23,9 @@ part 'app_database.g.dart';
     ExerciseSets,
     UserProfiles,
     BodyWeightEntries,
+    Routines,
+    RoutineDays,
+    RoutineDayExercises,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -32,7 +36,7 @@ class AppDatabase extends _$AppDatabase {
   /// `dart run drift_dev make-migrations` and write the new step in
   /// [migration]. Never edit an old step: phones may still need it.
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -46,6 +50,26 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(schema.userProfiles);
         await m.createTable(schema.bodyWeightEntries);
         await m.createIndex(schema.idxBodyWeightMeasuredAt);
+      },
+      from2To3: (m, schema) async {
+        await m.createTable(schema.routines);
+        await m.createTable(schema.routineDays);
+        await m.createTable(schema.routineDayExercises);
+        await m.createIndex(schema.idxRoutineDaysRoutine);
+        await m.createIndex(schema.idxRoutineDayExercisesDay);
+        await m.addColumn(schema.workouts, schema.workouts.routineDayId);
+        await m.addColumn(
+          schema.workoutExercises,
+          schema.workoutExercises.targetSets,
+        );
+        await m.addColumn(
+          schema.workoutExercises,
+          schema.workoutExercises.targetRepsMin,
+        );
+        await m.addColumn(
+          schema.workoutExercises,
+          schema.workoutExercises.targetRepsMax,
+        );
       },
     ),
     beforeOpen: (details) async {
