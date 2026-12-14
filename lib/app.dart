@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
-import 'features/home/presentation/home_screen.dart';
+import 'app_shell.dart';
 import 'l10n/app_localizations.dart';
 
 class GymApp extends StatelessWidget {
@@ -20,7 +20,7 @@ class GymApp extends StatelessWidget {
       locale: const Locale('es'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const HomeScreen(),
+      home: const AppShell(),
     );
   }
 }

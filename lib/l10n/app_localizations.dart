@@ -480,6 +480,144 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Otro'**
   String get equipmentOther;
+
+  /// No description provided for @navHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio'**
+  String get navHome;
+
+  /// No description provided for @navHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial'**
+  String get navHistory;
+
+  /// No description provided for @statThisMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes'**
+  String get statThisMonth;
+
+  /// No description provided for @statStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha'**
+  String get statStreak;
+
+  /// No description provided for @statBestStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'Mejor racha'**
+  String get statBestStreak;
+
+  /// No description provided for @streakHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanas seguidas con al menos un entrenamiento.'**
+  String get streakHint;
+
+  /// No description provided for @weeksCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 semana} other{{count} semanas}}'**
+  String weeksCount(int count);
+
+  /// No description provided for @workoutsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{0 entrenamientos} =1{1 entrenamiento} other{{count} entrenamientos}}'**
+  String workoutsCount(int count);
+
+  /// No description provided for @exercisesCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 ejercicio} other{{count} ejercicios}}'**
+  String exercisesCount(int count);
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has terminado ningún entrenamiento. ¡El primero es el más importante!'**
+  String get historyEmpty;
+
+  /// No description provided for @noWorkoutsThisMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay entrenamientos este mes.'**
+  String get noWorkoutsThisMonth;
+
+  /// No description provided for @noWorkoutsThisDay.
+  ///
+  /// In es, this message translates to:
+  /// **'No entrenaste este día.'**
+  String get noWorkoutsThisDay;
+
+  /// No description provided for @workoutDefaultName.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenamiento'**
+  String get workoutDefaultName;
+
+  /// No description provided for @volumeKg.
+  ///
+  /// In es, this message translates to:
+  /// **'{volume} kg'**
+  String volumeKg(String volume);
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes anterior'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes siguiente'**
+  String get nextMonth;
+
+  /// No description provided for @deleteWorkout.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar entrenamiento'**
+  String get deleteWorkout;
+
+  /// No description provided for @deleteWorkoutConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar entrenamiento?'**
+  String get deleteWorkoutConfirmTitle;
+
+  /// No description provided for @deleteWorkoutConfirmBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borrará de tu historial.'**
+  String get deleteWorkoutConfirmBody;
+
+  /// No description provided for @workoutDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenamiento borrado'**
+  String get workoutDeleted;
+
+  /// No description provided for @durationLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Duración'**
+  String get durationLabel;
+
+  /// No description provided for @volumeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Volumen'**
+  String get volumeLabel;
+
+  /// No description provided for @setsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Series'**
+  String get setsLabel;
 }
 
 class _AppLocalizationsDelegate

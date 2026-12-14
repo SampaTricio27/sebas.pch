@@ -17,4 +17,12 @@ void main() {
   test('never shows negative time', () {
     expect(formatElapsed(const Duration(seconds: -5)), '00:00');
   });
+
+  test('formatDurationShort', () {
+    expect(formatDurationShort(const Duration(minutes: 52)), '52 min');
+    expect(
+      formatDurationShort(const Duration(hours: 1, minutes: 5)),
+      '1 h 05 min',
+    );
+  });
 }

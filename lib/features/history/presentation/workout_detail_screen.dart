@@ -1,0 +1,158 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/l10n/enum_labels.dart';
+import '../../../core/utils/duration_format.dart';
+import '../../../core/utils/number_format.dart';
+import '../../../core/widgets/confirm_dialog.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../workouts/data/workout_models.dart';
+import '../../workouts/data/workout_repository.dart';
+import '../../workouts/presentation/widgets/set_row_layout.dart';
+import 'history_providers.dart';
+import 'widgets/stat_tile.dart';
+
+enum _MenuAction { delete }
+
+/// Read-only view of a past workout.
+class WorkoutDetailScreen extends ConsumerWidget {
+  const WorkoutDetailScreen({super.key, required this.workoutId});
+
+  final String workoutId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final detail = ref.watch(workoutDetailProvider(workoutId)).value;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(detail?.workout.name ?? l10n.workoutDefaultName),
+        actions: [
+          PopupMenuButton<_MenuAction>(
+            onSelected: (_) => _delete(context, ref),
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: _MenuAction.delete,
+                child: Text(l10n.deleteWorkout),
+              ),
+            ],
+          ),
+        ],
+      ),
+      body: detail == null
+          ? const SizedBox.shrink()
+          : _buildBody(context, detail),
+    );
+  }
+
+  Widget _buildBody(BuildContext context, WorkoutDetail detail) {
+    final l10n = AppLocalizations.of(context);
+    final material = MaterialLocalizations.of(context);
+    final theme = Theme.of(context);
+    final workout = detail.workout;
+    final started = workout.startedAt.toLocal();
+    final duration = (workout.endedAt ?? DateTime.now().toUtc()).difference(
+      workout.startedAt,
+    );
+
+    final allSets = [for (final e in detail.exercises) ...e.sets];
+    final volume = allSets
+        .where((s) => !s.isWarmup)
+        .fold<double>(0, (total, s) => total + s.weightKg * s.reps);
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
+      children: [
+        Text(
+          '${material.formatFullDate(started)} · '
+          '${material.formatTimeOfDay(TimeOfDay.fromDateTime(started))}',
+          style: theme.textTheme.titleMedium,
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: StatTile(
+                value: formatDurationShort(duration),
+                label: l10n.durationLabel,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: StatTile(
+                value: '${allSets.length}',
+                label: l10n.setsLabel,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: StatTile(
+                value: l10n.volumeKg(formatThousands(volume)),
+                label: l10n.volumeLabel,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        if (detail.exercises.isEmpty)
+          Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(l10n.noExercisesYet, textAlign: TextAlign.center),
+          ),
+        for (final item in detail.exercises)
+          Card.filled(
+            margin: const EdgeInsets.only(top: 8),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ListTile(
+                    title: Text(item.exercise.name),
+                    subtitle: Text(item.exercise.muscleGroup.label(l10n)),
+                  ),
+                  if (item.sets.isNotEmpty)
+                    SetRowLayout(
+                      number: Text(l10n.setColumn),
+                      weight: Text(l10n.kgColumn),
+                      reps: Text(l10n.repsColumn),
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  for (final set in item.sets)
+                    SetRowLayout(
+                      number: Text(
+                        set.isWarmup ? l10n.warmupShort : '${set.setNumber}',
+                      ),
+                      weight: Text(formatWeight(set.weightKg)),
+                      reps: Text('${set.reps}'),
+                      style: theme.textTheme.titleMedium,
+                    ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Future<void> _delete(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showConfirmDialog(
+      context,
+      title: l10n.deleteWorkoutConfirmTitle,
+      body: l10n.deleteWorkoutConfirmBody,
+      confirmLabel: l10n.delete,
+    );
+    if (!confirmed || !context.mounted) return;
+
+    // Soft delete, same as discarding: it disappears but can be synced.
+    await ref.read(workoutRepositoryProvider).discardWorkout(workoutId);
+    if (!context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    Navigator.of(context).pop();
+    messenger.showSnackBar(SnackBar(content: Text(l10n.workoutDeleted)));
+  }
+}

@@ -13,3 +13,14 @@ double? parseDecimal(String input) {
   if (cleaned.isEmpty) return null;
   return double.tryParse(cleaned);
 }
+
+/// Whole number with thousands separator: 12480 -> "12.480".
+String formatThousands(num value) {
+  final digits = value.round().abs().toString();
+  final buffer = StringBuffer(value < 0 ? '-' : '');
+  for (var i = 0; i < digits.length; i++) {
+    if (i > 0 && (digits.length - i) % 3 == 0) buffer.write('.');
+    buffer.write(digits[i]);
+  }
+  return buffer.toString();
+}

@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../history/presentation/history_providers.dart';
+import '../../history/presentation/widgets/training_stats_row.dart';
 import '../../workouts/data/workout_repository.dart';
 import '../../workouts/presentation/active_workout_screen.dart';
 import '../../workouts/presentation/workout_providers.dart';
@@ -13,6 +15,7 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final activeWorkout = ref.watch(activeWorkoutProvider);
+    final history = ref.watch(historyProvider).value ?? const [];
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.appTitle)),
@@ -21,9 +24,11 @@ class HomeScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(24),
           child: switch (activeWorkout) {
             AsyncData(:final value) => Column(
-              mainAxisAlignment: MainAxisAlignment.end,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (history.isNotEmpty)
+                  TrainingStatsRow(history: history, today: DateTime.now()),
+                const Spacer(),
                 Text(
                   value == null
                       ? l10n.homeNoWorkoutHint

@@ -40,7 +40,16 @@ class FakeExerciseRepository implements ExerciseRepository {
 /// real database in `workout_repository_test.dart`. Methods a test does not
 /// need fall into [noSuchMethod] and fail loudly if called.
 class FakeWorkoutRepository implements WorkoutRepository {
-  FakeWorkoutRepository({Workout? activeWorkout}) : _active = activeWorkout;
+  FakeWorkoutRepository({
+    Workout? activeWorkout,
+    List<WorkoutSummary> history = const [],
+    Map<String, WorkoutDetail> details = const {},
+  }) : _active = activeWorkout,
+       _history = [...history],
+       _details = {...details};
+
+  final List<WorkoutSummary> _history;
+  final Map<String, WorkoutDetail> _details;
 
   Workout? _active;
   final _entries = <WorkoutExercise>[];
@@ -103,8 +112,26 @@ class FakeWorkoutRepository implements WorkoutRepository {
   @override
   Future<void> discardWorkout(String workoutId) async {
     discardedIds.add(workoutId);
-    _active = null;
+    _history.removeWhere((w) => w.id == workoutId);
+    _details.remove(workoutId);
+    if (_active?.id == workoutId) _active = null;
     _emit();
+  }
+
+  @override
+  Stream<List<WorkoutSummary>> watchHistory() async* {
+    yield List.of(_history);
+    await for (final _ in _changes.stream) {
+      yield List.of(_history);
+    }
+  }
+
+  @override
+  Stream<WorkoutDetail?> watchWorkout(String workoutId) async* {
+    yield _details[workoutId];
+    await for (final _ in _changes.stream) {
+      yield _details[workoutId];
+    }
   }
 
   @override

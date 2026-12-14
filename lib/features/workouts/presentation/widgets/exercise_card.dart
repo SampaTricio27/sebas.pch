@@ -8,6 +8,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../data/workout_models.dart';
 import '../../data/workout_repository.dart';
 import 'set_editor_sheet.dart';
+import 'set_row_layout.dart';
 
 enum _CardAction { remove }
 
@@ -63,7 +64,7 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
               ),
             ),
             if (sets.isNotEmpty) ...[
-              _SetRowLayout(
+              SetRowLayout(
                 number: Text(l10n.setColumn),
                 weight: Text(l10n.kgColumn),
                 reps: Text(l10n.repsColumn),
@@ -103,7 +104,7 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
       onDismissed: (_) => _deleteSet(context, set),
       child: InkWell(
         onTap: () => _editSet(context, set),
-        child: _SetRowLayout(
+        child: SetRowLayout(
           number: Text(set.isWarmup ? l10n.warmupShort : '${set.setNumber}'),
           weight: Text(formatWeight(set.weightKg)),
           reps: Text('${set.reps}'),
@@ -161,38 +162,5 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
     setState(() => _hiddenSetIds.add(set.id));
     await _repo.deleteSet(set.id);
     messenger.showSnackBar(SnackBar(content: Text(message)));
-  }
-}
-
-/// Three aligned columns: set number, weight and reps.
-class _SetRowLayout extends StatelessWidget {
-  const _SetRowLayout({
-    required this.number,
-    required this.weight,
-    required this.reps,
-    this.style,
-  });
-
-  final Widget number;
-  final Widget weight;
-  final Widget reps;
-  final TextStyle? style;
-
-  @override
-  Widget build(BuildContext context) {
-    return DefaultTextStyle.merge(
-      style: style,
-      textAlign: TextAlign.center,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Row(
-          children: [
-            Expanded(child: number),
-            Expanded(child: weight),
-            Expanded(child: reps),
-          ],
-        ),
-      ),
-    );
   }
 }

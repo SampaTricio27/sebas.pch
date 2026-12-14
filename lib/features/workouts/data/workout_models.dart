@@ -28,3 +28,28 @@ class WorkoutExerciseDetail {
   /// Sets ordered by set number. Soft-deleted sets are never included.
   final List<ExerciseSet> sets;
 }
+
+/// One finished workout as shown in the history list (totals only).
+class WorkoutSummary {
+  const WorkoutSummary({
+    required this.id,
+    required this.name,
+    required this.startedAt,
+    required this.endedAt,
+    required this.exerciseCount,
+    required this.setCount,
+    required this.volumeKg,
+  });
+
+  final String id;
+  final String? name;
+  final DateTime startedAt;
+  final DateTime endedAt;
+  final int exerciseCount;
+  final int setCount;
+
+  /// Sum of weight × reps of the working sets (warm-ups excluded).
+  final double volumeKg;
+
+  Duration get duration => endedAt.difference(startedAt);
+}

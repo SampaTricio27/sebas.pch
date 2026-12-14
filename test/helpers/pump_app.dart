@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_app/app.dart';
+import 'package:gym_app/core/theme/app_theme.dart';
+import 'package:gym_app/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gym_app/features/exercises/data/exercise_repository.dart';
 import 'package:gym_app/features/workouts/data/workout_repository.dart';
 
@@ -29,4 +32,28 @@ Future<void> pumpApp(
 Future<void> settle(WidgetTester tester) async {
   await tester.pump();
   await tester.pump(const Duration(seconds: 1));
+}
+
+/// Shows a single screen with the app's theme and Spanish texts.
+Future<void> pumpScreen(
+  WidgetTester tester,
+  Widget screen, {
+  required FakeWorkoutRepository workouts,
+}) async {
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        workoutRepositoryProvider.overrideWithValue(workouts),
+        exerciseRepositoryProvider.overrideWithValue(FakeExerciseRepository()),
+      ],
+      child: MaterialApp(
+        theme: AppTheme.light,
+        locale: const Locale('es'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: screen,
+      ),
+    ),
+  );
+  await settle(tester);
 }

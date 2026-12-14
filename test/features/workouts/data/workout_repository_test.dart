@@ -219,4 +219,81 @@ void main() {
 
     expect(emissions, [0, 0, 1, 2]);
   });
+
+  group('watchHistory', () {
+    test('lists only finished workouts, newest first, with totals', () async {
+      // Older workout: 2 working sets + 1 warm-up of squat.
+      final older = await repo.startWorkout(name: 'Pierna');
+      final squatEntry = await repo.addExercise(
+        workoutId: older.id,
+        exerciseId: squat,
+      );
+      await repo.addSet(
+        workoutExerciseId: squatEntry.id,
+        reps: 10,
+        weightKg: 20,
+        isWarmup: true,
+      );
+      await repo.addSet(
+        workoutExerciseId: squatEntry.id,
+        reps: 10,
+        weightKg: 60,
+      );
+      await repo.addSet(
+        workoutExerciseId: squatEntry.id,
+        reps: 8,
+        weightKg: 70,
+      );
+      advance(const Duration(minutes: 50));
+      await repo.finishWorkout(older.id);
+
+      // Newer workout with no exercises.
+      advance(const Duration(days: 1));
+      final newer = await repo.startWorkout();
+      advance(const Duration(minutes: 30));
+      await repo.finishWorkout(newer.id);
+
+      // One in progress: must not appear.
+      advance(const Duration(days: 1));
+      await repo.startWorkout();
+
+      final history = await repo.watchHistory().first;
+      expect(history.map((w) => w.id), [newer.id, older.id]);
+
+      final pierna = history.last;
+      expect(pierna.name, 'Pierna');
+      expect(pierna.exerciseCount, 1);
+      expect(pierna.setCount, 3);
+      expect(pierna.volumeKg, 10 * 60 + 8 * 70); // warm-up excluded
+      expect(pierna.duration, const Duration(minutes: 50));
+      expect(pierna.startedAt.isUtc, isTrue);
+
+      expect(history.first.setCount, 0);
+      expect(history.first.volumeKg, 0);
+    });
+
+    test('deleted sets and discarded workouts are not counted', () async {
+      final workout = await repo.startWorkout();
+      final entry = await repo.addExercise(
+        workoutId: workout.id,
+        exerciseId: benchPress,
+      );
+      final set = await repo.addSet(
+        workoutExerciseId: entry.id,
+        reps: 5,
+        weightKg: 100,
+      );
+      await repo.addSet(workoutExerciseId: entry.id, reps: 5, weightKg: 80);
+      await repo.deleteSet(set.id);
+      await repo.finishWorkout(workout.id);
+
+      final discarded = await repo.startWorkout();
+      await repo.finishWorkout(discarded.id);
+      await repo.discardWorkout(discarded.id);
+
+      final history = await repo.watchHistory().first;
+      expect(history.single.setCount, 1);
+      expect(history.single.volumeKg, 400);
+    });
+  });
 }

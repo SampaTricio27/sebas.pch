@@ -17,4 +17,11 @@ void main() {
     expect(parseDecimal(''), isNull);
     expect(parseDecimal('abc'), isNull);
   });
+
+  test('formatThousands uses dots', () {
+    expect(formatThousands(0), '0');
+    expect(formatThousands(999), '999');
+    expect(formatThousands(12480), '12.480');
+    expect(formatThousands(1234567.6), '1.234.568');
+  });
 }

@@ -96,5 +96,56 @@
   "equipmentKettlebell": "Kettlebell",
   "equipmentBand": "Banda elástica",
   "equipmentBodyweight": "Peso corporal",
-  "equipmentOther": "Otro"
+  "equipmentOther": "Otro",
+  "navHome": "Inicio",
+  "navHistory": "Historial",
+  "statThisMonth": "Este mes",
+  "statStreak": "Racha",
+  "statBestStreak": "Mejor racha",
+  "streakHint": "Semanas seguidas con al menos un entrenamiento.",
+  "weeksCount": "{count, plural, =1{1 semana} other{{count} semanas}}",
+  "@weeksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutsCount": "{count, plural, =0{0 entrenamientos} =1{1 entrenamiento} other{{count} entrenamientos}}",
+  "@workoutsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exercisesCount": "{count, plural, =1{1 ejercicio} other{{count} ejercicios}}",
+  "@exercisesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyEmpty": "Aún no has terminado ningún entrenamiento. ¡El primero es el más importante!",
+  "noWorkoutsThisMonth": "No hay entrenamientos este mes.",
+  "noWorkoutsThisDay": "No entrenaste este día.",
+  "workoutDefaultName": "Entrenamiento",
+  "volumeKg": "{volume} kg",
+  "@volumeKg": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "previousMonth": "Mes anterior",
+  "nextMonth": "Mes siguiente",
+  "deleteWorkout": "Borrar entrenamiento",
+  "deleteWorkoutConfirmTitle": "¿Borrar entrenamiento?",
+  "deleteWorkoutConfirmBody": "Se borrará de tu historial.",
+  "workoutDeleted": "Entrenamiento borrado",
+  "durationLabel": "Duración",
+  "volumeLabel": "Volumen",
+  "setsLabel": "Series"
 }

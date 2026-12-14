@@ -103,6 +103,49 @@ class WorkoutRepository {
     return _watchDetail(_db.workouts.id.equals(workoutId));
   }
 
+  /// All finished workouts, newest first, with their totals.
+  ///
+  /// Written in plain SQL: GROUP BY computes the totals of each workout in a
+  /// single query. `readsFrom` tells Drift which tables to watch so the
+  /// stream re-runs when any of them changes.
+  Stream<List<WorkoutSummary>> watchHistory() {
+    const sql = '''
+      SELECT w.id, w.name, w.started_at, w.ended_at,
+             COUNT(DISTINCT we.id) AS exercise_count,
+             COUNT(s.id) AS set_count,
+             COALESCE(SUM(CASE WHEN s.is_warmup = 0
+                               THEN s.weight_kg * s.reps END), 0) AS volume_kg
+      FROM workouts w
+      LEFT JOIN workout_exercises we
+             ON we.workout_id = w.id AND we.deleted_at IS NULL
+      LEFT JOIN exercise_sets s
+             ON s.workout_exercise_id = we.id AND s.deleted_at IS NULL
+      WHERE w.deleted_at IS NULL AND w.ended_at IS NOT NULL
+      GROUP BY w.id
+      ORDER BY w.started_at DESC
+    ''';
+    return _db
+        .customSelect(
+          sql,
+          readsFrom: {_db.workouts, _db.workoutExercises, _db.exerciseSets},
+        )
+        .watch()
+        .map(
+          (rows) => [
+            for (final row in rows)
+              WorkoutSummary(
+                id: row.read<String>('id'),
+                name: row.readNullable<String>('name'),
+                startedAt: row.read<DateTime>('started_at'),
+                endedAt: row.read<DateTime>('ended_at'),
+                exerciseCount: row.read<int>('exercise_count'),
+                setCount: row.read<int>('set_count'),
+                volumeKg: row.read<double>('volume_kg'),
+              ),
+          ],
+        );
+  }
+
   // ---------------------------------------------------------------------------
   // Exercises inside a workout
   // ---------------------------------------------------------------------------

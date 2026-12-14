@@ -33,8 +33,9 @@ offline con reglas y datos propios; la IA (cuando haya internet) usa esas piezas
 
 **Fase 1 — offline y gratis**
 1. Pantallas para registrar entrenamientos ✅
-2. Calendario con racha (días entrenados, total del mes) ← *en curso*
-3. Perfil + cuestionario inicial + calculadora de calorías/macros por objetivo
+2. Calendario con racha (días entrenados, total del mes) ✅
+3. Perfil + cuestionario inicial + calculadora ← *en curso*
+   de calorías/macros por objetivo
    (definición, volumen, recomposición/"gordiflaco"; Mifflin-St Jeor)
 4. Generador de rutinas por reglas (objetivo, nivel, días, gym/casa) con el catálogo
 5. Base de comida venezolana + contador de calorías
@@ -80,8 +81,10 @@ lib/
 │   ├── theme/
 │   └── utils/      id_generator.dart
 ├── l10n/           app_es.arb (textos en español, gen-l10n)
-└── features/<funcionalidad>/{data,presentation}
+├── app_shell.dart  barra de navegación inferior (IndexedStack con las pestañas)
+└── features/<funcionalidad>/{data,domain,presentation}
 ```
+- `domain/`: lógica pura (sin Flutter ni BD), p. ej. racha y calendario. Fácil de probar.
 - `data/` (repositorio) es lo único que toca la BD; las pantallas no usan Drift directamente.
 - Providers de pantalla en `features/<f>/presentation/*_providers.dart`.
 
@@ -98,6 +101,14 @@ lib/
 - Números como en Venezuela: coma decimal (`formatWeight`, `parseDecimal` en `core/utils`).
 - Búsquedas sin acentos ni mayúsculas (`matchesSearch`).
 - Nombres de enums en español: extensiones `label(l10n)` en `core/l10n/enum_labels.dart`.
+
+## Decisiones de producto
+- **Racha semanal**, no diaria: semanas seguidas con ≥1 entrenamiento (los días de
+  descanso son parte del entrenamiento). La semana actual no rompe la racha hasta que
+  termina. Semanas de lunes a domingo (`startOfWeek`).
+- Fechas de calendario = días locales (`dateOnly`); mover días con `DateTime(y, m, d + n)`.
+- Volumen = Σ peso × reps de series que no son de calentamiento.
+- Historial con SQL a mano (`customSelect` + `readsFrom`) para los totales con GROUP BY.
 
 ## Pruebas
 - Repositorios: BD real en memoria (`AppDatabase(NativeDatabase.memory())`).
@@ -147,3 +158,4 @@ lib/
 | 2026-12-14 | Hoja de ruta: fase 1 offline, IA fase 2, competencias fase 3 | Aprobado |
 | 2026-12-14 | Paso 4a: textos es, tema, inicio, entrenamiento en curso | Hecho |
 | 2026-12-14 | Paso 4b: selector de ejercicios, series (agregar/editar/borrar) | Hecho |
+| 2026-12-14 | Paso 5: navegación, historial, calendario, racha semanal, detalle | Hecho |

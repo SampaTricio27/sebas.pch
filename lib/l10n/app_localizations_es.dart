@@ -220,4 +220,101 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get equipmentOther => 'Otro';
+
+  @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get navHistory => 'Historial';
+
+  @override
+  String get statThisMonth => 'Este mes';
+
+  @override
+  String get statStreak => 'Racha';
+
+  @override
+  String get statBestStreak => 'Mejor racha';
+
+  @override
+  String get streakHint => 'Semanas seguidas con al menos un entrenamiento.';
+
+  @override
+  String weeksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count semanas',
+      one: '1 semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String workoutsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entrenamientos',
+      one: '1 entrenamiento',
+      zero: '0 entrenamientos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exercisesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ejercicios',
+      one: '1 ejercicio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get historyEmpty =>
+      'Aún no has terminado ningún entrenamiento. ¡El primero es el más importante!';
+
+  @override
+  String get noWorkoutsThisMonth => 'No hay entrenamientos este mes.';
+
+  @override
+  String get noWorkoutsThisDay => 'No entrenaste este día.';
+
+  @override
+  String get workoutDefaultName => 'Entrenamiento';
+
+  @override
+  String volumeKg(String volume) {
+    return '$volume kg';
+  }
+
+  @override
+  String get previousMonth => 'Mes anterior';
+
+  @override
+  String get nextMonth => 'Mes siguiente';
+
+  @override
+  String get deleteWorkout => 'Borrar entrenamiento';
+
+  @override
+  String get deleteWorkoutConfirmTitle => '¿Borrar entrenamiento?';
+
+  @override
+  String get deleteWorkoutConfirmBody => 'Se borrará de tu historial.';
+
+  @override
+  String get workoutDeleted => 'Entrenamiento borrado';
+
+  @override
+  String get durationLabel => 'Duración';
+
+  @override
+  String get volumeLabel => 'Volumen';
+
+  @override
+  String get setsLabel => 'Series';
 }
