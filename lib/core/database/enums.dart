@@ -26,3 +26,20 @@ enum Equipment {
   bodyweight,
   other,
 }
+
+enum Sex { male, female }
+
+/// What the user wants to achieve.
+/// - cut: lose fat ("definición").
+/// - bulk: gain muscle ("volumen").
+/// - recomp: lose fat and gain muscle at the same time, typical of
+///   beginners who are "skinny fat" ("gordiflaco").
+/// - maintain: keep the current weight.
+enum FitnessGoal { cut, bulk, recomp, maintain }
+
+enum ExperienceLevel { beginner, intermediate, advanced }
+
+/// Activity outside the gym (job, commute, daily life).
+enum DailyActivity { sitting, onFeet, physicalJob }
+
+enum TrainingLocation { gym, home }

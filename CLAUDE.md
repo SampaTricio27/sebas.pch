@@ -34,8 +34,7 @@ offline con reglas y datos propios; la IA (cuando haya internet) usa esas piezas
 **Fase 1 — offline y gratis**
 1. Pantallas para registrar entrenamientos ✅
 2. Calendario con racha (días entrenados, total del mes) ✅
-3. Perfil + cuestionario inicial + calculadora ← *en curso*
-   de calorías/macros por objetivo
+3. Perfil + cuestionario inicial + calculadora de calorías/macros por objetivo ← *en curso*
    (definición, volumen, recomposición/"gordiflaco"; Mifflin-St Jeor)
 4. Generador de rutinas por reglas (objetivo, nivel, días, gym/casa) con el catálogo
 5. Base de comida venezolana + contador de calorías
@@ -69,7 +68,13 @@ de bienvenida y luego un inicio con resumen del día y botón al asistente.
 - Enums guardados como texto (`textEnum`): nunca renombrar un valor sin migración.
 - Ejercicios precargados con id estable (`stableId`, UUID v5): la misma clave da el
   mismo id en todos los teléfonos. No cambiar las claves de `default_exercises.dart`.
-- Al cambiar el esquema: subir `schemaVersion` y añadir el paso en `migration`.
+- **Migraciones** (versión actual: 2):
+  1. ANTES de tocar tablas, el esquema actual ya debe estar en `drift_schemas/`.
+  2. Cambiar tablas, subir `schemaVersion`, `dart run build_runner build`.
+  3. `dart run drift_dev make-migrations` → genera `app_database.steps.dart`, la foto
+     nueva en `drift_schemas/` y pruebas en `test/drift/`.
+  4. Escribir el paso `fromNToM` en `onUpgrade: stepByStep(...)`. Nunca editar pasos viejos.
+  5. Agregar datos de ejemplo a la prueba de integridad en `test/drift/.../migration_test.dart`.
 
 ## Estructura (organizada por funcionalidad)
 ```
@@ -136,6 +141,15 @@ lib/
 - `exercise_sets`: serie (workout_exercise_id, set_number ≥1, reps ≥0, weight_kg ≥0, is_warmup).
 - Claves foráneas activas (`PRAGMA foreign_keys = ON`). Borrar un workout borra en
   cascada; no se puede borrar un ejercicio que esté en uso (restrict).
+
+## Modelo de datos (perfil y nutrición, v2)
+- `user_profiles`: una fila por teléfono (sex, birth_year, height_cm, goal, experience,
+  daily_activity, training_days_per_week, training_location).
+- `body_weight_entries`: historial de peso (measured_at, weight_kg > 0). Peso actual = el último.
+- Calculadora (`features/nutrition/domain/nutrition_calculator.dart`): Mifflin-St Jeor ×
+  actividad (base por día a día + 0,05 por día de entreno). Objetivo: definición −20 %,
+  recomposición −10 %, volumen +10 %. Proteína 2,2/2,0/1,8/1,6 g/kg (peso ajustado si
+  IMC > 25). Grasa 25 % (mín. 0,6 g/kg). Mínimo 1500/1200 kcal. Menores: sin déficit.
 
 ## Generación de código
 - Tras cambiar tablas: `dart run build_runner build`.
