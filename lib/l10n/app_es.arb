@@ -464,5 +464,80 @@
   "proteinGLabel": "Proteína (g)",
   "carbsGLabel": "Carbohidratos (g)",
   "fatGLabel": "Grasa (g)",
-  "fieldRequired": "Este campo es obligatorio"
+  "fieldRequired": "Este campo es obligatorio",
+  "historyTabCalendar": "Calendario",
+  "historyTabProgress": "Progreso",
+  "bodyWeightTitle": "Peso corporal",
+  "bodyWeightEmpty": "Registra tu peso en Nutrición › Mi plan para ver cómo cambia.",
+  "bodyWeightOnePoint": "Registra tu peso otra vez en unos días para ver la gráfica.",
+  "changeSince": "{change} desde el {date}",
+  "@changeSince": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "exerciseProgressTitle": "Ejercicios",
+  "exerciseProgressEmpty": "Termina un entrenamiento para ver tu progreso en cada ejercicio.",
+  "exerciseLabel": "Ejercicio",
+  "sessionsCount": "{count, plural, =1{1 sesión} other{{count} sesiones}}",
+  "@sessionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "personalRecord": "Mejor serie: {weight} kg × {reps}",
+  "@personalRecord": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "bestReps": "Mejor serie: {reps} repeticiones",
+  "@bestReps": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "chartHeaviestSet": "Serie más pesada de cada entrenamiento",
+  "chartMostReps": "Más repeticiones de cada entrenamiento",
+  "kgValue": "{kg} kg",
+  "@kgValue": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "repsValue": "{reps} reps",
+  "@repsValue": {
+    "placeholders": {
+      "reps": {
+        "type": "String"
+      }
+    }
+  },
+  "chartSemantics": "Gráfica: de {first} a {last}",
+  "@chartSemantics": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -4,13 +4,15 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workouts/data/workout_models.dart';
 import '../domain/training_stats.dart';
+import '../../progress/presentation/progress_view.dart';
 import 'history_providers.dart';
 import 'widgets/training_calendar.dart';
 import 'widgets/training_stats_row.dart';
 import 'widgets/workout_summary_tile.dart';
 import 'workout_detail_screen.dart';
 
-/// Stats, calendar of trained days and the list of past workouts.
+/// Two tabs: «Calendario» (stats, trained days, past workouts) and
+/// «Progreso» (charts).
 class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key, this.clock = DateTime.now});
 
@@ -30,13 +32,29 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final l10n = AppLocalizations.of(context);
     final history = ref.watch(historyProvider);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.navHistory)),
-      body: switch (history) {
-        AsyncData(:final value) => _buildContent(context, value),
-        AsyncError() => Center(child: Text(l10n.genericError)),
-        _ => const Center(child: CircularProgressIndicator()),
-      },
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.navHistory),
+          bottom: TabBar(
+            tabs: [
+              Tab(text: l10n.historyTabCalendar),
+              Tab(text: l10n.historyTabProgress),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [
+            switch (history) {
+              AsyncData(:final value) => _buildContent(context, value),
+              AsyncError() => Center(child: Text(l10n.genericError)),
+              _ => const Center(child: CircularProgressIndicator()),
+            },
+            const ProgressView(),
+          ],
+        ),
+      ),
     );
   }
 

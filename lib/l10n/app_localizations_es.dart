@@ -842,4 +842,78 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fieldRequired => 'Este campo es obligatorio';
+
+  @override
+  String get historyTabCalendar => 'Calendario';
+
+  @override
+  String get historyTabProgress => 'Progreso';
+
+  @override
+  String get bodyWeightTitle => 'Peso corporal';
+
+  @override
+  String get bodyWeightEmpty =>
+      'Registra tu peso en Nutrición › Mi plan para ver cómo cambia.';
+
+  @override
+  String get bodyWeightOnePoint =>
+      'Registra tu peso otra vez en unos días para ver la gráfica.';
+
+  @override
+  String changeSince(String change, String date) {
+    return '$change desde el $date';
+  }
+
+  @override
+  String get exerciseProgressTitle => 'Ejercicios';
+
+  @override
+  String get exerciseProgressEmpty =>
+      'Termina un entrenamiento para ver tu progreso en cada ejercicio.';
+
+  @override
+  String get exerciseLabel => 'Ejercicio';
+
+  @override
+  String sessionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sesiones',
+      one: '1 sesión',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String personalRecord(String weight, int reps) {
+    return 'Mejor serie: $weight kg × $reps';
+  }
+
+  @override
+  String bestReps(int reps) {
+    return 'Mejor serie: $reps repeticiones';
+  }
+
+  @override
+  String get chartHeaviestSet => 'Serie más pesada de cada entrenamiento';
+
+  @override
+  String get chartMostReps => 'Más repeticiones de cada entrenamiento';
+
+  @override
+  String kgValue(String kg) {
+    return '$kg kg';
+  }
+
+  @override
+  String repsValue(String reps) {
+    return '$reps reps';
+  }
+
+  @override
+  String chartSemantics(String first, String last) {
+    return 'Gráfica: de $first a $last';
+  }
 }

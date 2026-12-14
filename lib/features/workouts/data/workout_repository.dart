@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/database/database_provider.dart';
+import '../../progress/domain/progress.dart';
 import 'workout_models.dart';
 
 final workoutRepositoryProvider = Provider<WorkoutRepository>(
@@ -183,6 +184,79 @@ class WorkoutRepository {
                 exerciseCount: row.read<int>('exercise_count'),
                 setCount: row.read<int>('set_count'),
                 volumeKg: row.read<double>('volume_kg'),
+              ),
+          ],
+        );
+  }
+
+  /// Exercises with at least one working set in a finished workout,
+  /// the most trained first.
+  Stream<List<TrainedExercise>> watchTrainedExercises() {
+    const sql = '''
+      SELECT e.id, e.name, COUNT(DISTINCT w.id) AS session_count,
+             MAX(w.started_at) AS last_at
+      FROM exercise_sets s
+      JOIN workout_exercises we ON we.id = s.workout_exercise_id
+      JOIN workouts w ON w.id = we.workout_id
+      JOIN exercises e ON e.id = we.exercise_id
+      WHERE s.deleted_at IS NULL AND we.deleted_at IS NULL
+        AND w.deleted_at IS NULL AND w.ended_at IS NOT NULL
+        AND s.is_warmup = 0
+      GROUP BY e.id
+      ORDER BY session_count DESC, last_at DESC
+    ''';
+    return _db
+        .customSelect(
+          sql,
+          readsFrom: {
+            _db.exercises,
+            _db.workouts,
+            _db.workoutExercises,
+            _db.exerciseSets,
+          },
+        )
+        .watch()
+        .map(
+          (rows) => [
+            for (final row in rows)
+              TrainedExercise(
+                id: row.read<String>('id'),
+                name: row.read<String>('name'),
+                sessionCount: row.read<int>('session_count'),
+              ),
+          ],
+        );
+  }
+
+  /// Working sets (no warm-up) of one exercise in finished workouts.
+  /// The progress logic picks the best set of each workout.
+  Stream<List<SetRecord>> watchExerciseSets(String exerciseId) {
+    const sql = '''
+      SELECT w.id AS workout_id, w.started_at, s.weight_kg, s.reps
+      FROM exercise_sets s
+      JOIN workout_exercises we ON we.id = s.workout_exercise_id
+      JOIN workouts w ON w.id = we.workout_id
+      WHERE we.exercise_id = ?
+        AND s.deleted_at IS NULL AND we.deleted_at IS NULL
+        AND w.deleted_at IS NULL AND w.ended_at IS NOT NULL
+        AND s.is_warmup = 0
+      ORDER BY w.started_at
+    ''';
+    return _db
+        .customSelect(
+          sql,
+          variables: [Variable.withString(exerciseId)],
+          readsFrom: {_db.workouts, _db.workoutExercises, _db.exerciseSets},
+        )
+        .watch()
+        .map(
+          (rows) => [
+            for (final row in rows)
+              SetRecord(
+                workoutId: row.read<String>('workout_id'),
+                startedAt: row.read<DateTime>('started_at'),
+                weightKg: row.read<double>('weight_kg'),
+                reps: row.read<int>('reps'),
               ),
           ],
         );

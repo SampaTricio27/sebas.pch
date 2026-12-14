@@ -1524,6 +1524,108 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Este campo es obligatorio'**
   String get fieldRequired;
+
+  /// No description provided for @historyTabCalendar.
+  ///
+  /// In es, this message translates to:
+  /// **'Calendario'**
+  String get historyTabCalendar;
+
+  /// No description provided for @historyTabProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Progreso'**
+  String get historyTabProgress;
+
+  /// No description provided for @bodyWeightTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso corporal'**
+  String get bodyWeightTitle;
+
+  /// No description provided for @bodyWeightEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra tu peso en Nutrición › Mi plan para ver cómo cambia.'**
+  String get bodyWeightEmpty;
+
+  /// No description provided for @bodyWeightOnePoint.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra tu peso otra vez en unos días para ver la gráfica.'**
+  String get bodyWeightOnePoint;
+
+  /// No description provided for @changeSince.
+  ///
+  /// In es, this message translates to:
+  /// **'{change} desde el {date}'**
+  String changeSince(String change, String date);
+
+  /// No description provided for @exerciseProgressTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicios'**
+  String get exerciseProgressTitle;
+
+  /// No description provided for @exerciseProgressEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Termina un entrenamiento para ver tu progreso en cada ejercicio.'**
+  String get exerciseProgressEmpty;
+
+  /// No description provided for @exerciseLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicio'**
+  String get exerciseLabel;
+
+  /// No description provided for @sessionsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 sesión} other{{count} sesiones}}'**
+  String sessionsCount(int count);
+
+  /// No description provided for @personalRecord.
+  ///
+  /// In es, this message translates to:
+  /// **'Mejor serie: {weight} kg × {reps}'**
+  String personalRecord(String weight, int reps);
+
+  /// No description provided for @bestReps.
+  ///
+  /// In es, this message translates to:
+  /// **'Mejor serie: {reps} repeticiones'**
+  String bestReps(int reps);
+
+  /// No description provided for @chartHeaviestSet.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie más pesada de cada entrenamiento'**
+  String get chartHeaviestSet;
+
+  /// No description provided for @chartMostReps.
+  ///
+  /// In es, this message translates to:
+  /// **'Más repeticiones de cada entrenamiento'**
+  String get chartMostReps;
+
+  /// No description provided for @kgValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{kg} kg'**
+  String kgValue(String kg);
+
+  /// No description provided for @repsValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{reps} reps'**
+  String repsValue(String reps);
+
+  /// No description provided for @chartSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'Gráfica: de {first} a {last}'**
+  String chartSemantics(String first, String last);
 }
 
 class _AppLocalizationsDelegate

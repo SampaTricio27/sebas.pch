@@ -39,7 +39,8 @@ offline con reglas y datos propios; la IA (cuando haya internet) usa esas piezas
 4. Generador de rutinas por reglas (objetivo, nivel, días, gym/casa) con el catálogo ✅
 5. Base de comida venezolana + contador de calorías ✅
 
-Siguiente (MVP): gráficas de progreso (peso corporal, volumen/peso por ejercicio) ← *en curso*
+Gráficas de progreso (peso corporal y mejor serie por ejercicio) ✅ → **MVP completo**.
+Siguiente: pulir con uso real (pruebas en teléfono), luego Fase 2.
 
 **Fase 2 — con internet:** Supabase (cuentas + sync) y chatbot de IA. La clave de la
 API va en una Edge Function, nunca en la app; límite de mensajes por usuario. La IA
@@ -129,6 +130,10 @@ lib/
   siguiente día; «Entrenamiento libre» sigue disponible. Al empezar un día, los ejercicios
   se copian al entrenamiento con su objetivo (series × reps) y la 1.ª serie se
   precarga con reps mínimas.
+- Historial tiene dos sub-pestañas: **Calendario** y **Progreso**. Gráficas dibujadas a mano
+  (`CustomPainter`, sin librería). Por ejercicio: la **serie más pesada** de cada
+  entrenamiento terminado (sin calentamiento; a igual peso, más reps). Ejercicios sin
+  peso (todo 0 kg) se miden por repeticiones. Etiquetas = valor real más alto y más bajo.
 - Volumen = Σ peso × reps de series que no son de calentamiento.
 - Historial con SQL a mano (`customSelect` + `readsFrom`) para los totales con GROUP BY.
 
@@ -141,6 +146,8 @@ lib/
   colgada con el reloj falso de `testWidgets`.
 - Con el cronómetro en pantalla, NO usar `pumpAndSettle` (nunca termina): usar
   `settle()` (pump + 1 s) de `test/helpers/pump_app.dart`.
+- Riverpod 3 **pausa los providers de widgets ocultos** (p. ej. durante la animación de
+  una pestaña): tras cambiar de sub-pestaña, hacer `settle()` dos veces.
 - `Dismissible` necesita dos `settle()` (deslizar + encoger). El SnackBar también es un
   `Dismissible`: buscar dentro de la tarjeta.
 
@@ -221,3 +228,4 @@ lib/
 | 2026-12-14 | Paso 6: migración v2, perfil, calculadora, cuestionario, Nutrición | Hecho |
 | 2026-12-14 | Paso 7: migración v3, generador de rutinas, pestaña Rutina, «Hoy te toca» | Hecho |
 | 2026-12-14 | Paso 8: migración v4, catálogo venezolano en código, diario de comida | Hecho |
+| 2026-12-14 | Paso 9: gráficas de progreso (peso corporal, mejor serie por ejercicio) | Hecho |

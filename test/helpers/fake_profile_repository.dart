@@ -26,17 +26,26 @@ UserProfile fakeProfile({
 
 /// In-memory stand-in for [ProfileRepository].
 class FakeProfileRepository implements ProfileRepository {
-  FakeProfileRepository([this._snapshot]);
+  FakeProfileRepository([this._snapshot, this.weightHistory = const []]);
+
+  /// Data for the body weight chart.
+  final List<BodyWeightEntry> weightHistory;
+
+  @override
+  Stream<List<BodyWeightEntry>> watchWeightHistory() =>
+      Stream.value(weightHistory);
 
   /// A repository that already has a profile (the usual case in tests).
   factory FakeProfileRepository.withProfile({
     FitnessGoal goal = FitnessGoal.recomp,
     double weightKg = 75,
+    List<BodyWeightEntry> weightHistory = const [],
   }) => FakeProfileRepository(
     ProfileSnapshot(
       profile: fakeProfile(goal: goal),
       weightKg: weightKg,
     ),
+    weightHistory,
   );
 
   ProfileSnapshot? _snapshot;

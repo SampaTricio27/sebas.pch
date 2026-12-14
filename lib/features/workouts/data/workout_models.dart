@@ -68,3 +68,18 @@ class PlannedWorkoutExercise {
   final int targetRepsMin;
   final int targetRepsMax;
 }
+
+/// An exercise that appears in finished workouts (for the progress chart).
+class TrainedExercise {
+  const TrainedExercise({
+    required this.id,
+    required this.name,
+    required this.sessionCount,
+  });
+
+  final String id;
+  final String name;
+
+  /// In how many finished workouts it was done.
+  final int sessionCount;
+}

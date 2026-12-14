@@ -5,6 +5,7 @@ import 'package:drift/drift.dart' show Value;
 import 'package:gym_app/core/database/app_database.dart';
 import 'package:gym_app/core/database/enums.dart';
 import 'package:gym_app/features/exercises/data/exercise_repository.dart';
+import 'package:gym_app/features/progress/domain/progress.dart';
 import 'package:gym_app/features/workouts/data/workout_models.dart';
 import 'package:gym_app/features/workouts/data/workout_repository.dart';
 
@@ -46,11 +47,25 @@ class FakeWorkoutRepository implements WorkoutRepository {
     Workout? activeWorkout,
     List<WorkoutSummary> history = const [],
     Map<String, WorkoutDetail> details = const {},
+    this.trainedExercises = const [],
+    this.exerciseSets = const {},
   }) : _active = activeWorkout,
        _history = [...history],
        _details = {...details};
 
   final List<WorkoutSummary> _history;
+
+  /// Data for the progress charts.
+  final List<TrainedExercise> trainedExercises;
+  final Map<String, List<SetRecord>> exerciseSets;
+
+  @override
+  Stream<List<TrainedExercise>> watchTrainedExercises() =>
+      Stream.value(trainedExercises);
+
+  @override
+  Stream<List<SetRecord>> watchExerciseSets(String exerciseId) =>
+      Stream.value(exerciseSets[exerciseId] ?? const []);
   final Map<String, WorkoutDetail> _details;
 
   Workout? _active;

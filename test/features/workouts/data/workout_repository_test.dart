@@ -296,4 +296,72 @@ void main() {
       expect(history.single.volumeKg, 400);
     });
   });
+
+  group('progress', () {
+    /// A finished workout with one exercise and the given (kg, reps) sets.
+    Future<void> session(
+      String exerciseId,
+      List<(double, int)> sets, {
+      bool finish = true,
+      bool warmupFirst = false,
+    }) async {
+      final workout = await repo.startWorkout();
+      final entry = await repo.addExercise(
+        workoutId: workout.id,
+        exerciseId: exerciseId,
+      );
+      if (warmupFirst) {
+        await repo.addSet(
+          workoutExerciseId: entry.id,
+          reps: 10,
+          weightKg: 200,
+          isWarmup: true,
+        );
+      }
+      for (final (kg, reps) in sets) {
+        await repo.addSet(
+          workoutExerciseId: entry.id,
+          reps: reps,
+          weightKg: kg,
+        );
+      }
+      if (finish) await repo.finishWorkout(workout.id);
+      advance(const Duration(days: 2));
+    }
+
+    test('trained exercises, most trained first', () async {
+      await session(benchPress, [(60, 8)]);
+      await session(squat, [(80, 5)]);
+      await session(squat, [(85, 5)]);
+
+      final trained = await repo.watchTrainedExercises().first;
+      expect(trained.map((e) => e.id), [squat, benchPress]);
+      expect(trained.first.sessionCount, 2);
+      expect(trained.first.name, 'Sentadilla con barra');
+    });
+
+    test('sets of an exercise skip warm-ups and unfinished workouts', () async {
+      await session(squat, [(80, 5), (82.5, 3)], warmupFirst: true);
+      await session(benchPress, [(60, 8)]);
+      await session(squat, [(100, 1)], finish: false);
+
+      final sets = await repo.watchExerciseSets(squat).first;
+      expect(sets.map((s) => s.weightKg), [80, 82.5]);
+      expect(sets.first.startedAt.isUtc, isTrue);
+    });
+
+    test('a discarded workout disappears from progress', () async {
+      final workout = await repo.startWorkout();
+      final entry = await repo.addExercise(
+        workoutId: workout.id,
+        exerciseId: squat,
+      );
+      await repo.addSet(workoutExerciseId: entry.id, reps: 5, weightKg: 80);
+      await repo.finishWorkout(workout.id);
+      await repo.discardWorkout(workout.id);
+
+      expect(await repo.watchTrainedExercises().first, isEmpty);
+      expect(await repo.watchExerciseSets(squat).first, isEmpty);
+    });
+  });
 }
