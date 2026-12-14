@@ -34,9 +34,9 @@ offline con reglas y datos propios; la IA (cuando haya internet) usa esas piezas
 **Fase 1 — offline y gratis**
 1. Pantallas para registrar entrenamientos ✅
 2. Calendario con racha (días entrenados, total del mes) ✅
-3. Perfil + cuestionario inicial + calculadora de calorías/macros por objetivo ← *en curso*
+3. Perfil + cuestionario inicial + calculadora de calorías/macros por objetivo ✅
    (definición, volumen, recomposición/"gordiflaco"; Mifflin-St Jeor)
-4. Generador de rutinas por reglas (objetivo, nivel, días, gym/casa) con el catálogo
+4. Generador de rutinas por reglas (objetivo, nivel, días, gym/casa) con el catálogo ← *en curso*
 5. Base de comida venezolana + contador de calorías
 
 **Fase 2 — con internet:** Supabase (cuentas + sync) y chatbot de IA. La clave de la
@@ -112,13 +112,20 @@ lib/
   descanso son parte del entrenamiento). La semana actual no rompe la racha hasta que
   termina. Semanas de lunes a domingo (`startOfWeek`).
 - Fechas de calendario = días locales (`dateOnly`); mover días con `DateTime(y, m, d + n)`.
+- **Bienvenida**: el cuestionario aparece solo a usuarios nuevos (sin perfil, sin
+  entrenamientos terminados ni en curso). «Ahora no» lo oculta en esa sesión. El mismo
+  cuestionario sirve para editar el perfil (botón ✎ en Nutrición).
+- El plan de nutrición no se guarda: se **deriva** del perfil + último peso
+  (`nutritionPlanProvider`), así siempre está actualizado.
+- Pestañas: Inicio, Historial, Nutrición.
 - Volumen = Σ peso × reps de series que no son de calentamiento.
 - Historial con SQL a mano (`customSelect` + `readsFrom`) para los totales con GROUP BY.
 
 ## Pruebas
 - Repositorios: BD real en memoria (`AppDatabase(NativeDatabase.memory())`).
 - Pantallas (widget tests): **repositorio falso** (`test/helpers/fake_*`) con
-  `overrideWithValue`. NO usar Drift en widget tests: sus `watch()` dejan la prueba
+  `overrideWithValue`. `pumpApp` (app completa) y `pumpScreen` (una pantalla) ya
+  sobrescriben todos los repositorios; por defecto el usuario TIENE perfil. NO usar Drift en widget tests: sus `watch()` dejan la prueba
   colgada con el reloj falso de `testWidgets`.
 - Con el cronómetro en pantalla, NO usar `pumpAndSettle` (nunca termina): usar
   `settle()` (pump + 1 s) de `test/helpers/pump_app.dart`.
@@ -173,3 +180,4 @@ lib/
 | 2026-12-14 | Paso 4a: textos es, tema, inicio, entrenamiento en curso | Hecho |
 | 2026-12-14 | Paso 4b: selector de ejercicios, series (agregar/editar/borrar) | Hecho |
 | 2026-12-14 | Paso 5: navegación, historial, calendario, racha semanal, detalle | Hecho |
+| 2026-12-14 | Paso 6: migración v2, perfil, calculadora, cuestionario, Nutrición | Hecho |

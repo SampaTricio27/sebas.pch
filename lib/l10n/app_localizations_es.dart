@@ -317,4 +317,248 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setsLabel => 'Series';
+
+  @override
+  String get navNutrition => 'Nutrición';
+
+  @override
+  String get next => 'Siguiente';
+
+  @override
+  String get back => 'Atrás';
+
+  @override
+  String get notNow => 'Ahora no';
+
+  @override
+  String get edit => 'Editar';
+
+  @override
+  String get goalCut => 'Definición';
+
+  @override
+  String get goalCutDescription => 'Perder grasa sin perder músculo.';
+
+  @override
+  String get goalBulk => 'Volumen';
+
+  @override
+  String get goalBulkDescription => 'Ganar músculo y fuerza.';
+
+  @override
+  String get goalRecomp => 'Recomposición';
+
+  @override
+  String get goalRecompDescription =>
+      '¿Eres «gordiflaco»? Perder grasa y ganar músculo a la vez. Ideal si estás empezando.';
+
+  @override
+  String get goalMaintain => 'Mantenimiento';
+
+  @override
+  String get goalMaintainDescription =>
+      'Mantener tu peso y mejorar tu forma física.';
+
+  @override
+  String get sexMale => 'Hombre';
+
+  @override
+  String get sexFemale => 'Mujer';
+
+  @override
+  String get experienceBeginner => 'Principiante';
+
+  @override
+  String get experienceIntermediate => 'Intermedio';
+
+  @override
+  String get experienceAdvanced => 'Avanzado';
+
+  @override
+  String get dailySitting => 'Paso el día sentado';
+
+  @override
+  String get dailySittingDescription => 'Oficina, estudio, manejar.';
+
+  @override
+  String get dailyOnFeet => 'Paso el día de pie o caminando';
+
+  @override
+  String get dailyOnFeetDescription => 'Comercio, docencia, caminar mucho.';
+
+  @override
+  String get dailyPhysicalJob => 'Tengo un trabajo físico';
+
+  @override
+  String get dailyPhysicalJobDescription => 'Construcción, carga, campo.';
+
+  @override
+  String get locationGym => 'Gimnasio';
+
+  @override
+  String get locationHome => 'Casa';
+
+  @override
+  String get onboardingWelcome =>
+      '¡Bienvenido! Responde 3 preguntas y te armamos tu plan. Todo se queda en tu teléfono.';
+
+  @override
+  String get questionGoal => '¿Cuál es tu objetivo?';
+
+  @override
+  String get questionAboutYou => 'Sobre ti';
+
+  @override
+  String get questionActivity => 'Tu actividad';
+
+  @override
+  String get sexLabel => 'Sexo';
+
+  @override
+  String get ageLabel => 'Edad';
+
+  @override
+  String get heightCmLabel => 'Estatura (cm)';
+
+  @override
+  String get weightLabel => 'Peso (kg)';
+
+  @override
+  String get trainingDaysLabel => '¿Cuántos días a la semana vas a entrenar?';
+
+  @override
+  String get trainingLocationLabel => '¿Dónde entrenas?';
+
+  @override
+  String get experienceLabel => 'Tu experiencia';
+
+  @override
+  String get seeMyPlan => 'Ver mi plan';
+
+  @override
+  String numberBetween(int min, int max) {
+    return 'Debe estar entre $min y $max';
+  }
+
+  @override
+  String get createPlanTitle => 'Crea tu plan';
+
+  @override
+  String get createPlanBody =>
+      'Calcula cuántas calorías y cuánta proteína necesitas según tu objetivo.';
+
+  @override
+  String caloriesPerDay(String calories) {
+    return '$calories kcal al día';
+  }
+
+  @override
+  String maintenanceCalories(String calories) {
+    return 'Tu mantenimiento: $calories kcal';
+  }
+
+  @override
+  String weeklyChange(String change) {
+    return 'Cambio esperado: $change kg por semana';
+  }
+
+  @override
+  String get protein => 'Proteína';
+
+  @override
+  String get carbs => 'Carbohidratos';
+
+  @override
+  String get fat => 'Grasa';
+
+  @override
+  String gramsValue(int grams) {
+    return '$grams g';
+  }
+
+  @override
+  String get minorNote =>
+      'Eres menor de edad: no te recomendamos comer por debajo de tu mantenimiento. Enfócate en entrenar bien y comer variado, y consulta a un médico o nutricionista.';
+
+  @override
+  String get minimumNote =>
+      'Tu meta se subió al mínimo recomendado. No comas menos sin supervisión de un profesional.';
+
+  @override
+  String get missingWeight => 'Registra tu peso para calcular tu plan.';
+
+  @override
+  String get yourWeight => 'Tu peso';
+
+  @override
+  String get logWeight => 'Registrar peso';
+
+  @override
+  String get weightLogged => 'Peso guardado';
+
+  @override
+  String get tipsTitle => 'Consejos';
+
+  @override
+  String get tipCut1 =>
+      'Come proteína en cada comida: pollo, huevos, atún, queso blanco o caraotas.';
+
+  @override
+  String get tipCut2 =>
+      'Llena medio plato con vegetales: quitan el hambre con pocas calorías.';
+
+  @override
+  String get tipCut3 =>
+      'Cuidado con lo frito: una empanada frita tiene mucho más aceite que una arepa asada.';
+
+  @override
+  String get tipCut4 =>
+      'Baja entre 0,5 y 1 % de tu peso por semana. Más rápido suele costarte músculo.';
+
+  @override
+  String get tipBulk1 =>
+      'Come un poco más de lo que gastas, no «todo lo que puedas»: así ganas músculo y no tanta grasa.';
+
+  @override
+  String get tipBulk2 =>
+      'Suma calorías fáciles: arepa con queso y aguacate, plátano, avena, mantequilla de maní.';
+
+  @override
+  String get tipBulk3 => 'Reparte la proteína en 3 o 4 comidas al día.';
+
+  @override
+  String get tipBulk4 =>
+      'Si no subes de peso en 2 semanas, agrega unas 200 kcal al día.';
+
+  @override
+  String get tipRecomp1 =>
+      'Si estás empezando, puedes perder grasa y ganar músculo a la vez. ¡Aprovéchalo!';
+
+  @override
+  String get tipRecomp2 =>
+      'La prioridad es entrenar fuerte y llegar a tu proteína todos los días.';
+
+  @override
+  String get tipRecomp3 =>
+      'No te guíes solo por la balanza: mide tu cintura y tómate fotos cada mes.';
+
+  @override
+  String get tipRecomp4 =>
+      'Duerme de 7 a 9 horas: ahí es donde se construye el músculo.';
+
+  @override
+  String get tipMaintain1 =>
+      'Come parecido a lo que gastas y pésate una vez por semana.';
+
+  @override
+  String get tipMaintain2 =>
+      'Si tu peso sube o baja más de 1 kg en un mes, ajusta un poco tus porciones.';
+
+  @override
+  String get tipGeneral1 =>
+      'Toma agua durante el día, sobre todo si entrenas con calor.';
+
+  @override
+  String get tipGeneral2 =>
+      'Esto es una guía, no un consejo médico. Si tienes una condición de salud, consulta a un profesional.';
 }

@@ -618,6 +618,432 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Series'**
   String get setsLabel;
+
+  /// No description provided for @navNutrition.
+  ///
+  /// In es, this message translates to:
+  /// **'Nutrición'**
+  String get navNutrition;
+
+  /// No description provided for @next.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get next;
+
+  /// No description provided for @back.
+  ///
+  /// In es, this message translates to:
+  /// **'Atrás'**
+  String get back;
+
+  /// No description provided for @notNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora no'**
+  String get notNow;
+
+  /// No description provided for @edit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar'**
+  String get edit;
+
+  /// No description provided for @goalCut.
+  ///
+  /// In es, this message translates to:
+  /// **'Definición'**
+  String get goalCut;
+
+  /// No description provided for @goalCutDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Perder grasa sin perder músculo.'**
+  String get goalCutDescription;
+
+  /// No description provided for @goalBulk.
+  ///
+  /// In es, this message translates to:
+  /// **'Volumen'**
+  String get goalBulk;
+
+  /// No description provided for @goalBulkDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Ganar músculo y fuerza.'**
+  String get goalBulkDescription;
+
+  /// No description provided for @goalRecomp.
+  ///
+  /// In es, this message translates to:
+  /// **'Recomposición'**
+  String get goalRecomp;
+
+  /// No description provided for @goalRecompDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eres «gordiflaco»? Perder grasa y ganar músculo a la vez. Ideal si estás empezando.'**
+  String get goalRecompDescription;
+
+  /// No description provided for @goalMaintain.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantenimiento'**
+  String get goalMaintain;
+
+  /// No description provided for @goalMaintainDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantener tu peso y mejorar tu forma física.'**
+  String get goalMaintainDescription;
+
+  /// No description provided for @sexMale.
+  ///
+  /// In es, this message translates to:
+  /// **'Hombre'**
+  String get sexMale;
+
+  /// No description provided for @sexFemale.
+  ///
+  /// In es, this message translates to:
+  /// **'Mujer'**
+  String get sexFemale;
+
+  /// No description provided for @experienceBeginner.
+  ///
+  /// In es, this message translates to:
+  /// **'Principiante'**
+  String get experienceBeginner;
+
+  /// No description provided for @experienceIntermediate.
+  ///
+  /// In es, this message translates to:
+  /// **'Intermedio'**
+  String get experienceIntermediate;
+
+  /// No description provided for @experienceAdvanced.
+  ///
+  /// In es, this message translates to:
+  /// **'Avanzado'**
+  String get experienceAdvanced;
+
+  /// No description provided for @dailySitting.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso el día sentado'**
+  String get dailySitting;
+
+  /// No description provided for @dailySittingDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Oficina, estudio, manejar.'**
+  String get dailySittingDescription;
+
+  /// No description provided for @dailyOnFeet.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso el día de pie o caminando'**
+  String get dailyOnFeet;
+
+  /// No description provided for @dailyOnFeetDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Comercio, docencia, caminar mucho.'**
+  String get dailyOnFeetDescription;
+
+  /// No description provided for @dailyPhysicalJob.
+  ///
+  /// In es, this message translates to:
+  /// **'Tengo un trabajo físico'**
+  String get dailyPhysicalJob;
+
+  /// No description provided for @dailyPhysicalJobDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Construcción, carga, campo.'**
+  String get dailyPhysicalJobDescription;
+
+  /// No description provided for @locationGym.
+  ///
+  /// In es, this message translates to:
+  /// **'Gimnasio'**
+  String get locationGym;
+
+  /// No description provided for @locationHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Casa'**
+  String get locationHome;
+
+  /// No description provided for @onboardingWelcome.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Bienvenido! Responde 3 preguntas y te armamos tu plan. Todo se queda en tu teléfono.'**
+  String get onboardingWelcome;
+
+  /// No description provided for @questionGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuál es tu objetivo?'**
+  String get questionGoal;
+
+  /// No description provided for @questionAboutYou.
+  ///
+  /// In es, this message translates to:
+  /// **'Sobre ti'**
+  String get questionAboutYou;
+
+  /// No description provided for @questionActivity.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu actividad'**
+  String get questionActivity;
+
+  /// No description provided for @sexLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Sexo'**
+  String get sexLabel;
+
+  /// No description provided for @ageLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Edad'**
+  String get ageLabel;
+
+  /// No description provided for @heightCmLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Estatura (cm)'**
+  String get heightCmLabel;
+
+  /// No description provided for @weightLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso (kg)'**
+  String get weightLabel;
+
+  /// No description provided for @trainingDaysLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuántos días a la semana vas a entrenar?'**
+  String get trainingDaysLabel;
+
+  /// No description provided for @trainingLocationLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Dónde entrenas?'**
+  String get trainingLocationLabel;
+
+  /// No description provided for @experienceLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu experiencia'**
+  String get experienceLabel;
+
+  /// No description provided for @seeMyPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver mi plan'**
+  String get seeMyPlan;
+
+  /// No description provided for @numberBetween.
+  ///
+  /// In es, this message translates to:
+  /// **'Debe estar entre {min} y {max}'**
+  String numberBetween(int min, int max);
+
+  /// No description provided for @createPlanTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Crea tu plan'**
+  String get createPlanTitle;
+
+  /// No description provided for @createPlanBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Calcula cuántas calorías y cuánta proteína necesitas según tu objetivo.'**
+  String get createPlanBody;
+
+  /// No description provided for @caloriesPerDay.
+  ///
+  /// In es, this message translates to:
+  /// **'{calories} kcal al día'**
+  String caloriesPerDay(String calories);
+
+  /// No description provided for @maintenanceCalories.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu mantenimiento: {calories} kcal'**
+  String maintenanceCalories(String calories);
+
+  /// No description provided for @weeklyChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambio esperado: {change} kg por semana'**
+  String weeklyChange(String change);
+
+  /// No description provided for @protein.
+  ///
+  /// In es, this message translates to:
+  /// **'Proteína'**
+  String get protein;
+
+  /// No description provided for @carbs.
+  ///
+  /// In es, this message translates to:
+  /// **'Carbohidratos'**
+  String get carbs;
+
+  /// No description provided for @fat.
+  ///
+  /// In es, this message translates to:
+  /// **'Grasa'**
+  String get fat;
+
+  /// No description provided for @gramsValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{grams} g'**
+  String gramsValue(int grams);
+
+  /// No description provided for @minorNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Eres menor de edad: no te recomendamos comer por debajo de tu mantenimiento. Enfócate en entrenar bien y comer variado, y consulta a un médico o nutricionista.'**
+  String get minorNote;
+
+  /// No description provided for @minimumNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu meta se subió al mínimo recomendado. No comas menos sin supervisión de un profesional.'**
+  String get minimumNote;
+
+  /// No description provided for @missingWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra tu peso para calcular tu plan.'**
+  String get missingWeight;
+
+  /// No description provided for @yourWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu peso'**
+  String get yourWeight;
+
+  /// No description provided for @logWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar peso'**
+  String get logWeight;
+
+  /// No description provided for @weightLogged.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso guardado'**
+  String get weightLogged;
+
+  /// No description provided for @tipsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Consejos'**
+  String get tipsTitle;
+
+  /// No description provided for @tipCut1.
+  ///
+  /// In es, this message translates to:
+  /// **'Come proteína en cada comida: pollo, huevos, atún, queso blanco o caraotas.'**
+  String get tipCut1;
+
+  /// No description provided for @tipCut2.
+  ///
+  /// In es, this message translates to:
+  /// **'Llena medio plato con vegetales: quitan el hambre con pocas calorías.'**
+  String get tipCut2;
+
+  /// No description provided for @tipCut3.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuidado con lo frito: una empanada frita tiene mucho más aceite que una arepa asada.'**
+  String get tipCut3;
+
+  /// No description provided for @tipCut4.
+  ///
+  /// In es, this message translates to:
+  /// **'Baja entre 0,5 y 1 % de tu peso por semana. Más rápido suele costarte músculo.'**
+  String get tipCut4;
+
+  /// No description provided for @tipBulk1.
+  ///
+  /// In es, this message translates to:
+  /// **'Come un poco más de lo que gastas, no «todo lo que puedas»: así ganas músculo y no tanta grasa.'**
+  String get tipBulk1;
+
+  /// No description provided for @tipBulk2.
+  ///
+  /// In es, this message translates to:
+  /// **'Suma calorías fáciles: arepa con queso y aguacate, plátano, avena, mantequilla de maní.'**
+  String get tipBulk2;
+
+  /// No description provided for @tipBulk3.
+  ///
+  /// In es, this message translates to:
+  /// **'Reparte la proteína en 3 o 4 comidas al día.'**
+  String get tipBulk3;
+
+  /// No description provided for @tipBulk4.
+  ///
+  /// In es, this message translates to:
+  /// **'Si no subes de peso en 2 semanas, agrega unas 200 kcal al día.'**
+  String get tipBulk4;
+
+  /// No description provided for @tipRecomp1.
+  ///
+  /// In es, this message translates to:
+  /// **'Si estás empezando, puedes perder grasa y ganar músculo a la vez. ¡Aprovéchalo!'**
+  String get tipRecomp1;
+
+  /// No description provided for @tipRecomp2.
+  ///
+  /// In es, this message translates to:
+  /// **'La prioridad es entrenar fuerte y llegar a tu proteína todos los días.'**
+  String get tipRecomp2;
+
+  /// No description provided for @tipRecomp3.
+  ///
+  /// In es, this message translates to:
+  /// **'No te guíes solo por la balanza: mide tu cintura y tómate fotos cada mes.'**
+  String get tipRecomp3;
+
+  /// No description provided for @tipRecomp4.
+  ///
+  /// In es, this message translates to:
+  /// **'Duerme de 7 a 9 horas: ahí es donde se construye el músculo.'**
+  String get tipRecomp4;
+
+  /// No description provided for @tipMaintain1.
+  ///
+  /// In es, this message translates to:
+  /// **'Come parecido a lo que gastas y pésate una vez por semana.'**
+  String get tipMaintain1;
+
+  /// No description provided for @tipMaintain2.
+  ///
+  /// In es, this message translates to:
+  /// **'Si tu peso sube o baja más de 1 kg en un mes, ajusta un poco tus porciones.'**
+  String get tipMaintain2;
+
+  /// No description provided for @tipGeneral1.
+  ///
+  /// In es, this message translates to:
+  /// **'Toma agua durante el día, sobre todo si entrenas con calor.'**
+  String get tipGeneral1;
+
+  /// No description provided for @tipGeneral2.
+  ///
+  /// In es, this message translates to:
+  /// **'Esto es una guía, no un consejo médico. Si tienes una condición de salud, consulta a un profesional.'**
+  String get tipGeneral2;
 }
 
 class _AppLocalizationsDelegate

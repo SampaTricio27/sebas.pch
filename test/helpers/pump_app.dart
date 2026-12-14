@@ -5,20 +5,27 @@ import 'package:gym_app/core/theme/app_theme.dart';
 import 'package:gym_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gym_app/features/exercises/data/exercise_repository.dart';
+import 'package:gym_app/features/nutrition/data/profile_repository.dart';
 import 'package:gym_app/features/workouts/data/workout_repository.dart';
 
+import 'fake_profile_repository.dart';
 import 'fake_workout_repository.dart';
 
 /// Starts the whole app with in-memory fake repositories.
+/// By default the user already has a profile (no welcome questionnaire).
 Future<void> pumpApp(
   WidgetTester tester, {
   required FakeWorkoutRepository workouts,
+  FakeProfileRepository? profile,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         workoutRepositoryProvider.overrideWithValue(workouts),
         exerciseRepositoryProvider.overrideWithValue(FakeExerciseRepository()),
+        profileRepositoryProvider.overrideWithValue(
+          profile ?? FakeProfileRepository.withProfile(),
+        ),
       ],
       child: const GymApp(),
     ),
@@ -39,15 +46,20 @@ Future<void> pumpScreen(
   WidgetTester tester,
   Widget screen, {
   required FakeWorkoutRepository workouts,
+  FakeProfileRepository? profile,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         workoutRepositoryProvider.overrideWithValue(workouts),
         exerciseRepositoryProvider.overrideWithValue(FakeExerciseRepository()),
+        profileRepositoryProvider.overrideWithValue(
+          profile ?? FakeProfileRepository.withProfile(),
+        ),
       ],
       child: MaterialApp(
         theme: AppTheme.light,
+        debugShowCheckedModeBanner: false,
         locale: const Locale('es'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

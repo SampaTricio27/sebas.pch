@@ -33,3 +33,55 @@ extension EquipmentLabel on Equipment {
     Equipment.other => l10n.equipmentOther,
   };
 }
+
+extension FitnessGoalLabel on FitnessGoal {
+  String label(AppLocalizations l10n) => switch (this) {
+    FitnessGoal.cut => l10n.goalCut,
+    FitnessGoal.bulk => l10n.goalBulk,
+    FitnessGoal.recomp => l10n.goalRecomp,
+    FitnessGoal.maintain => l10n.goalMaintain,
+  };
+
+  String description(AppLocalizations l10n) => switch (this) {
+    FitnessGoal.cut => l10n.goalCutDescription,
+    FitnessGoal.bulk => l10n.goalBulkDescription,
+    FitnessGoal.recomp => l10n.goalRecompDescription,
+    FitnessGoal.maintain => l10n.goalMaintainDescription,
+  };
+}
+
+extension SexLabel on Sex {
+  String label(AppLocalizations l10n) => switch (this) {
+    Sex.male => l10n.sexMale,
+    Sex.female => l10n.sexFemale,
+  };
+}
+
+extension ExperienceLevelLabel on ExperienceLevel {
+  String label(AppLocalizations l10n) => switch (this) {
+    ExperienceLevel.beginner => l10n.experienceBeginner,
+    ExperienceLevel.intermediate => l10n.experienceIntermediate,
+    ExperienceLevel.advanced => l10n.experienceAdvanced,
+  };
+}
+
+extension DailyActivityLabel on DailyActivity {
+  String label(AppLocalizations l10n) => switch (this) {
+    DailyActivity.sitting => l10n.dailySitting,
+    DailyActivity.onFeet => l10n.dailyOnFeet,
+    DailyActivity.physicalJob => l10n.dailyPhysicalJob,
+  };
+
+  String description(AppLocalizations l10n) => switch (this) {
+    DailyActivity.sitting => l10n.dailySittingDescription,
+    DailyActivity.onFeet => l10n.dailyOnFeetDescription,
+    DailyActivity.physicalJob => l10n.dailyPhysicalJobDescription,
+  };
+}
+
+extension TrainingLocationLabel on TrainingLocation {
+  String label(AppLocalizations l10n) => switch (this) {
+    TrainingLocation.gym => l10n.locationGym,
+    TrainingLocation.home => l10n.locationHome,
+  };
+}
