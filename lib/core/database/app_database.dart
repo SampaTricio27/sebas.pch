@@ -8,6 +8,7 @@ import 'app_database.steps.dart';
 import 'tables/body_weight_entries_table.dart';
 import 'tables/exercise_sets_table.dart';
 import 'tables/exercises_table.dart';
+import 'tables/food_tables.dart';
 import 'tables/routines_table.dart';
 import 'tables/workout_exercises_table.dart';
 import 'tables/user_profiles_table.dart';
@@ -26,6 +27,8 @@ part 'app_database.g.dart';
     Routines,
     RoutineDays,
     RoutineDayExercises,
+    CustomFoods,
+    FoodLogEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -36,7 +39,7 @@ class AppDatabase extends _$AppDatabase {
   /// `dart run drift_dev make-migrations` and write the new step in
   /// [migration]. Never edit an old step: phones may still need it.
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -70,6 +73,11 @@ class AppDatabase extends _$AppDatabase {
           schema.workoutExercises,
           schema.workoutExercises.targetRepsMax,
         );
+      },
+      from3To4: (m, schema) async {
+        await m.createTable(schema.customFoods);
+        await m.createTable(schema.foodLogEntries);
+        await m.createIndex(schema.idxFoodLogEatenAt);
       },
     ),
     beforeOpen: (details) async {

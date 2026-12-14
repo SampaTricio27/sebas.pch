@@ -43,3 +43,21 @@ enum ExperienceLevel { beginner, intermediate, advanced }
 enum DailyActivity { sitting, onFeet, physicalJob }
 
 enum TrainingLocation { gym, home }
+
+/// When a food was eaten. Stored as text in `food_log_entries`.
+enum Meal { breakfast, lunch, dinner, snack }
+
+/// Groups the food catalog in the picker. Not stored (custom foods are
+/// always [other]).
+enum FoodCategory {
+  arepas,
+  dishes,
+  proteins,
+  sides,
+  dairyEggs,
+  breads,
+  fruits,
+  sweets,
+  drinks,
+  other,
+}

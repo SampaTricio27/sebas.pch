@@ -68,7 +68,7 @@ de bienvenida y luego un inicio con resumen del día y botón al asistente.
 - Enums guardados como texto (`textEnum`): nunca renombrar un valor sin migración.
 - Ejercicios precargados con id estable (`stableId`, UUID v5): la misma clave da el
   mismo id en todos los teléfonos. No cambiar las claves de `default_exercises.dart`.
-- **Migraciones** (versión actual: 3):
+- **Migraciones** (versión actual: 4):
   1. ANTES de tocar tablas, el esquema actual ya debe estar en `drift_schemas/`.
   2. Cambiar tablas, subir `schemaVersion`, `dart run build_runner build`.
   3. `dart run drift_dev make-migrations` → genera `app_database.steps.dart`, la foto
@@ -177,6 +177,18 @@ lib/
   Reps compuestos: volumen/definición 6–10, recomposición/mantenimiento 8–12, casa 10–20.
   Definición agrega un ejercicio final de acondicionamiento.
 - Siguiente día = el que sigue al último entrenado de la rutina (`nextDayIndex`).
+
+## Modelo de datos (comida, v4)
+- El **catálogo venezolano vive en código** (`features/food/data/food_catalog.dart`), no
+  en la BD: corregir un valor solo requiere actualizar la app. Id estable
+  `stableId('food/<clave>')`; no cambiar las claves. Valores **por porción típica**
+  («1 arepa mediana», 100 g), aproximados. Una prueba exige kcal ≈ 4P + 4C + 9G (±15 %).
+- `custom_foods`: comidas del usuario, por porción (serving_name, serving_grams?, kcal,
+  protein_g, carbs_g, fat_g).
+- `food_log_entries`: diario (food_id sin FK, food_name, serving_name, servings > 0, meal,
+  eaten_at, y los **totales copiados** kcal/protein_g/carbs_g/fat_g). Corregir un alimento
+  no cambia días pasados; editar porciones escala la copia guardada.
+- Un día del diario = día local (`watchDay`). Comida sugerida por la hora (`mealForTime`).
 
 ## Generación de código
 - Tras cambiar tablas: `dart run build_runner build`.
