@@ -27,6 +27,30 @@ y por qué en cada paso.
 4. Contador de calorías con comida venezolana (arepa, cachapa, pabellón, empanadas…).
 5. Todo funcionando sin conexión.
 
+## Hoja de ruta (aprobada 2026-12-14)
+Principio: **la IA es una capa encima, no el cimiento.** Todo lo esencial funciona
+offline con reglas y datos propios; la IA (cuando haya internet) usa esas piezas.
+
+**Fase 1 — offline y gratis**
+1. Pantallas para registrar entrenamientos ← *en curso*
+2. Calendario con racha (días entrenados, total del mes)
+3. Perfil + cuestionario inicial + calculadora de calorías/macros por objetivo
+   (definición, volumen, recomposición/"gordiflaco"; Mifflin-St Jeor)
+4. Generador de rutinas por reglas (objetivo, nivel, días, gym/casa) con el catálogo
+5. Base de comida venezolana + contador de calorías
+
+**Fase 2 — con internet:** Supabase (cuentas + sync) y chatbot de IA. La clave de la
+API va en una Edge Function, nunca en la app; límite de mensajes por usuario. La IA
+traduce lo que dice el usuario a datos de NUESTRA base (comida, ejercicios) y sus
+respuestas se validan antes de guardarse. Avisos: no es consejo médico; cuidado con
+menores y trastornos alimenticios.
+
+**Fase 3:** competencias entre amigos (empezar por constancia/progreso relativo,
+no por peso máximo, para evitar trampas y comparaciones injustas).
+
+La pantalla inicial NO es el chat (sin internet se vería rota): primero un cuestionario
+de bienvenida y luego un inicio con resumen del día y botón al asistente.
+
 ## Forma de trabajo
 - Pasos pequeños. Nunca hacer toda la app de una vez.
 - Antes de programar algo nuevo: proponer estructura/modelo de datos y **esperar aprobación**.
@@ -57,6 +81,24 @@ lib/
 └── features/<funcionalidad>/{data,presentation}
 ```
 - `data/` (repositorio) es lo único que toca la BD; las pantallas no usan Drift directamente.
+- Providers de pantalla en `features/<f>/presentation/*_providers.dart`.
+
+## Interfaz
+- Flutter 3.50 usa el paquete **`material_ui`** (Material fuera del framework):
+  importar `package:material_ui/material_ui.dart`, no `package:flutter/material.dart`.
+- Textos: `lib/l10n/app_es.arb` → `flutter gen-l10n` (automático con `generate: true`).
+  Usar `AppLocalizations.of(context).clave`. Nunca escribir textos fijos en los widgets.
+  No hace falta `flutter_localizations`: `material_ui` ya trae las traducciones.
+- Tema en `core/theme/app_theme.dart` (un color semilla, claro/oscuro según el sistema).
+- Botones grandes (56 px): se usan con las manos sudadas en el gym.
+
+## Pruebas
+- Repositorios: BD real en memoria (`AppDatabase(NativeDatabase.memory())`).
+- Pantallas (widget tests): **repositorio falso** (`test/helpers/fake_*`) con
+  `overrideWithValue`. NO usar Drift en widget tests: sus `watch()` dejan la prueba
+  colgada con el reloj falso de `testWidgets`.
+- Con el cronómetro en pantalla, NO usar `pumpAndSettle` (nunca termina): usar
+  `settle()` (pump + 1 s).
 
 ## Reglas de los repositorios
 - Toda escritura actualiza `updatedAt`. Nunca se borra de verdad: se pone `deletedAt`,
@@ -93,3 +135,5 @@ lib/
 | 2026-12-14 | Tablas Drift + ejercicios precargados + pruebas   | Hecho      |
 | 2026-12-14 | Fechas guardadas como texto ISO-8601 (UTC)        | Hecho      |
 | 2026-12-14 | WorkoutRepository + pruebas                       | Hecho      |
+| 2026-12-14 | Hoja de ruta: fase 1 offline, IA fase 2, competencias fase 3 | Aprobado |
+| 2026-12-14 | Paso 4a: textos es, tema, inicio, entrenamiento en curso | Hecho |
