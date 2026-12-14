@@ -7,6 +7,7 @@ import 'features/home/presentation/home_screen.dart';
 import 'features/nutrition/presentation/nutrition_providers.dart';
 import 'features/nutrition/presentation/nutrition_screen.dart';
 import 'features/nutrition/presentation/profile_questionnaire_screen.dart';
+import 'features/routines/presentation/routine_screen.dart';
 import 'features/workouts/presentation/workout_providers.dart';
 import 'l10n/app_localizations.dart';
 
@@ -51,7 +52,12 @@ class _AppShellState extends ConsumerState<AppShell> {
       // and each tab remembers its scroll position.
       body: IndexedStack(
         index: _index,
-        children: const [HomeScreen(), HistoryScreen(), NutritionScreen()],
+        children: const [
+          HomeScreen(),
+          RoutineScreen(),
+          HistoryScreen(),
+          NutritionScreen(),
+        ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
@@ -61,6 +67,11 @@ class _AppShellState extends ConsumerState<AppShell> {
             icon: const Icon(Icons.home_outlined),
             selectedIcon: const Icon(Icons.home),
             label: l10n.navHome,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.fitness_center_outlined),
+            selectedIcon: const Icon(Icons.fitness_center),
+            label: l10n.navRoutine,
           ),
           NavigationDestination(
             icon: const Icon(Icons.calendar_month_outlined),

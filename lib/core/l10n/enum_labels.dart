@@ -1,4 +1,5 @@
 import '../../l10n/app_localizations.dart';
+import '../../features/routines/domain/routine_generator.dart';
 import '../database/enums.dart';
 
 /// Spanish names for the enums stored in the database.
@@ -83,5 +84,16 @@ extension TrainingLocationLabel on TrainingLocation {
   String label(AppLocalizations l10n) => switch (this) {
     TrainingLocation.gym => l10n.locationGym,
     TrainingLocation.home => l10n.locationHome,
+  };
+}
+
+extension DayKindLabel on DayKind {
+  String label(AppLocalizations l10n) => switch (this) {
+    DayKind.fullBody => l10n.dayKindFullBody,
+    DayKind.upper => l10n.dayKindUpper,
+    DayKind.lower => l10n.dayKindLower,
+    DayKind.push => l10n.dayKindPush,
+    DayKind.pull => l10n.dayKindPull,
+    DayKind.legs => l10n.dayKindLegs,
   };
 }

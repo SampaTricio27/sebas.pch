@@ -1044,6 +1044,180 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Esto es una guía, no un consejo médico. Si tienes una condición de salud, consulta a un profesional.'**
   String get tipGeneral2;
+
+  /// No description provided for @navRoutine.
+  ///
+  /// In es, this message translates to:
+  /// **'Rutina'**
+  String get navRoutine;
+
+  /// No description provided for @dayKindFullBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuerpo completo'**
+  String get dayKindFullBody;
+
+  /// No description provided for @dayKindUpper.
+  ///
+  /// In es, this message translates to:
+  /// **'Tren superior'**
+  String get dayKindUpper;
+
+  /// No description provided for @dayKindLower.
+  ///
+  /// In es, this message translates to:
+  /// **'Tren inferior'**
+  String get dayKindLower;
+
+  /// No description provided for @dayKindPush.
+  ///
+  /// In es, this message translates to:
+  /// **'Empuje'**
+  String get dayKindPush;
+
+  /// No description provided for @dayKindPull.
+  ///
+  /// In es, this message translates to:
+  /// **'Tirón'**
+  String get dayKindPull;
+
+  /// No description provided for @dayKindLegs.
+  ///
+  /// In es, this message translates to:
+  /// **'Piernas'**
+  String get dayKindLegs;
+
+  /// No description provided for @daysCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 día} other{{count} días}}'**
+  String daysCount(int count);
+
+  /// No description provided for @routineEmptyBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Te armamos una rutina según tu objetivo, tu nivel y los días que tienes. Gratis y sin internet.'**
+  String get routineEmptyBody;
+
+  /// No description provided for @createMyRoutine.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear mi rutina'**
+  String get createMyRoutine;
+
+  /// No description provided for @createRoutineNeedsProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero cuéntanos tu objetivo'**
+  String get createRoutineNeedsProfile;
+
+  /// No description provided for @presetsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Rutinas prediseñadas'**
+  String get presetsTitle;
+
+  /// No description provided for @presetBeginner.
+  ///
+  /// In es, this message translates to:
+  /// **'Principiante'**
+  String get presetBeginner;
+
+  /// No description provided for @presetBeginnerDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'3 días · cuerpo completo · gimnasio'**
+  String get presetBeginnerDescription;
+
+  /// No description provided for @presetHypertrophy.
+  ///
+  /// In es, this message translates to:
+  /// **'Hipertrofia'**
+  String get presetHypertrophy;
+
+  /// No description provided for @presetHypertrophyDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'4 días · tren superior e inferior · gimnasio'**
+  String get presetHypertrophyDescription;
+
+  /// No description provided for @presetHome.
+  ///
+  /// In es, this message translates to:
+  /// **'En casa sin equipos'**
+  String get presetHome;
+
+  /// No description provided for @presetHomeDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'3 días · cuerpo completo · sin pesas'**
+  String get presetHomeDescription;
+
+  /// No description provided for @routineSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Rutina lista!'**
+  String get routineSaved;
+
+  /// No description provided for @nextDayTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy te toca'**
+  String get nextDayTitle;
+
+  /// No description provided for @startDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar'**
+  String get startDay;
+
+  /// No description provided for @startThisDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar este día'**
+  String get startThisDay;
+
+  /// No description provided for @changeRoutine.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar rutina'**
+  String get changeRoutine;
+
+  /// No description provided for @daysCappedNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Como estás empezando, te recomendamos máximo 4 días a la semana: el músculo crece cuando descansas.'**
+  String get daysCappedNote;
+
+  /// No description provided for @setsTimesReps.
+  ///
+  /// In es, this message translates to:
+  /// **'{sets} × {min}–{max}'**
+  String setsTimesReps(int sets, int min, int max);
+
+  /// No description provided for @restTime.
+  ///
+  /// In es, this message translates to:
+  /// **'descanso {time}'**
+  String restTime(String time);
+
+  /// No description provided for @targetSetsReps.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo: {sets} × {min}–{max}'**
+  String targetSetsReps(int sets, int min, int max);
+
+  /// No description provided for @workoutAlreadyInProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya tienes un entrenamiento en curso'**
+  String get workoutAlreadyInProgress;
+
+  /// No description provided for @freeWorkout.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenamiento libre'**
+  String get freeWorkout;
 }
 
 class _AppLocalizationsDelegate

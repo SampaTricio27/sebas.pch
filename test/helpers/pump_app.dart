@@ -6,9 +6,11 @@ import 'package:gym_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gym_app/features/exercises/data/exercise_repository.dart';
 import 'package:gym_app/features/nutrition/data/profile_repository.dart';
+import 'package:gym_app/features/routines/data/routine_repository.dart';
 import 'package:gym_app/features/workouts/data/workout_repository.dart';
 
 import 'fake_profile_repository.dart';
+import 'fake_routine_repository.dart';
 import 'fake_workout_repository.dart';
 
 /// Starts the whole app with in-memory fake repositories.
@@ -17,6 +19,7 @@ Future<void> pumpApp(
   WidgetTester tester, {
   required FakeWorkoutRepository workouts,
   FakeProfileRepository? profile,
+  FakeRoutineRepository? routines,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -25,6 +28,9 @@ Future<void> pumpApp(
         exerciseRepositoryProvider.overrideWithValue(FakeExerciseRepository()),
         profileRepositoryProvider.overrideWithValue(
           profile ?? FakeProfileRepository.withProfile(),
+        ),
+        routineRepositoryProvider.overrideWithValue(
+          routines ?? FakeRoutineRepository(),
         ),
       ],
       child: const GymApp(),
@@ -47,6 +53,7 @@ Future<void> pumpScreen(
   Widget screen, {
   required FakeWorkoutRepository workouts,
   FakeProfileRepository? profile,
+  FakeRoutineRepository? routines,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -55,6 +62,9 @@ Future<void> pumpScreen(
         exerciseRepositoryProvider.overrideWithValue(FakeExerciseRepository()),
         profileRepositoryProvider.overrideWithValue(
           profile ?? FakeProfileRepository.withProfile(),
+        ),
+        routineRepositoryProvider.overrideWithValue(
+          routines ?? FakeRoutineRepository(),
         ),
       ],
       child: MaterialApp(

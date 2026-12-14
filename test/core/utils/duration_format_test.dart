@@ -25,4 +25,10 @@ void main() {
       '1 h 05 min',
     );
   });
+
+  test('formatRest', () {
+    expect(formatRest(150), '2:30');
+    expect(formatRest(60), '1:00');
+    expect(formatRest(45), '0:45');
+  });
 }

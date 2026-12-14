@@ -561,4 +561,108 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tipGeneral2 =>
       'Esto es una guía, no un consejo médico. Si tienes una condición de salud, consulta a un profesional.';
+
+  @override
+  String get navRoutine => 'Rutina';
+
+  @override
+  String get dayKindFullBody => 'Cuerpo completo';
+
+  @override
+  String get dayKindUpper => 'Tren superior';
+
+  @override
+  String get dayKindLower => 'Tren inferior';
+
+  @override
+  String get dayKindPush => 'Empuje';
+
+  @override
+  String get dayKindPull => 'Tirón';
+
+  @override
+  String get dayKindLegs => 'Piernas';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días',
+      one: '1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routineEmptyBody =>
+      'Te armamos una rutina según tu objetivo, tu nivel y los días que tienes. Gratis y sin internet.';
+
+  @override
+  String get createMyRoutine => 'Crear mi rutina';
+
+  @override
+  String get createRoutineNeedsProfile => 'Primero cuéntanos tu objetivo';
+
+  @override
+  String get presetsTitle => 'Rutinas prediseñadas';
+
+  @override
+  String get presetBeginner => 'Principiante';
+
+  @override
+  String get presetBeginnerDescription => '3 días · cuerpo completo · gimnasio';
+
+  @override
+  String get presetHypertrophy => 'Hipertrofia';
+
+  @override
+  String get presetHypertrophyDescription =>
+      '4 días · tren superior e inferior · gimnasio';
+
+  @override
+  String get presetHome => 'En casa sin equipos';
+
+  @override
+  String get presetHomeDescription => '3 días · cuerpo completo · sin pesas';
+
+  @override
+  String get routineSaved => '¡Rutina lista!';
+
+  @override
+  String get nextDayTitle => 'Hoy te toca';
+
+  @override
+  String get startDay => 'Empezar';
+
+  @override
+  String get startThisDay => 'Empezar este día';
+
+  @override
+  String get changeRoutine => 'Cambiar rutina';
+
+  @override
+  String get daysCappedNote =>
+      'Como estás empezando, te recomendamos máximo 4 días a la semana: el músculo crece cuando descansas.';
+
+  @override
+  String setsTimesReps(int sets, int min, int max) {
+    return '$sets × $min–$max';
+  }
+
+  @override
+  String restTime(String time) {
+    return 'descanso $time';
+  }
+
+  @override
+  String targetSetsReps(int sets, int min, int max) {
+    return 'Objetivo: $sets × $min–$max';
+  }
+
+  @override
+  String get workoutAlreadyInProgress => 'Ya tienes un entrenamiento en curso';
+
+  @override
+  String get freeWorkout => 'Entrenamiento libre';
 }

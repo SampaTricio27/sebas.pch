@@ -15,3 +15,10 @@ String formatDurationShort(Duration duration) {
   if (hours == 0) return '$minutes min';
   return '$hours h ${minutes.toString().padLeft(2, '0')} min';
 }
+
+/// Rest time as on a gym clock: 90 s -> "1:30", 45 s -> "0:45".
+String formatRest(int seconds) {
+  final minutes = seconds ~/ 60;
+  final rest = (seconds % 60).toString().padLeft(2, '0');
+  return '$minutes:$rest';
+}

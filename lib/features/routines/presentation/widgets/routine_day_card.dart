@@ -1,0 +1,84 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/utils/duration_format.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../data/routine_models.dart';
+
+/// One routine day: its exercises with sets × reps and rest.
+class RoutineDayCard extends StatelessWidget {
+  const RoutineDayCard({
+    super.key,
+    required this.day,
+    required this.onStart,
+    this.highlighted = false,
+  });
+
+  final RoutineDayDetail day;
+  final VoidCallback onStart;
+
+  /// The next day to train gets a different color.
+  final bool highlighted;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return Card.filled(
+      margin: const EdgeInsets.only(bottom: 12),
+      color: highlighted ? scheme.primaryContainer : null,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (highlighted)
+              Text(
+                l10n.nextDayTitle,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: scheme.primary,
+                ),
+              ),
+            Text(day.day.name, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 8),
+            for (final e in day.exercises)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(e.exercise.name, style: theme.textTheme.bodyLarge),
+                    Text(
+                      '${l10n.setsTimesReps(e.entry.sets, e.entry.repsMin, e.entry.repsMax)}'
+                      ' · ${l10n.restTime(formatRest(e.entry.restSeconds))}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: highlighted
+                  ? FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(0, 48),
+                      ),
+                      icon: const Icon(Icons.play_arrow),
+                      label: Text(l10n.startDay),
+                      onPressed: onStart,
+                    )
+                  : TextButton.icon(
+                      icon: const Icon(Icons.play_arrow),
+                      label: Text(l10n.startThisDay),
+                      onPressed: onStart,
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

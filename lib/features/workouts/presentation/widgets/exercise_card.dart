@@ -52,7 +52,17 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
                 item.exercise.name,
                 style: theme.textTheme.titleMedium,
               ),
-              subtitle: Text(item.exercise.muscleGroup.label(l10n)),
+              subtitle: Text(
+                [
+                  item.exercise.muscleGroup.label(l10n),
+                  if (item.entry.targetSets case final sets?)
+                    l10n.targetSetsReps(
+                      sets,
+                      item.entry.targetRepsMin ?? 0,
+                      item.entry.targetRepsMax ?? 0,
+                    ),
+                ].join(' · '),
+              ),
               trailing: PopupMenuButton<_CardAction>(
                 onSelected: (_) => _repo.removeExercise(item.entry.id),
                 itemBuilder: (_) => [
@@ -119,7 +129,8 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
     final previous = sets.isEmpty ? null : sets.last;
     final result = await showSetEditor(
       context,
-      reps: previous?.reps ?? 10,
+      // First set: start from the bottom of the routine's target range.
+      reps: previous?.reps ?? widget.item.entry.targetRepsMin ?? 10,
       weightKg: previous?.weightKg ?? 0,
     );
     if (result case SaveSet(:final reps, :final weightKg, :final isWarmup)) {

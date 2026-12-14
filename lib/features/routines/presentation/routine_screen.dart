@@ -1,0 +1,191 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/database/enums.dart';
+import '../../../core/widgets/choice_card.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../nutrition/data/profile_repository.dart';
+import '../../nutrition/presentation/nutrition_providers.dart';
+import '../../nutrition/presentation/profile_questionnaire_screen.dart';
+import '../data/routine_models.dart';
+import '../data/routine_repository.dart';
+import '../domain/routine_generator.dart';
+import 'routine_drafts.dart';
+import 'routine_providers.dart';
+import 'start_routine_day.dart';
+import 'widgets/routine_day_card.dart';
+
+enum _MenuAction { change }
+
+/// The active routine, or the options to create one.
+class RoutineScreen extends ConsumerStatefulWidget {
+  const RoutineScreen({super.key});
+
+  @override
+  ConsumerState<RoutineScreen> createState() => _RoutineScreenState();
+}
+
+class _RoutineScreenState extends ConsumerState<RoutineScreen> {
+  /// True while choosing a new routine to replace the current one.
+  var _changing = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final routine = ref.watch(activeRoutineProvider);
+    final current = routine.value;
+    final showCreator = current == null || _changing;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(current?.routine.name ?? l10n.navRoutine),
+        leading: _changing
+            ? BackButton(onPressed: () => setState(() => _changing = false))
+            : null,
+        actions: [
+          if (!showCreator)
+            PopupMenuButton<_MenuAction>(
+              onSelected: (_) => setState(() => _changing = true),
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: _MenuAction.change,
+                  child: Text(l10n.changeRoutine),
+                ),
+              ],
+            ),
+        ],
+      ),
+      body: switch (routine) {
+        AsyncError() => Center(child: Text(l10n.genericError)),
+        AsyncLoading() => const Center(child: CircularProgressIndicator()),
+        _ when showCreator => _RoutineCreator(onCreate: _create),
+        _ => _RoutineView(routine: current),
+      },
+    );
+  }
+
+  Future<void> _create(RoutineRequest request, String name) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final planned = generateRoutine(request);
+    await ref
+        .read(routineRepositoryProvider)
+        .saveRoutine(buildRoutineDraft(planned, name: name, l10n: l10n));
+    if (!mounted) return;
+    setState(() => _changing = false);
+    messenger.showSnackBar(SnackBar(content: Text(l10n.routineSaved)));
+  }
+}
+
+/// "Create my routine" (from the profile) plus the ready-made ones.
+class _RoutineCreator extends ConsumerWidget {
+  const _RoutineCreator({required this.onCreate});
+
+  final Future<void> Function(RoutineRequest request, String name) onCreate;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final snapshot = ref.watch(profileProvider).value;
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text(l10n.routineEmptyBody, style: theme.textTheme.bodyLarge),
+        const SizedBox(height: 16),
+        FilledButton.icon(
+          icon: const Icon(Icons.auto_awesome),
+          label: Text(
+            snapshot == null
+                ? l10n.createRoutineNeedsProfile
+                : l10n.createMyRoutine,
+          ),
+          onPressed: () => snapshot == null
+              ? Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ProfileQuestionnaireScreen(),
+                  ),
+                )
+              : _createFromProfile(snapshot, l10n),
+        ),
+        const SizedBox(height: 24),
+        Text(l10n.presetsTitle, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        for (final preset in routinePresets)
+          ChoiceCard(
+            title: preset.title(l10n),
+            description: preset.description(l10n),
+            selected: false,
+            onTap: () => onCreate(preset.request, preset.title(l10n)),
+          ),
+      ],
+    );
+  }
+
+  Future<void> _createFromProfile(
+    ProfileSnapshot snapshot,
+    AppLocalizations l10n,
+  ) {
+    final profile = snapshot.profile;
+    final request = RoutineRequest(
+      goal: profile.goal,
+      experience: profile.experience,
+      daysPerWeek: profile.trainingDaysPerWeek,
+      location: profile.trainingLocation,
+    );
+    final days = generateRoutine(request).days.length;
+    return onCreate(request, profileRoutineName(request, days, l10n));
+  }
+}
+
+class _RoutineView extends ConsumerWidget {
+  const _RoutineView({required this.routine});
+
+  final RoutineDetail routine;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final next = ref.watch(nextRoutineDayProvider);
+    final profile = ref.watch(profileProvider).value?.profile;
+
+    // Explain why there are fewer days than the user asked for.
+    final capped =
+        profile != null &&
+        profile.experience == ExperienceLevel.beginner &&
+        profile.trainingDaysPerWeek > routine.days.length &&
+        profile.trainingDaysPerWeek > 4;
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        if (capped)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.info_outline,
+                  color: Theme.of(context).colorScheme.tertiary,
+                ),
+                const SizedBox(width: 8),
+                Expanded(child: Text(l10n.daysCappedNote)),
+              ],
+            ),
+          ),
+        // The next day first, then the rest in order.
+        for (final day in [
+          ?next,
+          ...routine.days.where((d) => d.day.id != next?.day.id),
+        ])
+          RoutineDayCard(
+            day: day,
+            highlighted: day.day.id == next?.day.id,
+            onStart: () => startRoutineDay(context, ref, day),
+          ),
+      ],
+    );
+  }
+}

@@ -256,5 +256,74 @@
   "tipMaintain1": "Come parecido a lo que gastas y pésate una vez por semana.",
   "tipMaintain2": "Si tu peso sube o baja más de 1 kg en un mes, ajusta un poco tus porciones.",
   "tipGeneral1": "Toma agua durante el día, sobre todo si entrenas con calor.",
-  "tipGeneral2": "Esto es una guía, no un consejo médico. Si tienes una condición de salud, consulta a un profesional."
+  "tipGeneral2": "Esto es una guía, no un consejo médico. Si tienes una condición de salud, consulta a un profesional.",
+  "navRoutine": "Rutina",
+  "dayKindFullBody": "Cuerpo completo",
+  "dayKindUpper": "Tren superior",
+  "dayKindLower": "Tren inferior",
+  "dayKindPush": "Empuje",
+  "dayKindPull": "Tirón",
+  "dayKindLegs": "Piernas",
+  "daysCount": "{count, plural, =1{1 día} other{{count} días}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routineEmptyBody": "Te armamos una rutina según tu objetivo, tu nivel y los días que tienes. Gratis y sin internet.",
+  "createMyRoutine": "Crear mi rutina",
+  "createRoutineNeedsProfile": "Primero cuéntanos tu objetivo",
+  "presetsTitle": "Rutinas prediseñadas",
+  "presetBeginner": "Principiante",
+  "presetBeginnerDescription": "3 días · cuerpo completo · gimnasio",
+  "presetHypertrophy": "Hipertrofia",
+  "presetHypertrophyDescription": "4 días · tren superior e inferior · gimnasio",
+  "presetHome": "En casa sin equipos",
+  "presetHomeDescription": "3 días · cuerpo completo · sin pesas",
+  "routineSaved": "¡Rutina lista!",
+  "nextDayTitle": "Hoy te toca",
+  "startDay": "Empezar",
+  "startThisDay": "Empezar este día",
+  "changeRoutine": "Cambiar rutina",
+  "daysCappedNote": "Como estás empezando, te recomendamos máximo 4 días a la semana: el músculo crece cuando descansas.",
+  "setsTimesReps": "{sets} × {min}–{max}",
+  "@setsTimesReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "restTime": "descanso {time}",
+  "@restTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "targetSetsReps": "Objetivo: {sets} × {min}–{max}",
+  "@targetSetsReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutAlreadyInProgress": "Ya tienes un entrenamiento en curso",
+  "freeWorkout": "Entrenamiento libre"
 }

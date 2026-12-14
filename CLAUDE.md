@@ -36,8 +36,8 @@ offline con reglas y datos propios; la IA (cuando haya internet) usa esas piezas
 2. Calendario con racha (días entrenados, total del mes) ✅
 3. Perfil + cuestionario inicial + calculadora de calorías/macros por objetivo ✅
    (definición, volumen, recomposición/"gordiflaco"; Mifflin-St Jeor)
-4. Generador de rutinas por reglas (objetivo, nivel, días, gym/casa) con el catálogo ← *en curso*
-5. Base de comida venezolana + contador de calorías
+4. Generador de rutinas por reglas (objetivo, nivel, días, gym/casa) con el catálogo ✅
+5. Base de comida venezolana + contador de calorías ← *en curso*
 
 **Fase 2 — con internet:** Supabase (cuentas + sync) y chatbot de IA. La clave de la
 API va en una Edge Function, nunca en la app; límite de mensajes por usuario. La IA
@@ -117,7 +117,12 @@ lib/
   cuestionario sirve para editar el perfil (botón ✎ en Nutrición).
 - El plan de nutrición no se guarda: se **deriva** del perfil + último peso
   (`nutritionPlanProvider`), así siempre está actualizado.
-- Pestañas: Inicio, Historial, Nutrición.
+- Pestañas: Inicio, Rutina, Historial, Nutrición.
+- **Rutina**: se crea desde el perfil (generador) o eligiendo una prediseñada
+  (Principiante, Hipertrofia, En casa sin equipos). Inicio muestra «Hoy te toca» con el
+  siguiente día; «Entrenamiento libre» sigue disponible. Al empezar un día, los ejercicios
+  se copian al entrenamiento con su objetivo (series × reps) y la 1.ª serie se
+  precarga con reps mínimas.
 - Volumen = Σ peso × reps de series que no son de calentamiento.
 - Historial con SQL a mano (`customSelect` + `readsFrom`) para los totales con GROUP BY.
 
@@ -125,7 +130,8 @@ lib/
 - Repositorios: BD real en memoria (`AppDatabase(NativeDatabase.memory())`).
 - Pantallas (widget tests): **repositorio falso** (`test/helpers/fake_*`) con
   `overrideWithValue`. `pumpApp` (app completa) y `pumpScreen` (una pantalla) ya
-  sobrescriben todos los repositorios; por defecto el usuario TIENE perfil. NO usar Drift en widget tests: sus `watch()` dejan la prueba
+  sobrescriben todos los repositorios; por defecto el usuario TIENE perfil y NO tiene rutina
+  (`FakeRoutineRepository.withRoutine()` para una de 2 días). NO usar Drift en widget tests: sus `watch()` dejan la prueba
   colgada con el reloj falso de `testWidgets`.
 - Con el cronómetro en pantalla, NO usar `pumpAndSettle` (nunca termina): usar
   `settle()` (pump + 1 s) de `test/helpers/pump_app.dart`.
@@ -195,3 +201,4 @@ lib/
 | 2026-12-14 | Paso 4b: selector de ejercicios, series (agregar/editar/borrar) | Hecho |
 | 2026-12-14 | Paso 5: navegación, historial, calendario, racha semanal, detalle | Hecho |
 | 2026-12-14 | Paso 6: migración v2, perfil, calculadora, cuestionario, Nutrición | Hecho |
+| 2026-12-14 | Paso 7: migración v3, generador de rutinas, pestaña Rutina, «Hoy te toca» | Hecho |

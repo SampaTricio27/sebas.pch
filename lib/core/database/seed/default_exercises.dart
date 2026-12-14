@@ -168,6 +168,11 @@ final Map<String, Equipment> defaultExerciseEquipment = {
   for (final (key, _, _, equipment) in _defaults) key: equipment,
 };
 
+/// Spanish name of each seeded exercise, by id.
+final Map<String, String> defaultExerciseNamesById = {
+  for (final (key, name, _, _) in _defaults) defaultExerciseId(key): name,
+};
+
 /// Ids are stable across devices so syncing never duplicates the catalog.
 String defaultExerciseId(String key) => stableId('exercise/$key');
 
