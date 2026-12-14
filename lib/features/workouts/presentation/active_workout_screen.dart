@@ -1,18 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/database/app_database.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../../core/widgets/elapsed_time_text.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../exercises/presentation/exercise_picker_screen.dart';
 import '../data/workout_models.dart';
 import '../data/workout_repository.dart';
+import 'widgets/exercise_card.dart';
 import 'workout_providers.dart';
 
 enum _MenuAction { discard }
 
-/// The workout in progress. For now it shows the stopwatch, the list of
-/// exercises and the finish/discard actions; adding exercises and sets
-/// comes in the next step.
+/// The workout in progress: stopwatch, exercises with their sets,
+/// and the actions to add exercises, finish or discard.
 class ActiveWorkoutScreen extends ConsumerWidget {
   const ActiveWorkoutScreen({super.key});
 
@@ -55,15 +57,35 @@ class ActiveWorkoutScreen extends ConsumerWidget {
       body: detail == null || detail.exercises.isEmpty
           ? Center(child: Text(l10n.noExercisesYet))
           : ListView(
+              // Extra space at the bottom so the button never hides a set.
+              padding: const EdgeInsets.only(bottom: 96),
               children: [
                 for (final item in detail.exercises)
-                  ListTile(
-                    title: Text(item.exercise.name),
-                    subtitle: Text(l10n.setsCount(item.sets.length)),
-                  ),
+                  ExerciseCard(key: ValueKey(item.entry.id), item: item),
               ],
             ),
+      floatingActionButton: detail == null
+          ? null
+          : FloatingActionButton.extended(
+              icon: const Icon(Icons.add),
+              label: Text(l10n.addExercise),
+              onPressed: () => _addExercise(context, ref, detail),
+            ),
     );
+  }
+
+  Future<void> _addExercise(
+    BuildContext context,
+    WidgetRef ref,
+    WorkoutDetail detail,
+  ) async {
+    final exercise = await Navigator.of(context).push<Exercise>(
+      MaterialPageRoute(builder: (_) => const ExercisePickerScreen()),
+    );
+    if (exercise == null) return;
+    await ref
+        .read(workoutRepositoryProvider)
+        .addExercise(workoutId: detail.workout.id, exerciseId: exercise.id);
   }
 
   Future<void> _finish(

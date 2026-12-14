@@ -78,4 +78,146 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get delete => 'Borrar';
+
+  @override
+  String get addExercise => 'Agregar ejercicio';
+
+  @override
+  String get searchExercises => 'Buscar ejercicio';
+
+  @override
+  String get noExercisesFound => 'No hay ejercicios con ese nombre.';
+
+  @override
+  String createExerciseNamed(String name) {
+    return 'Crear «$name»';
+  }
+
+  @override
+  String get newExerciseTitle => 'Nuevo ejercicio';
+
+  @override
+  String get exerciseNameLabel => 'Nombre';
+
+  @override
+  String get exerciseNameRequired => 'Escribe un nombre';
+
+  @override
+  String get muscleGroupLabel => 'Músculo';
+
+  @override
+  String get equipmentLabel => 'Equipo';
+
+  @override
+  String get removeExercise => 'Quitar ejercicio';
+
+  @override
+  String get addSet => 'Agregar serie';
+
+  @override
+  String get setColumn => 'Serie';
+
+  @override
+  String get kgColumn => 'Kg';
+
+  @override
+  String get repsColumn => 'Reps';
+
+  @override
+  String get newSetTitle => 'Nueva serie';
+
+  @override
+  String editSetTitle(int number) {
+    return 'Serie $number';
+  }
+
+  @override
+  String get weightKgLabel => 'Peso (kg)';
+
+  @override
+  String get repsLabel => 'Repeticiones';
+
+  @override
+  String get bodyweightHint => '0 kg = peso corporal';
+
+  @override
+  String get warmupLabel => 'Serie de calentamiento';
+
+  @override
+  String get warmupShort => 'C';
+
+  @override
+  String get setDeleted => 'Serie borrada';
+
+  @override
+  String get invalidNumber => 'Número no válido';
+
+  @override
+  String get muscleChest => 'Pecho';
+
+  @override
+  String get muscleBack => 'Espalda';
+
+  @override
+  String get muscleShoulders => 'Hombros';
+
+  @override
+  String get muscleBiceps => 'Bíceps';
+
+  @override
+  String get muscleTriceps => 'Tríceps';
+
+  @override
+  String get muscleForearms => 'Antebrazos';
+
+  @override
+  String get muscleQuadriceps => 'Cuádriceps';
+
+  @override
+  String get muscleHamstrings => 'Isquiotibiales';
+
+  @override
+  String get muscleGlutes => 'Glúteos';
+
+  @override
+  String get muscleCalves => 'Pantorrillas';
+
+  @override
+  String get muscleAbs => 'Abdomen';
+
+  @override
+  String get muscleFullBody => 'Cuerpo completo';
+
+  @override
+  String get muscleCardio => 'Cardio';
+
+  @override
+  String get equipmentBarbell => 'Barra';
+
+  @override
+  String get equipmentDumbbell => 'Mancuernas';
+
+  @override
+  String get equipmentMachine => 'Máquina';
+
+  @override
+  String get equipmentCable => 'Polea';
+
+  @override
+  String get equipmentKettlebell => 'Kettlebell';
+
+  @override
+  String get equipmentBand => 'Banda elástica';
+
+  @override
+  String get equipmentBodyweight => 'Peso corporal';
+
+  @override
+  String get equipmentOther => 'Otro';
 }

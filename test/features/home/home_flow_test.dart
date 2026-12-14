@@ -1,26 +1,14 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gym_app/app.dart';
 import 'package:gym_app/core/widgets/elapsed_time_text.dart';
-import 'package:gym_app/features/workouts/data/workout_repository.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/fake_workout_repository.dart';
+import '../../helpers/pump_app.dart';
 
 void main() {
-  Future<void> pumpApp(WidgetTester tester, FakeWorkoutRepository repo) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [workoutRepositoryProvider.overrideWithValue(repo)],
-        child: const GymApp(),
-      ),
-    );
-    await settle(tester);
-  }
-
   testWidgets('start, finish and come back home', (tester) async {
     final repo = FakeWorkoutRepository();
-    await pumpApp(tester, repo);
+    await pumpApp(tester, workouts: repo);
     expect(find.text('Empezar entrenamiento'), findsOneWidget);
 
     await tester.tap(find.text('Empezar entrenamiento'));
@@ -50,7 +38,7 @@ void main() {
 
   testWidgets('cancelling the dialog keeps the workout going', (tester) async {
     final repo = FakeWorkoutRepository();
-    await pumpApp(tester, repo);
+    await pumpApp(tester, workouts: repo);
     await tester.tap(find.text('Empezar entrenamiento'));
     await settle(tester);
 
@@ -71,7 +59,7 @@ void main() {
     final repo = FakeWorkoutRepository(
       activeWorkout: FakeWorkoutRepository.newWorkout(),
     );
-    await pumpApp(tester, repo);
+    await pumpApp(tester, workouts: repo);
 
     expect(find.text('Continuar entrenamiento'), findsOneWidget);
     expect(find.textContaining('En curso desde las'), findsOneWidget);
@@ -79,7 +67,7 @@ void main() {
 
   testWidgets('discard asks for confirmation', (tester) async {
     final repo = FakeWorkoutRepository();
-    await pumpApp(tester, repo);
+    await pumpApp(tester, workouts: repo);
     await tester.tap(find.text('Empezar entrenamiento'));
     await settle(tester);
 
@@ -94,12 +82,4 @@ void main() {
     expect(find.text('Entrenamiento descartado'), findsOneWidget);
     expect(find.text('Empezar entrenamiento'), findsOneWidget);
   });
-}
-
-/// Like pumpAndSettle, but with a fixed duration: the stopwatch redraws
-/// every second, so the screen never "settles" and pumpAndSettle would
-/// wait forever.
-Future<void> settle(WidgetTester tester) async {
-  await tester.pump();
-  await tester.pump(const Duration(seconds: 1));
 }

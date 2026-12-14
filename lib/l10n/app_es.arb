@@ -1,20 +1,23 @@
 {
   "@@locale": "es",
-
   "appTitle": "Gym App",
-  "@appTitle": { "description": "Nombre de la app (provisional)." },
-
+  "@appTitle": {
+    "description": "Nombre de la app (provisional)."
+  },
   "cancel": "Cancelar",
   "genericError": "Algo salió mal. Intenta de nuevo.",
-
   "startWorkout": "Empezar entrenamiento",
   "continueWorkout": "Continuar entrenamiento",
   "workoutInProgressSince": "En curso desde las {time}",
   "@workoutInProgressSince": {
-    "placeholders": { "time": { "type": "String", "example": "6:05 p. m." } }
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "6:05 p. m."
+      }
+    }
   },
   "homeNoWorkoutHint": "¿Listo para entrenar? Todo se guarda en tu teléfono, aunque no tengas internet.",
-
   "activeWorkoutTitle": "Entrenamiento",
   "finishWorkout": "Terminar",
   "finishWorkoutConfirmTitle": "¿Terminar entrenamiento?",
@@ -28,6 +31,70 @@
   "noExercisesYet": "Todavía no has agregado ejercicios.",
   "setsCount": "{count, plural, =0{Sin series} =1{1 serie} other{{count} series}}",
   "@setsCount": {
-    "placeholders": { "count": { "type": "int" } }
-  }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "save": "Guardar",
+  "delete": "Borrar",
+  "addExercise": "Agregar ejercicio",
+  "searchExercises": "Buscar ejercicio",
+  "noExercisesFound": "No hay ejercicios con ese nombre.",
+  "createExerciseNamed": "Crear «{name}»",
+  "@createExerciseNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newExerciseTitle": "Nuevo ejercicio",
+  "exerciseNameLabel": "Nombre",
+  "exerciseNameRequired": "Escribe un nombre",
+  "muscleGroupLabel": "Músculo",
+  "equipmentLabel": "Equipo",
+  "removeExercise": "Quitar ejercicio",
+  "addSet": "Agregar serie",
+  "setColumn": "Serie",
+  "kgColumn": "Kg",
+  "repsColumn": "Reps",
+  "newSetTitle": "Nueva serie",
+  "editSetTitle": "Serie {number}",
+  "@editSetTitle": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "weightKgLabel": "Peso (kg)",
+  "repsLabel": "Repeticiones",
+  "bodyweightHint": "0 kg = peso corporal",
+  "warmupLabel": "Serie de calentamiento",
+  "warmupShort": "C",
+  "setDeleted": "Serie borrada",
+  "invalidNumber": "Número no válido",
+  "muscleChest": "Pecho",
+  "muscleBack": "Espalda",
+  "muscleShoulders": "Hombros",
+  "muscleBiceps": "Bíceps",
+  "muscleTriceps": "Tríceps",
+  "muscleForearms": "Antebrazos",
+  "muscleQuadriceps": "Cuádriceps",
+  "muscleHamstrings": "Isquiotibiales",
+  "muscleGlutes": "Glúteos",
+  "muscleCalves": "Pantorrillas",
+  "muscleAbs": "Abdomen",
+  "muscleFullBody": "Cuerpo completo",
+  "muscleCardio": "Cardio",
+  "equipmentBarbell": "Barra",
+  "equipmentDumbbell": "Mancuernas",
+  "equipmentMachine": "Máquina",
+  "equipmentCable": "Polea",
+  "equipmentKettlebell": "Kettlebell",
+  "equipmentBand": "Banda elástica",
+  "equipmentBodyweight": "Peso corporal",
+  "equipmentOther": "Otro"
 }

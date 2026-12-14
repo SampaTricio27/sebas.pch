@@ -204,6 +204,282 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =0{Sin series} =1{1 serie} other{{count} series}}'**
   String setsCount(int count);
+
+  /// No description provided for @save.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar'**
+  String get delete;
+
+  /// No description provided for @addExercise.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar ejercicio'**
+  String get addExercise;
+
+  /// No description provided for @searchExercises.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar ejercicio'**
+  String get searchExercises;
+
+  /// No description provided for @noExercisesFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay ejercicios con ese nombre.'**
+  String get noExercisesFound;
+
+  /// No description provided for @createExerciseNamed.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear «{name}»'**
+  String createExerciseNamed(String name);
+
+  /// No description provided for @newExerciseTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo ejercicio'**
+  String get newExerciseTitle;
+
+  /// No description provided for @exerciseNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get exerciseNameLabel;
+
+  /// No description provided for @exerciseNameRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un nombre'**
+  String get exerciseNameRequired;
+
+  /// No description provided for @muscleGroupLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Músculo'**
+  String get muscleGroupLabel;
+
+  /// No description provided for @equipmentLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo'**
+  String get equipmentLabel;
+
+  /// No description provided for @removeExercise.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar ejercicio'**
+  String get removeExercise;
+
+  /// No description provided for @addSet.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar serie'**
+  String get addSet;
+
+  /// No description provided for @setColumn.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie'**
+  String get setColumn;
+
+  /// No description provided for @kgColumn.
+  ///
+  /// In es, this message translates to:
+  /// **'Kg'**
+  String get kgColumn;
+
+  /// No description provided for @repsColumn.
+  ///
+  /// In es, this message translates to:
+  /// **'Reps'**
+  String get repsColumn;
+
+  /// No description provided for @newSetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva serie'**
+  String get newSetTitle;
+
+  /// No description provided for @editSetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie {number}'**
+  String editSetTitle(int number);
+
+  /// No description provided for @weightKgLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso (kg)'**
+  String get weightKgLabel;
+
+  /// No description provided for @repsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Repeticiones'**
+  String get repsLabel;
+
+  /// No description provided for @bodyweightHint.
+  ///
+  /// In es, this message translates to:
+  /// **'0 kg = peso corporal'**
+  String get bodyweightHint;
+
+  /// No description provided for @warmupLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie de calentamiento'**
+  String get warmupLabel;
+
+  /// No description provided for @warmupShort.
+  ///
+  /// In es, this message translates to:
+  /// **'C'**
+  String get warmupShort;
+
+  /// No description provided for @setDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie borrada'**
+  String get setDeleted;
+
+  /// No description provided for @invalidNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Número no válido'**
+  String get invalidNumber;
+
+  /// No description provided for @muscleChest.
+  ///
+  /// In es, this message translates to:
+  /// **'Pecho'**
+  String get muscleChest;
+
+  /// No description provided for @muscleBack.
+  ///
+  /// In es, this message translates to:
+  /// **'Espalda'**
+  String get muscleBack;
+
+  /// No description provided for @muscleShoulders.
+  ///
+  /// In es, this message translates to:
+  /// **'Hombros'**
+  String get muscleShoulders;
+
+  /// No description provided for @muscleBiceps.
+  ///
+  /// In es, this message translates to:
+  /// **'Bíceps'**
+  String get muscleBiceps;
+
+  /// No description provided for @muscleTriceps.
+  ///
+  /// In es, this message translates to:
+  /// **'Tríceps'**
+  String get muscleTriceps;
+
+  /// No description provided for @muscleForearms.
+  ///
+  /// In es, this message translates to:
+  /// **'Antebrazos'**
+  String get muscleForearms;
+
+  /// No description provided for @muscleQuadriceps.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuádriceps'**
+  String get muscleQuadriceps;
+
+  /// No description provided for @muscleHamstrings.
+  ///
+  /// In es, this message translates to:
+  /// **'Isquiotibiales'**
+  String get muscleHamstrings;
+
+  /// No description provided for @muscleGlutes.
+  ///
+  /// In es, this message translates to:
+  /// **'Glúteos'**
+  String get muscleGlutes;
+
+  /// No description provided for @muscleCalves.
+  ///
+  /// In es, this message translates to:
+  /// **'Pantorrillas'**
+  String get muscleCalves;
+
+  /// No description provided for @muscleAbs.
+  ///
+  /// In es, this message translates to:
+  /// **'Abdomen'**
+  String get muscleAbs;
+
+  /// No description provided for @muscleFullBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuerpo completo'**
+  String get muscleFullBody;
+
+  /// No description provided for @muscleCardio.
+  ///
+  /// In es, this message translates to:
+  /// **'Cardio'**
+  String get muscleCardio;
+
+  /// No description provided for @equipmentBarbell.
+  ///
+  /// In es, this message translates to:
+  /// **'Barra'**
+  String get equipmentBarbell;
+
+  /// No description provided for @equipmentDumbbell.
+  ///
+  /// In es, this message translates to:
+  /// **'Mancuernas'**
+  String get equipmentDumbbell;
+
+  /// No description provided for @equipmentMachine.
+  ///
+  /// In es, this message translates to:
+  /// **'Máquina'**
+  String get equipmentMachine;
+
+  /// No description provided for @equipmentCable.
+  ///
+  /// In es, this message translates to:
+  /// **'Polea'**
+  String get equipmentCable;
+
+  /// No description provided for @equipmentKettlebell.
+  ///
+  /// In es, this message translates to:
+  /// **'Kettlebell'**
+  String get equipmentKettlebell;
+
+  /// No description provided for @equipmentBand.
+  ///
+  /// In es, this message translates to:
+  /// **'Banda elástica'**
+  String get equipmentBand;
+
+  /// No description provided for @equipmentBodyweight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso corporal'**
+  String get equipmentBodyweight;
+
+  /// No description provided for @equipmentOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro'**
+  String get equipmentOther;
 }
 
 class _AppLocalizationsDelegate

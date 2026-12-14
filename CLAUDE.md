@@ -32,8 +32,8 @@ Principio: **la IA es una capa encima, no el cimiento.** Todo lo esencial funcio
 offline con reglas y datos propios; la IA (cuando haya internet) usa esas piezas.
 
 **Fase 1 — offline y gratis**
-1. Pantallas para registrar entrenamientos ← *en curso*
-2. Calendario con racha (días entrenados, total del mes)
+1. Pantallas para registrar entrenamientos ✅
+2. Calendario con racha (días entrenados, total del mes) ← *en curso*
 3. Perfil + cuestionario inicial + calculadora de calorías/macros por objetivo
    (definición, volumen, recomposición/"gordiflaco"; Mifflin-St Jeor)
 4. Generador de rutinas por reglas (objetivo, nivel, días, gym/casa) con el catálogo
@@ -52,6 +52,8 @@ La pantalla inicial NO es el chat (sin internet se vería rota): primero un cues
 de bienvenida y luego un inicio con resumen del día y botón al asistente.
 
 ## Forma de trabajo
+- **Autonomía (2026-12-14):** los dueños autorizaron a Claude a avanzar por la hoja de
+  ruta sin pedir permiso en cada paso. Igual: un commit por paso, explicar qué y por qué.
 - Pasos pequeños. Nunca hacer toda la app de una vez.
 - Antes de programar algo nuevo: proponer estructura/modelo de datos y **esperar aprobación**.
 - En cada paso: explicar qué se hizo y por qué.
@@ -91,6 +93,11 @@ lib/
   No hace falta `flutter_localizations`: `material_ui` ya trae las traducciones.
 - Tema en `core/theme/app_theme.dart` (un color semilla, claro/oscuro según el sistema).
 - Botones grandes (56 px): se usan con las manos sudadas en el gym.
+- En el tema, modificar estilos con `base.textTheme.x.copyWith(...)`; un `TextStyle`
+  nuevo pierde la fuente.
+- Números como en Venezuela: coma decimal (`formatWeight`, `parseDecimal` en `core/utils`).
+- Búsquedas sin acentos ni mayúsculas (`matchesSearch`).
+- Nombres de enums en español: extensiones `label(l10n)` en `core/l10n/enum_labels.dart`.
 
 ## Pruebas
 - Repositorios: BD real en memoria (`AppDatabase(NativeDatabase.memory())`).
@@ -98,7 +105,9 @@ lib/
   `overrideWithValue`. NO usar Drift en widget tests: sus `watch()` dejan la prueba
   colgada con el reloj falso de `testWidgets`.
 - Con el cronómetro en pantalla, NO usar `pumpAndSettle` (nunca termina): usar
-  `settle()` (pump + 1 s).
+  `settle()` (pump + 1 s) de `test/helpers/pump_app.dart`.
+- `Dismissible` necesita dos `settle()` (deslizar + encoger). El SnackBar también es un
+  `Dismissible`: buscar dentro de la tarjeta.
 
 ## Reglas de los repositorios
 - Toda escritura actualiza `updatedAt`. Nunca se borra de verdad: se pone `deletedAt`,
@@ -137,3 +146,4 @@ lib/
 | 2026-12-14 | WorkoutRepository + pruebas                       | Hecho      |
 | 2026-12-14 | Hoja de ruta: fase 1 offline, IA fase 2, competencias fase 3 | Aprobado |
 | 2026-12-14 | Paso 4a: textos es, tema, inicio, entrenamiento en curso | Hecho |
+| 2026-12-14 | Paso 4b: selector de ejercicios, series (agregar/editar/borrar) | Hecho |

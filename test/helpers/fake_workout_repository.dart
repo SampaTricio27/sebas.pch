@@ -1,8 +1,38 @@
 import 'dart:async';
 
 import 'package:gym_app/core/database/app_database.dart';
+import 'package:gym_app/core/database/enums.dart';
+import 'package:gym_app/features/exercises/data/exercise_repository.dart';
 import 'package:gym_app/features/workouts/data/workout_models.dart';
 import 'package:gym_app/features/workouts/data/workout_repository.dart';
+
+final _epoch = DateTime.utc(2026);
+
+Exercise fakeExercise(String id, String name, MuscleGroup muscle) => Exercise(
+  id: id,
+  createdAt: _epoch,
+  updatedAt: _epoch,
+  name: name,
+  muscleGroup: muscle,
+  equipment: Equipment.barbell,
+  isCustom: false,
+);
+
+/// A tiny catalog for widget tests.
+final fakeCatalog = [
+  fakeExercise('bench', 'Press de banca', MuscleGroup.chest),
+  fakeExercise('squat', 'Sentadilla con barra', MuscleGroup.quadriceps),
+  fakeExercise('row', 'Remo con barra', MuscleGroup.back),
+];
+
+/// In-memory stand-in for [ExerciseRepository].
+class FakeExerciseRepository implements ExerciseRepository {
+  @override
+  Stream<List<Exercise>> watchAll() => Stream.value(fakeCatalog);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
 
 /// In-memory stand-in for [WorkoutRepository], used by widget tests.
 ///
@@ -13,14 +43,36 @@ class FakeWorkoutRepository implements WorkoutRepository {
   FakeWorkoutRepository({Workout? activeWorkout}) : _active = activeWorkout;
 
   Workout? _active;
+  final _entries = <WorkoutExercise>[];
+  final _sets = <ExerciseSet>[];
   final _changes = StreamController<WorkoutDetail?>.broadcast();
+  var _nextId = 0;
 
   final finishedIds = <String>[];
   final discardedIds = <String>[];
 
-  WorkoutDetail? get _detail => _active == null
-      ? null
-      : WorkoutDetail(workout: _active!, exercises: const []);
+  List<ExerciseSet> get sets => List.unmodifiable(_sets);
+
+  String _id(String prefix) => '$prefix${_nextId++}';
+
+  WorkoutDetail? get _detail {
+    final active = _active;
+    if (active == null) return null;
+    return WorkoutDetail(
+      workout: active,
+      exercises: [
+        for (final entry in _entries)
+          WorkoutExerciseDetail(
+            entry: entry,
+            exercise: fakeCatalog.firstWhere((e) => e.id == entry.exerciseId),
+            sets: [
+              for (final s in _sets)
+                if (s.workoutExerciseId == entry.id) s,
+            ]..sort((a, b) => a.setNumber.compareTo(b.setNumber)),
+          ),
+      ],
+    );
+  }
 
   void _emit() => _changes.add(_detail);
 
@@ -59,6 +111,84 @@ class FakeWorkoutRepository implements WorkoutRepository {
   Stream<WorkoutDetail?> watchActiveWorkout() async* {
     yield _detail;
     yield* _changes.stream;
+  }
+
+  @override
+  Future<WorkoutExercise> addExercise({
+    required String workoutId,
+    required String exerciseId,
+  }) async {
+    final entry = WorkoutExercise(
+      id: _id('we'),
+      createdAt: _epoch,
+      updatedAt: _epoch,
+      workoutId: workoutId,
+      exerciseId: exerciseId,
+      orderIndex: _entries.length,
+    );
+    _entries.add(entry);
+    _emit();
+    return entry;
+  }
+
+  @override
+  Future<void> removeExercise(String workoutExerciseId) async {
+    _entries.removeWhere((e) => e.id == workoutExerciseId);
+    _sets.removeWhere((s) => s.workoutExerciseId == workoutExerciseId);
+    _emit();
+  }
+
+  @override
+  Future<ExerciseSet> addSet({
+    required String workoutExerciseId,
+    required int reps,
+    double weightKg = 0,
+    bool isWarmup = false,
+  }) async {
+    final set = ExerciseSet(
+      id: _id('s'),
+      createdAt: _epoch,
+      updatedAt: _epoch,
+      workoutExerciseId: workoutExerciseId,
+      setNumber:
+          _sets.where((s) => s.workoutExerciseId == workoutExerciseId).length +
+          1,
+      reps: reps,
+      weightKg: weightKg,
+      isWarmup: isWarmup,
+    );
+    _sets.add(set);
+    _emit();
+    return set;
+  }
+
+  @override
+  Future<void> updateSet(
+    String setId, {
+    int? reps,
+    double? weightKg,
+    bool? isWarmup,
+  }) async {
+    final index = _sets.indexWhere((s) => s.id == setId);
+    _sets[index] = _sets[index].copyWith(
+      reps: reps,
+      weightKg: weightKg,
+      isWarmup: isWarmup,
+    );
+    _emit();
+  }
+
+  @override
+  Future<void> deleteSet(String setId) async {
+    final removed = _sets.firstWhere((s) => s.id == setId);
+    _sets.remove(removed);
+    var number = 1;
+    for (var i = 0; i < _sets.length; i++) {
+      if (_sets[i].workoutExerciseId == removed.workoutExerciseId) {
+        _sets[i] = _sets[i].copyWith(setNumber: number++);
+      }
+    }
+    _emit();
   }
 
   @override

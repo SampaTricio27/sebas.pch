@@ -9,16 +9,19 @@ abstract final class AppTheme {
   static final dark = _build(Brightness.dark);
 
   static ThemeData _build(Brightness brightness) {
-    return ThemeData(
+    final base = ThemeData(
       colorScheme: ColorScheme.fromSeed(
         seedColor: _seed,
         brightness: brightness,
       ),
+    );
+    return base.copyWith(
       // Big touch targets: easier to use with sweaty hands at the gym.
+      // Start from the theme's own text style so the font is kept.
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(56),
-          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          textStyle: base.textTheme.labelLarge?.copyWith(fontSize: 18),
         ),
       ),
     );
