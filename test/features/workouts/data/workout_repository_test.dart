@@ -1,0 +1,222 @@
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gym_app/core/database/app_database.dart';
+import 'package:gym_app/core/database/seed/default_exercises.dart';
+import 'package:gym_app/features/workouts/data/workout_repository.dart';
+
+void main() {
+  late AppDatabase db;
+  late WorkoutRepository repo;
+  late DateTime now;
+
+  final squat = defaultExerciseId('squat');
+  final benchPress = defaultExerciseId('bench_press');
+
+  setUp(() {
+    db = AppDatabase(NativeDatabase.memory());
+    now = DateTime.utc(2026, 12, 14, 18);
+    repo = WorkoutRepository(db, clock: () => now);
+  });
+
+  tearDown(() => db.close());
+
+  /// Moves the fake clock forward so `updatedAt` changes are visible.
+  void advance([Duration by = const Duration(minutes: 1)]) {
+    now = now.add(by);
+  }
+
+  group('startWorkout', () {
+    test('creates a workout in progress', () async {
+      final workout = await repo.startWorkout(name: 'Día de pierna');
+
+      expect(workout.name, 'Día de pierna');
+      expect(workout.startedAt, now);
+      expect(workout.endedAt, isNull);
+    });
+
+    test(
+      'resumes the workout in progress instead of creating another',
+      () async {
+        final first = await repo.startWorkout();
+        advance();
+        final second = await repo.startWorkout();
+
+        expect(second.id, first.id);
+        expect(await db.select(db.workouts).get(), hasLength(1));
+      },
+    );
+
+    test('creates a new one after the previous was finished', () async {
+      final first = await repo.startWorkout();
+      await repo.finishWorkout(first.id);
+      advance();
+      final second = await repo.startWorkout();
+
+      expect(second.id, isNot(first.id));
+    });
+  });
+
+  group('exercises', () {
+    test('are added in order', () async {
+      final workout = await repo.startWorkout();
+      await repo.addExercise(workoutId: workout.id, exerciseId: squat);
+      await repo.addExercise(workoutId: workout.id, exerciseId: benchPress);
+
+      final detail = await repo.watchActiveWorkout().first;
+      expect(detail!.exercises.map((e) => e.exercise.name), [
+        'Sentadilla con barra',
+        'Press de banca',
+      ]);
+      expect(detail.exercises.map((e) => e.entry.orderIndex), [0, 1]);
+    });
+
+    test('removing one also removes its sets (soft delete)', () async {
+      final workout = await repo.startWorkout();
+      final entry = await repo.addExercise(
+        workoutId: workout.id,
+        exerciseId: squat,
+      );
+      await repo.addSet(workoutExerciseId: entry.id, reps: 10, weightKg: 60);
+
+      await repo.removeExercise(entry.id);
+
+      final detail = await repo.watchActiveWorkout().first;
+      expect(detail!.exercises, isEmpty);
+      // Rows still exist (for sync) but are marked as deleted.
+      final sets = await db.select(db.exerciseSets).get();
+      expect(sets.single.deletedAt, isNotNull);
+    });
+  });
+
+  group('sets', () {
+    late String entryId;
+
+    setUp(() async {
+      final workout = await repo.startWorkout();
+      final entry = await repo.addExercise(
+        workoutId: workout.id,
+        exerciseId: squat,
+      );
+      entryId = entry.id;
+    });
+
+    Future<List<ExerciseSet>> currentSets() async {
+      final detail = await repo.watchActiveWorkout().first;
+      return detail!.exercises.single.sets;
+    }
+
+    test('are numbered 1, 2, 3', () async {
+      await repo.addSet(workoutExerciseId: entryId, reps: 12, weightKg: 40);
+      await repo.addSet(workoutExerciseId: entryId, reps: 10, weightKg: 50);
+      await repo.addSet(workoutExerciseId: entryId, reps: 8, weightKg: 60);
+
+      final sets = await currentSets();
+      expect(sets.map((s) => s.setNumber), [1, 2, 3]);
+      expect(sets.map((s) => s.weightKg), [40, 50, 60]);
+    });
+
+    test('weight defaults to 0 (bodyweight)', () async {
+      final set = await repo.addSet(workoutExerciseId: entryId, reps: 15);
+      expect(set.weightKg, 0);
+    });
+
+    test('update changes only the given values and updatedAt', () async {
+      final set = await repo.addSet(
+        workoutExerciseId: entryId,
+        reps: 10,
+        weightKg: 50,
+      );
+      advance();
+
+      await repo.updateSet(set.id, weightKg: 55);
+
+      final updated = (await currentSets()).single;
+      expect(updated.reps, 10);
+      expect(updated.weightKg, 55);
+      expect(updated.updatedAt, now);
+      expect(updated.createdAt, isNot(now));
+    });
+
+    test('deleting one renumbers the rest without gaps', () async {
+      await repo.addSet(workoutExerciseId: entryId, reps: 12);
+      final middle = await repo.addSet(workoutExerciseId: entryId, reps: 10);
+      await repo.addSet(workoutExerciseId: entryId, reps: 8);
+
+      await repo.deleteSet(middle.id);
+
+      final sets = await currentSets();
+      expect(sets.map((s) => s.setNumber), [1, 2]);
+      expect(sets.map((s) => s.reps), [12, 8]);
+
+      // A new set continues after the last one.
+      await repo.addSet(workoutExerciseId: entryId, reps: 6);
+      expect((await currentSets()).map((s) => s.setNumber), [1, 2, 3]);
+    });
+
+    test('negative reps or weight are rejected', () {
+      expect(
+        () => repo.addSet(workoutExerciseId: entryId, reps: -1),
+        throwsArgumentError,
+      );
+      expect(
+        () => repo.addSet(workoutExerciseId: entryId, reps: 5, weightKg: -10),
+        throwsArgumentError,
+      );
+    });
+  });
+
+  group('finish and discard', () {
+    test('finishing sets endedAt and there is no active workout', () async {
+      final workout = await repo.startWorkout();
+      advance(const Duration(hours: 1));
+
+      await repo.finishWorkout(workout.id);
+
+      expect(await repo.watchActiveWorkout().first, isNull);
+      final finished = await repo.watchWorkout(workout.id).first;
+      expect(finished!.workout.endedAt, now);
+      expect(finished.isInProgress, isFalse);
+    });
+
+    test('discarding soft-deletes the workout and everything in it', () async {
+      final workout = await repo.startWorkout();
+      final entry = await repo.addExercise(
+        workoutId: workout.id,
+        exerciseId: squat,
+      );
+      await repo.addSet(workoutExerciseId: entry.id, reps: 10);
+
+      await repo.discardWorkout(workout.id);
+
+      expect(await repo.watchActiveWorkout().first, isNull);
+      expect(await repo.watchWorkout(workout.id).first, isNull);
+      final allSets = await db.select(db.exerciseSets).get();
+      expect(allSets.every((s) => s.deletedAt != null), isTrue);
+    });
+  });
+
+  test('watchActiveWorkout emits again on every change', () async {
+    final workout = await repo.startWorkout();
+    final emissions = <int>[]; // number of sets seen in each emission
+
+    final subscription = repo.watchActiveWorkout().listen((detail) {
+      emissions.add(
+        detail!.exercises.fold(0, (total, e) => total + e.sets.length),
+      );
+    });
+
+    await pumpEventQueue();
+    final entry = await repo.addExercise(
+      workoutId: workout.id,
+      exerciseId: squat,
+    );
+    await pumpEventQueue();
+    await repo.addSet(workoutExerciseId: entry.id, reps: 10);
+    await pumpEventQueue();
+    await repo.addSet(workoutExerciseId: entry.id, reps: 8);
+    await pumpEventQueue();
+    await subscription.cancel();
+
+    expect(emissions, [0, 0, 1, 2]);
+  });
+}

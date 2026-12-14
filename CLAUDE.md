@@ -37,7 +37,8 @@ y por qué en cada paso.
 - IDs `TEXT` con UUID v4 generados en el teléfono (evita choques al sincronizar).
 - Todas las tablas sincronizables llevan `created_at`, `updated_at`, `deleted_at`
   (borrado lógico, para que el borrado también se sincronice).
-- Fechas en UTC; peso siempre en **kg** (la conversión a lb es solo de pantalla).
+- Fechas en UTC, guardadas como texto ISO-8601 (`store_date_time_values_as_text` en
+  `build.yaml`), así se leen de vuelta en UTC. Peso siempre en **kg** (lb solo en pantalla).
 - Enums guardados como texto (`textEnum`): nunca renombrar un valor sin migración.
 - Ejercicios precargados con id estable (`stableId`, UUID v5): la misma clave da el
   mismo id en todos los teléfonos. No cambiar las claves de `default_exercises.dart`.
@@ -56,6 +57,15 @@ lib/
 └── features/<funcionalidad>/{data,presentation}
 ```
 - `data/` (repositorio) es lo único que toca la BD; las pantallas no usan Drift directamente.
+
+## Reglas de los repositorios
+- Toda escritura actualiza `updatedAt`. Nunca se borra de verdad: se pone `deletedAt`,
+  y toda lectura filtra `deletedAt IS NULL`. Al borrar un padre, se marcan también los hijos.
+- Escrituras de varias filas van en `transaction()` (un apagón no deja datos a medias).
+- El reloj se inyecta (`clock`) para poder probar las fechas.
+- Lecturas para pantallas: `Stream` con `watch()` (la UI se redibuja sola).
+- `WorkoutRepository` (`features/workouts/data/`): solo un entrenamiento en curso a la vez
+  (`startWorkout` reanuda el existente); las series se renumeran 1..n al borrar una.
 
 ## Modelo de datos (función 1)
 - `exercises`: catálogo (name, muscle_group, equipment, is_custom). 46 precargados.
@@ -81,3 +91,5 @@ lib/
 | 2026-12-14 | Drift + Riverpod, estructura por funcionalidad    | Aprobado   |
 | 2026-12-14 | Modelo de datos de la función 1                   | Aprobado   |
 | 2026-12-14 | Tablas Drift + ejercicios precargados + pruebas   | Hecho      |
+| 2026-12-14 | Fechas guardadas como texto ISO-8601 (UTC)        | Hecho      |
+| 2026-12-14 | WorkoutRepository + pruebas                       | Hecho      |

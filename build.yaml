@@ -1,0 +1,8 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # Store DateTime as ISO-8601 text: keeps UTC on read and maps
+          # directly to Postgres timestamptz for the future Supabase sync.
+          store_date_time_values_as_text: true
