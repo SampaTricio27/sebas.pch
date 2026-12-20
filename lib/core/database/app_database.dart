@@ -5,6 +5,7 @@ import '../utils/id_generator.dart';
 import 'enums.dart';
 import 'seed/default_exercises.dart';
 import 'app_database.steps.dart';
+import 'tables/app_settings_table.dart';
 import 'tables/body_weight_entries_table.dart';
 import 'tables/exercise_sets_table.dart';
 import 'tables/exercises_table.dart';
@@ -29,6 +30,7 @@ part 'app_database.g.dart';
     RoutineDayExercises,
     CustomFoods,
     FoodLogEntries,
+    AppSettings,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -39,7 +41,7 @@ class AppDatabase extends _$AppDatabase {
   /// `dart run drift_dev make-migrations` and write the new step in
   /// [migration]. Never edit an old step: phones may still need it.
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -78,6 +80,16 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(schema.customFoods);
         await m.createTable(schema.foodLogEntries);
         await m.createIndex(schema.idxFoodLogEatenAt);
+      },
+      from4To5: (m, schema) async {
+        await m.createTable(schema.appSettings);
+        await m.addColumn(schema.exercises, schema.exercises.tracking);
+        await m.addColumn(
+          schema.exerciseSets,
+          schema.exerciseSets.durationSeconds,
+        );
+        await m.addColumn(schema.exerciseSets, schema.exerciseSets.distanceKm);
+        await seedExercisesV5(m.database);
       },
     ),
     beforeOpen: (details) async {

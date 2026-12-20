@@ -321,13 +321,22 @@ class WorkoutRepository {
   // ---------------------------------------------------------------------------
 
   /// Adds a set at the end of the exercise. [weightKg] = 0 means bodyweight.
+  /// Timed and cardio exercises pass [durationSeconds] (and maybe
+  /// [distanceKm]) with reps = 0.
   Future<ExerciseSet> addSet({
     required String workoutExerciseId,
     required int reps,
     double weightKg = 0,
     bool isWarmup = false,
+    int? durationSeconds,
+    double? distanceKm,
   }) {
-    _validateSet(reps: reps, weightKg: weightKg);
+    _validateSet(
+      reps: reps,
+      weightKg: weightKg,
+      durationSeconds: durationSeconds,
+      distanceKm: distanceKm,
+    );
     return _db.transaction(() async {
       final maxNumber = _db.exerciseSets.setNumber.max();
       final row =
@@ -350,6 +359,8 @@ class WorkoutRepository {
               reps: reps,
               weightKg: Value(weightKg),
               isWarmup: Value(isWarmup),
+              durationSeconds: Value(durationSeconds),
+              distanceKm: Value(distanceKm),
               createdAt: Value(now),
               updatedAt: Value(now),
             ),
@@ -358,13 +369,22 @@ class WorkoutRepository {
   }
 
   /// Changes only the values that are passed (null = keep the current one).
+  /// Duration and distance use Drift's [Value] because null is a valid new
+  /// value for them ("no distance"): `Value(null)` clears, absent keeps.
   Future<void> updateSet(
     String setId, {
     int? reps,
     double? weightKg,
     bool? isWarmup,
+    Value<int?> durationSeconds = const Value.absent(),
+    Value<double?> distanceKm = const Value.absent(),
   }) async {
-    _validateSet(reps: reps, weightKg: weightKg);
+    _validateSet(
+      reps: reps,
+      weightKg: weightKg,
+      durationSeconds: durationSeconds.present ? durationSeconds.value : null,
+      distanceKm: distanceKm.present ? distanceKm.value : null,
+    );
     await (_db.update(
       _db.exerciseSets,
     )..where((s) => s.id.equals(setId))).write(
@@ -372,6 +392,8 @@ class WorkoutRepository {
         reps: Value.absentIfNull(reps),
         weightKg: Value.absentIfNull(weightKg),
         isWarmup: Value.absentIfNull(isWarmup),
+        durationSeconds: durationSeconds,
+        distanceKm: distanceKm,
         updatedAt: Value(_now()),
       ),
     );
@@ -428,7 +450,18 @@ class WorkoutRepository {
   ExerciseSetsCompanion _softDeleteSet(DateTime now) =>
       ExerciseSetsCompanion(deletedAt: Value(now), updatedAt: Value(now));
 
-  void _validateSet({int? reps, double? weightKg}) {
+  void _validateSet({
+    int? reps,
+    double? weightKg,
+    int? durationSeconds,
+    double? distanceKm,
+  }) {
+    if (durationSeconds != null && durationSeconds < 0) {
+      throw ArgumentError.value(durationSeconds, 'durationSeconds', '>= 0');
+    }
+    if (distanceKm != null && distanceKm < 0) {
+      throw ArgumentError.value(distanceKm, 'distanceKm', 'must be >= 0');
+    }
     if (reps != null && reps < 0) {
       throw ArgumentError.value(reps, 'reps', 'must be >= 0');
     }

@@ -156,7 +156,45 @@ const _defaults = <(String, String, MuscleGroup, Equipment)>[
     Equipment.bodyweight,
   ),
   ('jump_rope', 'Saltar la cuerda', MuscleGroup.cardio, Equipment.other),
+  // Cardio por tiempo (v5)
+  ('treadmill', 'Caminadora', MuscleGroup.cardio, Equipment.machine),
+  ('running', 'Trotar / correr', MuscleGroup.cardio, Equipment.bodyweight),
+  ('walking', 'Caminar', MuscleGroup.cardio, Equipment.bodyweight),
+  (
+    'stationary_bike',
+    'Bicicleta estática',
+    MuscleGroup.cardio,
+    Equipment.machine,
+  ),
+  ('cycling', 'Bicicleta', MuscleGroup.cardio, Equipment.other),
+  ('elliptical', 'Elíptica', MuscleGroup.cardio, Equipment.machine),
+  ('stair_climber', 'Escaladora', MuscleGroup.cardio, Equipment.machine),
+  ('rowing_machine', 'Remo (máquina)', MuscleGroup.cardio, Equipment.machine),
+  ('swimming', 'Natación', MuscleGroup.cardio, Equipment.other),
+  ('dance_fitness', 'Bailoterapia', MuscleGroup.cardio, Equipment.bodyweight),
+  ('football', 'Fútbol', MuscleGroup.cardio, Equipment.other),
 ];
+
+/// Exercises not recorded as weight × reps. Any key missing here is
+/// weight × reps.
+const _tracking = <String, ExerciseTracking>{
+  'plank': ExerciseTracking.time,
+  'jump_rope': ExerciseTracking.time,
+  'treadmill': ExerciseTracking.cardio,
+  'running': ExerciseTracking.cardio,
+  'walking': ExerciseTracking.cardio,
+  'stationary_bike': ExerciseTracking.cardio,
+  'cycling': ExerciseTracking.cardio,
+  'elliptical': ExerciseTracking.cardio,
+  'stair_climber': ExerciseTracking.cardio,
+  'rowing_machine': ExerciseTracking.cardio,
+  'swimming': ExerciseTracking.cardio,
+  'dance_fitness': ExerciseTracking.time,
+  'football': ExerciseTracking.time,
+};
+
+ExerciseTracking defaultTracking(String key) =>
+    _tracking[key] ?? ExerciseTracking.weightReps;
 
 /// Keys of all seeded exercises (used by the routine generator and tests).
 final Set<String> defaultExerciseKeys = {
@@ -185,7 +223,30 @@ Future<void> seedDefaultExercises(AppDatabase db) async {
           name: name,
           muscleGroup: muscle,
           equipment: equipment,
+          tracking: Value(defaultTracking(key)),
         ),
     ], mode: InsertMode.insertOrIgnore);
   });
+}
+
+/// Migration 4 → 5: adds the new seeded exercises and marks the timed ones.
+/// Plain SQL with the v5 columns, so later schema changes cannot break it.
+Future<void> seedExercisesV5(DatabaseConnectionUser db) async {
+  final now = DateTime.now().toUtc().toIso8601String();
+  for (final (key, name, muscle, equipment) in _defaults) {
+    final id = defaultExerciseId(key);
+    final tracking = defaultTracking(key).name;
+    await db.customStatement(
+      'INSERT OR IGNORE INTO exercises '
+      '(id, created_at, updated_at, name, muscle_group, equipment, '
+      'is_custom, tracking) VALUES (?, ?, ?, ?, ?, ?, 0, ?)',
+      [id, now, now, name, muscle.name, equipment.name, tracking],
+    );
+    if (tracking != ExerciseTracking.weightReps.name) {
+      await db.customStatement(
+        'UPDATE exercises SET tracking = ?, updated_at = ? WHERE id = ?',
+        [tracking, now, id],
+      );
+    }
+  }
 }

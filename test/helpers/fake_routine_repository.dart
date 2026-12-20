@@ -122,6 +122,7 @@ class FakeRoutineRepository implements RoutineRepository {
                     muscleGroup: MuscleGroup.fullBody,
                     equipment: Equipment.other,
                     isCustom: false,
+                    tracking: ExerciseTracking.weightReps,
                   ),
                 ),
             ],

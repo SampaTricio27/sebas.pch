@@ -11,7 +11,12 @@ import 'package:gym_app/features/workouts/data/workout_repository.dart';
 
 final _epoch = DateTime.utc(2026);
 
-Exercise fakeExercise(String id, String name, MuscleGroup muscle) => Exercise(
+Exercise fakeExercise(
+  String id,
+  String name,
+  MuscleGroup muscle, {
+  ExerciseTracking tracking = ExerciseTracking.weightReps,
+}) => Exercise(
   id: id,
   createdAt: _epoch,
   updatedAt: _epoch,
@@ -19,6 +24,7 @@ Exercise fakeExercise(String id, String name, MuscleGroup muscle) => Exercise(
   muscleGroup: muscle,
   equipment: Equipment.barbell,
   isCustom: false,
+  tracking: tracking,
 );
 
 /// A tiny catalog for widget tests.
@@ -217,6 +223,8 @@ class FakeWorkoutRepository implements WorkoutRepository {
     required int reps,
     double weightKg = 0,
     bool isWarmup = false,
+    int? durationSeconds,
+    double? distanceKm,
   }) async {
     final set = ExerciseSet(
       id: _id('s'),
@@ -229,6 +237,8 @@ class FakeWorkoutRepository implements WorkoutRepository {
       reps: reps,
       weightKg: weightKg,
       isWarmup: isWarmup,
+      durationSeconds: durationSeconds,
+      distanceKm: distanceKm,
     );
     _sets.add(set);
     _emit();
@@ -241,12 +251,16 @@ class FakeWorkoutRepository implements WorkoutRepository {
     int? reps,
     double? weightKg,
     bool? isWarmup,
+    Value<int?> durationSeconds = const Value.absent(),
+    Value<double?> distanceKm = const Value.absent(),
   }) async {
     final index = _sets.indexWhere((s) => s.id == setId);
     _sets[index] = _sets[index].copyWith(
       reps: reps,
       weightKg: weightKg,
       isWarmup: isWarmup,
+      durationSeconds: durationSeconds,
+      distanceKm: distanceKm,
     );
     _emit();
   }

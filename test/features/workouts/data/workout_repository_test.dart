@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_app/core/database/app_database.dart';
@@ -113,6 +114,35 @@ void main() {
       final sets = await currentSets();
       expect(sets.map((s) => s.setNumber), [1, 2, 3]);
       expect(sets.map((s) => s.weightKg), [40, 50, 60]);
+    });
+
+    test('cardio sets keep duration and distance', () async {
+      final set = await repo.addSet(
+        workoutExerciseId: entryId,
+        reps: 0,
+        durationSeconds: 1200,
+        distanceKm: 3.2,
+      );
+      expect(set.durationSeconds, 1200);
+      expect(set.distanceKm, 3.2);
+
+      await repo.updateSet(
+        set.id,
+        durationSeconds: const Value(1500),
+        distanceKm: const Value(null),
+      );
+      final updated = (await currentSets()).single;
+      expect(updated.durationSeconds, 1500);
+      expect(updated.distanceKm, isNull);
+
+      expect(
+        () => repo.addSet(
+          workoutExerciseId: entryId,
+          reps: 0,
+          durationSeconds: -1,
+        ),
+        throwsArgumentError,
+      );
     });
 
     test('weight defaults to 0 (bodyweight)', () async {

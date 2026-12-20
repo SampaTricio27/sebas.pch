@@ -62,3 +62,12 @@ enum FoodCategory {
   drinks,
   other,
 }
+
+/// How the sets of an exercise are recorded.
+/// - weightReps: weight × reps (most exercises; 0 kg = bodyweight).
+/// - time: only a duration (plank, jump rope).
+/// - cardio: a duration and, optionally, a distance (treadmill, running).
+enum ExerciseTracking { weightReps, time, cardio }
+
+/// Unit shown for gym weights. The database always stores kg.
+enum WeightUnit { kg, lb }

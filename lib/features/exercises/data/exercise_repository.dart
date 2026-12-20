@@ -45,6 +45,12 @@ class ExerciseRepository {
             muscleGroup: muscleGroup,
             equipment: equipment,
             isCustom: const Value(true),
+            // Cardio is recorded by time and distance, the rest by weight.
+            tracking: Value(
+              muscleGroup == MuscleGroup.cardio
+                  ? ExerciseTracking.cardio
+                  : ExerciseTracking.weightReps,
+            ),
             createdAt: Value(now),
             updatedAt: Value(now),
           ),

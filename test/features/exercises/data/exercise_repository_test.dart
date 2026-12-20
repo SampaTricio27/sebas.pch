@@ -35,6 +35,21 @@ void main() {
     expect(all.map((e) => e.id), contains(created.id));
   });
 
+  test('custom cardio is recorded by time and distance', () async {
+    final cardio = await repo.createCustom(
+      name: 'Spinning',
+      muscleGroup: MuscleGroup.cardio,
+      equipment: Equipment.machine,
+    );
+    final strength = await repo.createCustom(
+      name: 'Remo en TRX',
+      muscleGroup: MuscleGroup.back,
+      equipment: Equipment.other,
+    );
+    expect(cardio.tracking, ExerciseTracking.cardio);
+    expect(strength.tracking, ExerciseTracking.weightReps);
+  });
+
   test('rejects an empty name', () {
     expect(
       () => repo.createCustom(

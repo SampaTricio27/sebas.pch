@@ -1,8 +1,11 @@
 // dart format width=80
 // ignore_for_file: unused_local_variable, unused_import
 import 'package:drift/drift.dart' hide isNull, isNotNull;
+import 'package:drift/native.dart';
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:gym_app/core/database/app_database.dart';
+import 'package:gym_app/core/database/enums.dart';
+import 'package:gym_app/core/database/seed/default_exercises.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'generated/schema.dart';
@@ -11,6 +14,7 @@ import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
+import 'generated/schema_v5.dart' as v5;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -163,4 +167,85 @@ void main() {
       );
     },
   );
+
+  test('migration from v4 to v5 adds cardio and keeps sets', () async {
+    const date = '2026-12-01T18:00:00.000Z';
+    final plankId = defaultExerciseId('plank');
+    final oldPlank = v4.ExercisesData(
+      id: plankId,
+      createdAt: date,
+      updatedAt: date,
+      name: 'Plancha',
+      muscleGroup: 'abs',
+      equipment: 'bodyweight',
+      isCustom: 0,
+    );
+    const oldWorkout = v4.WorkoutsData(
+      id: 'w1',
+      createdAt: date,
+      updatedAt: date,
+      startedAt: date,
+      endedAt: date,
+    );
+    final oldEntry = v4.WorkoutExercisesData(
+      id: 'we1',
+      createdAt: date,
+      updatedAt: date,
+      workoutId: 'w1',
+      exerciseId: plankId,
+      orderIndex: 0,
+    );
+    const oldSet = v4.ExerciseSetsData(
+      id: 's1',
+      createdAt: date,
+      updatedAt: date,
+      workoutExerciseId: 'we1',
+      setNumber: 1,
+      reps: 1,
+      weightKg: 0,
+      isWarmup: 0,
+    );
+
+    await verifier.testWithDataIntegrity(
+      oldVersion: 4,
+      newVersion: 5,
+      createOld: v4.DatabaseAtV4.new,
+      createNew: v5.DatabaseAtV5.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) {
+        batch.insert(oldDb.exercises, oldPlank);
+        batch.insert(oldDb.workouts, oldWorkout);
+        batch.insert(oldDb.workoutExercises, oldEntry);
+        batch.insert(oldDb.exerciseSets, oldSet);
+      },
+      validateItems: (newDb) async {
+        final exercises = await newDb.select(newDb.exercises).get();
+        final plank = exercises.singleWhere((e) => e.id == plankId);
+        expect(plank.tracking, 'time');
+        final treadmill = exercises.singleWhere(
+          (e) => e.id == defaultExerciseId('treadmill'),
+        );
+        expect(treadmill.name, 'Caminadora');
+        expect(treadmill.tracking, 'cardio');
+        // Every seeded exercise exists after updating.
+        expect(exercises, hasLength(defaultExerciseKeys.length));
+
+        final set = await newDb.select(newDb.exerciseSets).getSingle();
+        expect(set.reps, 1);
+        expect(set.durationSeconds, isNull);
+        expect(await newDb.select(newDb.appSettings).get(), isEmpty);
+      },
+    );
+  });
+
+  test('a fresh install marks timed and cardio exercises', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final rows = await db.select(db.exercises).get();
+    String trackingOf(String key) =>
+        rows.singleWhere((e) => e.id == defaultExerciseId(key)).tracking.name;
+    expect(trackingOf('plank'), ExerciseTracking.time.name);
+    expect(trackingOf('treadmill'), ExerciseTracking.cardio.name);
+    expect(trackingOf('bench_press'), ExerciseTracking.weightReps.name);
+    await db.close();
+  });
 }

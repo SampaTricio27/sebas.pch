@@ -9,4 +9,9 @@ class Exercises extends Table with SyncColumns {
   TextColumn get muscleGroup => textEnum<MuscleGroup>()();
   TextColumn get equipment => textEnum<Equipment>()();
   BoolColumn get isCustom => boolean().withDefault(const Constant(false))();
+
+  /// How its sets are recorded (v5). Existing rows default to weight × reps.
+  TextColumn get tracking => textEnum<ExerciseTracking>().withDefault(
+    Constant(ExerciseTracking.weightReps.name),
+  )();
 }

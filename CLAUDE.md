@@ -71,7 +71,7 @@ de bienvenida y luego un inicio con resumen del día y botón al asistente.
 - Enums guardados como texto (`textEnum`): nunca renombrar un valor sin migración.
 - Ejercicios precargados con id estable (`stableId`, UUID v5): la misma clave da el
   mismo id en todos los teléfonos. No cambiar las claves de `default_exercises.dart`.
-- **Migraciones** (versión actual: 4):
+- **Migraciones** (versión actual: 5):
   1. ANTES de tocar tablas, el esquema actual ya debe estar en `drift_schemas/`.
   2. Cambiar tablas, subir `schemaVersion`, `dart run build_runner build`.
   3. `dart run drift_dev make-migrations` → genera `app_database.steps.dart`, la foto
@@ -161,7 +161,7 @@ lib/
   (`startWorkout` reanuda el existente); las series se renumeran 1..n al borrar una.
 
 ## Modelo de datos (función 1)
-- `exercises`: catálogo (name, muscle_group, equipment, is_custom). 46 precargados.
+- `exercises`: catálogo (name, muscle_group, equipment, is_custom, tracking). 57 precargados.
 - `workouts`: sesión (name?, started_at, ended_at? → null = en curso, notes?).
 - `workout_exercises`: ejercicio dentro de una sesión (workout_id, exercise_id, order_index, notes?).
 - `exercise_sets`: serie (workout_exercise_id, set_number ≥1, reps ≥0, weight_kg ≥0, is_warmup).
@@ -202,6 +202,17 @@ lib/
   eaten_at, y los **totales copiados** kcal/protein_g/carbs_g/fat_g). Corregir un alimento
   no cambia días pasados; editar porciones escala la copia guardada.
 - Un día del diario = día local (`watchDay`). Comida sugerida por la hora (`mealForTime`).
+
+## Modelo de datos (cardio y ajustes, v5)
+- `exercises.tracking` (`ExerciseTracking`): `weightReps` (por defecto), `time` (plancha,
+  cuerda, bailoterapia, fútbol) o `cardio` (tiempo + distancia opcional: caminadora,
+  trotar, bicicleta, elíptica…). Ejercicio propio de grupo «Cardio» → `cardio`.
+- `exercise_sets.duration_seconds?` y `distance_km?` (series de tiempo/cardio, reps = 0).
+  `updateSet` recibe `Value<…>` para estos: `Value(null)` borra, ausente conserva.
+- `app_settings` (key → value, sin borrado lógico): preferencias del teléfono.
+  `weight_unit` = `kg` | `lb` (`SettingsRepository`).
+- Paso 4→5: agrega ejercicios nuevos con SQL a mano y columnas fijas
+  (`seedExercisesV5`), así un cambio futuro de la tabla no rompe ese paso.
 
 ## Generación de código
 - Tras cambiar tablas: `dart run build_runner build`.
