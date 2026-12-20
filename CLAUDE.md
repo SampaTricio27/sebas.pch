@@ -134,6 +134,10 @@ lib/
   (`CustomPainter`, sin librería). Por ejercicio: la **serie más pesada** de cada
   entrenamiento terminado (sin calentamiento; a igual peso, más reps). Ejercicios sin
   peso (todo 0 kg) se miden por repeticiones. Etiquetas = valor real más alto y más bajo.
+- **kg / lb**: preferencia global (`weightUnitProvider`), se cambia con el botón «kg/lb»
+  del entrenamiento o en el editor de series. Solo pesos del gym (series, volumen,
+  progreso por ejercicio); el peso corporal siempre en kg. Pasos ± 2,5 kg / 5 lb.
+  Conversión en `core/utils/weight_units.dart`; en la BD siempre kg.
 - Volumen = Σ peso × reps de series que no son de calentamiento.
 - Historial con SQL a mano (`customSelect` + `readsFrom`) para los totales con GROUP BY.
 
@@ -141,7 +145,7 @@ lib/
 - Repositorios: BD real en memoria (`AppDatabase(NativeDatabase.memory())`).
 - Pantallas (widget tests): **repositorio falso** (`test/helpers/fake_*`) con
   `overrideWithValue`. `pumpApp` (app completa) y `pumpScreen` (una pantalla) ya
-  sobrescriben todos los repositorios; por defecto el usuario TIENE perfil y NO tiene rutina
+  sobrescriben todos los repositorios (también `FakeSettingsRepository`, en kg); por defecto el usuario TIENE perfil y NO tiene rutina
   (`FakeRoutineRepository.withRoutine()` para una de 2 días). NO usar Drift en widget tests: sus `watch()` dejan la prueba
   colgada con el reloj falso de `testWidgets`.
 - Con el cronómetro en pantalla, NO usar `pumpAndSettle` (nunca termina): usar
@@ -240,3 +244,5 @@ lib/
 | 2026-12-14 | Paso 7: migración v3, generador de rutinas, pestaña Rutina, «Hoy te toca» | Hecho |
 | 2026-12-14 | Paso 8: migración v4, catálogo venezolano en código, diario de comida | Hecho |
 | 2026-12-14 | Paso 9: gráficas de progreso (peso corporal, mejor serie por ejercicio) | Hecho |
+| 2026-12-20 | Pedidos de los dueños: rutinas guardadas, kg/lb, cardio, análisis | Aprobado |
+| 2026-12-20 | Paso 10: migración v5 (cardio, ajustes) + alternar kg/lb | Hecho |

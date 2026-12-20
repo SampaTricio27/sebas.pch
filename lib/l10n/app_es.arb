@@ -58,7 +58,6 @@
   "removeExercise": "Quitar ejercicio",
   "addSet": "Agregar serie",
   "setColumn": "Serie",
-  "kgColumn": "Kg",
   "repsColumn": "Reps",
   "newSetTitle": "Nueva serie",
   "editSetTitle": "Serie {number}",
@@ -69,9 +68,8 @@
       }
     }
   },
-  "weightKgLabel": "Peso (kg)",
   "repsLabel": "Repeticiones",
-  "bodyweightHint": "0 kg = peso corporal",
+  "bodyweightHint": "0 = peso corporal",
   "warmupLabel": "Serie de calentamiento",
   "warmupShort": "C",
   "setDeleted": "Serie borrada",
@@ -131,14 +129,6 @@
   "noWorkoutsThisMonth": "No hay entrenamientos este mes.",
   "noWorkoutsThisDay": "No entrenaste este día.",
   "workoutDefaultName": "Entrenamiento",
-  "volumeKg": "{volume} kg",
-  "@volumeKg": {
-    "placeholders": {
-      "volume": {
-        "type": "String"
-      }
-    }
-  },
   "previousMonth": "Mes anterior",
   "nextMonth": "Mes siguiente",
   "deleteWorkout": "Borrar entrenamiento",
@@ -492,10 +482,13 @@
       }
     }
   },
-  "personalRecord": "Mejor serie: {weight} kg × {reps}",
+  "personalRecord": "Mejor serie: {weight} {unit} × {reps}",
   "@personalRecord": {
     "placeholders": {
       "weight": {
+        "type": "String"
+      },
+      "unit": {
         "type": "String"
       },
       "reps": {
@@ -539,5 +532,39 @@
         "type": "String"
       }
     }
-  }
+  },
+  "unitKg": "kg",
+  "unitLb": "lb",
+  "weightInUnit": "Peso ({unit})",
+  "@weightInUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "volumeValue": "{volume} {unit}",
+  "@volumeValue": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "weightWithUnit": "{weight} {unit}",
+  "@weightWithUnit": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "switchToLb": "Cambiar a libras",
+  "switchToKg": "Cambiar a kilos"
 }

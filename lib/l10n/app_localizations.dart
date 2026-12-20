@@ -289,12 +289,6 @@ abstract class AppLocalizations {
   /// **'Serie'**
   String get setColumn;
 
-  /// No description provided for @kgColumn.
-  ///
-  /// In es, this message translates to:
-  /// **'Kg'**
-  String get kgColumn;
-
   /// No description provided for @repsColumn.
   ///
   /// In es, this message translates to:
@@ -313,12 +307,6 @@ abstract class AppLocalizations {
   /// **'Serie {number}'**
   String editSetTitle(int number);
 
-  /// No description provided for @weightKgLabel.
-  ///
-  /// In es, this message translates to:
-  /// **'Peso (kg)'**
-  String get weightKgLabel;
-
   /// No description provided for @repsLabel.
   ///
   /// In es, this message translates to:
@@ -328,7 +316,7 @@ abstract class AppLocalizations {
   /// No description provided for @bodyweightHint.
   ///
   /// In es, this message translates to:
-  /// **'0 kg = peso corporal'**
+  /// **'0 = peso corporal'**
   String get bodyweightHint;
 
   /// No description provided for @warmupLabel.
@@ -558,12 +546,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Entrenamiento'**
   String get workoutDefaultName;
-
-  /// No description provided for @volumeKg.
-  ///
-  /// In es, this message translates to:
-  /// **'{volume} kg'**
-  String volumeKg(String volume);
 
   /// No description provided for @previousMonth.
   ///
@@ -1588,8 +1570,8 @@ abstract class AppLocalizations {
   /// No description provided for @personalRecord.
   ///
   /// In es, this message translates to:
-  /// **'Mejor serie: {weight} kg × {reps}'**
-  String personalRecord(String weight, int reps);
+  /// **'Mejor serie: {weight} {unit} × {reps}'**
+  String personalRecord(String weight, String unit, int reps);
 
   /// No description provided for @bestReps.
   ///
@@ -1626,6 +1608,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Gráfica: de {first} a {last}'**
   String chartSemantics(String first, String last);
+
+  /// No description provided for @unitKg.
+  ///
+  /// In es, this message translates to:
+  /// **'kg'**
+  String get unitKg;
+
+  /// No description provided for @unitLb.
+  ///
+  /// In es, this message translates to:
+  /// **'lb'**
+  String get unitLb;
+
+  /// No description provided for @weightInUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso ({unit})'**
+  String weightInUnit(String unit);
+
+  /// No description provided for @volumeValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{volume} {unit}'**
+  String volumeValue(String volume, String unit);
+
+  /// No description provided for @weightWithUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'{weight} {unit}'**
+  String weightWithUnit(String weight, String unit);
+
+  /// No description provided for @switchToLb.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar a libras'**
+  String get switchToLb;
+
+  /// No description provided for @switchToKg.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar a kilos'**
+  String get switchToKg;
 }
 
 class _AppLocalizationsDelegate

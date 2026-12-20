@@ -5,6 +5,9 @@ import '../../../core/l10n/enum_labels.dart';
 import '../../../core/utils/duration_format.dart';
 import '../../../core/utils/number_format.dart';
 import '../../../core/widgets/confirm_dialog.dart';
+import '../../../core/database/enums.dart';
+import '../../../core/utils/weight_units.dart';
+import '../../settings/presentation/settings_providers.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workouts/data/workout_models.dart';
 import '../../workouts/data/workout_repository.dart';
@@ -42,11 +45,15 @@ class WorkoutDetailScreen extends ConsumerWidget {
       ),
       body: detail == null
           ? const SizedBox.shrink()
-          : _buildBody(context, detail),
+          : _buildBody(context, detail, ref.watch(weightUnitProvider)),
     );
   }
 
-  Widget _buildBody(BuildContext context, WorkoutDetail detail) {
+  Widget _buildBody(
+    BuildContext context,
+    WorkoutDetail detail,
+    WeightUnit unit,
+  ) {
     final l10n = AppLocalizations.of(context);
     final material = MaterialLocalizations.of(context);
     final theme = Theme.of(context);
@@ -88,7 +95,10 @@ class WorkoutDetailScreen extends ConsumerWidget {
             const SizedBox(width: 8),
             Expanded(
               child: StatTile(
-                value: l10n.volumeKg(formatThousands(volume)),
+                value: l10n.volumeValue(
+                  formatThousands(unit.fromKg(volume)),
+                  unit.label(l10n),
+                ),
                 label: l10n.volumeLabel,
               ),
             ),
@@ -115,7 +125,7 @@ class WorkoutDetailScreen extends ConsumerWidget {
                   if (item.sets.isNotEmpty)
                     SetRowLayout(
                       number: Text(l10n.setColumn),
-                      weight: Text(l10n.kgColumn),
+                      weight: Text(unit.label(l10n)),
                       reps: Text(l10n.repsColumn),
                       style: theme.textTheme.labelMedium?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
@@ -126,7 +136,7 @@ class WorkoutDetailScreen extends ConsumerWidget {
                       number: Text(
                         set.isWarmup ? l10n.warmupShort : '${set.setNumber}',
                       ),
-                      weight: Text(formatWeight(set.weightKg)),
+                      weight: Text(formatWeight(unit.fromKg(set.weightKg))),
                       reps: Text('${set.reps}'),
                       style: theme.textTheme.titleMedium,
                     ),

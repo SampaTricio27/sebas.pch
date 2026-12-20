@@ -1,7 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/database/enums.dart';
+import '../../../../core/l10n/enum_labels.dart';
 import '../../../../core/utils/number_format.dart';
+import '../../../../core/utils/weight_units.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// What the user decided in the set editor.
@@ -28,10 +31,14 @@ class DeleteSet extends SetEditorResult {
 
 /// Opens the bottom sheet to create or edit a set.
 /// [setNumber] is null for a new set (and then "Borrar" is hidden).
+/// The weight is shown in [unit] but always returned in kg.
+/// [onUnitChanged] saves the user's choice when they switch kg ↔ lb.
 Future<SetEditorResult?> showSetEditor(
   BuildContext context, {
   required int reps,
   required double weightKg,
+  required WeightUnit unit,
+  required ValueChanged<WeightUnit> onUnitChanged,
   bool isWarmup = false,
   int? setNumber,
 }) {
@@ -41,6 +48,8 @@ Future<SetEditorResult?> showSetEditor(
     builder: (_) => _SetEditorSheet(
       reps: reps,
       weightKg: weightKg,
+      unit: unit,
+      onUnitChanged: onUnitChanged,
       isWarmup: isWarmup,
       setNumber: setNumber,
     ),
@@ -51,12 +60,16 @@ class _SetEditorSheet extends StatefulWidget {
   const _SetEditorSheet({
     required this.reps,
     required this.weightKg,
+    required this.unit,
+    required this.onUnitChanged,
     required this.isWarmup,
     required this.setNumber,
   });
 
   final int reps;
   final double weightKg;
+  final WeightUnit unit;
+  final ValueChanged<WeightUnit> onUnitChanged;
   final bool isWarmup;
   final int? setNumber;
 
@@ -65,11 +78,10 @@ class _SetEditorSheet extends StatefulWidget {
 }
 
 class _SetEditorSheetState extends State<_SetEditorSheet> {
-  static const _weightStep = 2.5;
-
   final _formKey = GlobalKey<FormState>();
+  late WeightUnit _unit = widget.unit;
   late final _weight = TextEditingController(
-    text: formatWeight(widget.weightKg),
+    text: formatWeight(_unit.fromKg(widget.weightKg)),
   );
   late final _reps = TextEditingController(text: '${widget.reps}');
   late bool _isWarmup = widget.isWarmup;
@@ -87,6 +99,19 @@ class _SetEditorSheetState extends State<_SetEditorSheet> {
     _weight.text = formatWeight(next);
   }
 
+  /// Converts what is typed to the other unit (100 kg → 220,46 lb).
+  void _switchUnit(WeightUnit unit) {
+    if (unit == _unit) return;
+    final typed = parseDecimal(_weight.text);
+    setState(() {
+      if (typed != null) {
+        _weight.text = formatWeight(unit.fromKg(_unit.toKg(typed)));
+      }
+      _unit = unit;
+    });
+    widget.onUnitChanged(unit);
+  }
+
   void _changeReps(int delta) {
     final current = int.tryParse(_reps.text) ?? 0;
     _reps.text = '${(current + delta).clamp(0, 1000)}';
@@ -97,7 +122,7 @@ class _SetEditorSheetState extends State<_SetEditorSheet> {
     Navigator.of(context).pop(
       SaveSet(
         reps: int.parse(_reps.text),
-        weightKg: parseDecimal(_weight.text)!,
+        weightKg: _unit.toKg(parseDecimal(_weight.text)!),
         isWarmup: _isWarmup,
       ),
     );
@@ -128,13 +153,26 @@ class _SetEditorSheetState extends State<_SetEditorSheet> {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 16),
+            Align(
+              alignment: Alignment.centerRight,
+              child: SegmentedButton<WeightUnit>(
+                showSelectedIcon: false,
+                segments: [
+                  for (final u in WeightUnit.values)
+                    ButtonSegment(value: u, label: Text(u.label(l10n))),
+                ],
+                selected: {_unit},
+                onSelectionChanged: (choice) => _switchUnit(choice.single),
+              ),
+            ),
+            const SizedBox(height: 8),
             _StepperField(
               controller: _weight,
-              label: l10n.weightKgLabel,
+              label: l10n.weightInUnit(_unit.label(l10n)),
               helper: l10n.bodyweightHint,
               decimal: true,
-              onMinus: () => _changeWeight(-_weightStep),
-              onPlus: () => _changeWeight(_weightStep),
+              onMinus: () => _changeWeight(-_unit.step),
+              onPlus: () => _changeWeight(_unit.step),
               validator: (value) {
                 final number = parseDecimal(value ?? '');
                 return (number == null || number < 0)

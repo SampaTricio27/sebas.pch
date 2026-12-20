@@ -121,3 +121,10 @@ extension FoodCategoryLabel on FoodCategory {
     FoodCategory.other => l10n.foodCategoryOther,
   };
 }
+
+extension WeightUnitLabel on WeightUnit {
+  String label(AppLocalizations l10n) => switch (this) {
+    WeightUnit.kg => l10n.unitKg,
+    WeightUnit.lb => l10n.unitLb,
+  };
+}

@@ -124,9 +124,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setColumn => 'Serie';
 
   @override
-  String get kgColumn => 'Kg';
-
-  @override
   String get repsColumn => 'Reps';
 
   @override
@@ -138,13 +135,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get weightKgLabel => 'Peso (kg)';
-
-  @override
   String get repsLabel => 'Repeticiones';
 
   @override
-  String get bodyweightHint => '0 kg = peso corporal';
+  String get bodyweightHint => '0 = peso corporal';
 
   @override
   String get warmupLabel => 'Serie de calentamiento';
@@ -285,11 +279,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get workoutDefaultName => 'Entrenamiento';
-
-  @override
-  String volumeKg(String volume) {
-    return '$volume kg';
-  }
 
   @override
   String get previousMonth => 'Mes anterior';
@@ -887,8 +876,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String personalRecord(String weight, int reps) {
-    return 'Mejor serie: $weight kg × $reps';
+  String personalRecord(String weight, String unit, int reps) {
+    return 'Mejor serie: $weight $unit × $reps';
   }
 
   @override
@@ -916,4 +905,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String chartSemantics(String first, String last) {
     return 'Gráfica: de $first a $last';
   }
+
+  @override
+  String get unitKg => 'kg';
+
+  @override
+  String get unitLb => 'lb';
+
+  @override
+  String weightInUnit(String unit) {
+    return 'Peso ($unit)';
+  }
+
+  @override
+  String volumeValue(String volume, String unit) {
+    return '$volume $unit';
+  }
+
+  @override
+  String weightWithUnit(String weight, String unit) {
+    return '$weight $unit';
+  }
+
+  @override
+  String get switchToLb => 'Cambiar a libras';
+
+  @override
+  String get switchToKg => 'Cambiar a kilos';
 }

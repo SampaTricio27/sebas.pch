@@ -2,8 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/database/app_database.dart';
+import '../../../../core/database/enums.dart';
 import '../../../../core/l10n/enum_labels.dart';
 import '../../../../core/utils/number_format.dart';
+import '../../../../core/utils/weight_units.dart';
+import '../../../settings/data/settings_repository.dart';
+import '../../../settings/presentation/settings_providers.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/workout_models.dart';
 import '../../data/workout_repository.dart';
@@ -76,7 +80,7 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
             if (sets.isNotEmpty) ...[
               SetRowLayout(
                 number: Text(l10n.setColumn),
-                weight: Text(l10n.kgColumn),
+                weight: Text(ref.watch(weightUnitProvider).label(l10n)),
                 reps: Text(l10n.repsColumn),
                 style: theme.textTheme.labelMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
@@ -116,7 +120,9 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
         onTap: () => _editSet(context, set),
         child: SetRowLayout(
           number: Text(set.isWarmup ? l10n.warmupShort : '${set.setNumber}'),
-          weight: Text(formatWeight(set.weightKg)),
+          weight: Text(
+            formatWeight(ref.watch(weightUnitProvider).fromKg(set.weightKg)),
+          ),
           reps: Text('${set.reps}'),
           style: theme.textTheme.titleMedium,
         ),
@@ -132,6 +138,8 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
       // First set: start from the bottom of the routine's target range.
       reps: previous?.reps ?? widget.item.entry.targetRepsMin ?? 10,
       weightKg: previous?.weightKg ?? 0,
+      unit: ref.read(weightUnitProvider),
+      onUnitChanged: _saveUnit,
     );
     if (result case SaveSet(:final reps, :final weightKg, :final isWarmup)) {
       await _repo.addSet(
@@ -148,6 +156,8 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
       context,
       reps: set.reps,
       weightKg: set.weightKg,
+      unit: ref.read(weightUnitProvider),
+      onUnitChanged: _saveUnit,
       isWarmup: set.isWarmup,
       setNumber: set.setNumber,
     );
@@ -166,6 +176,9 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
         break; // closed without changes
     }
   }
+
+  void _saveUnit(WeightUnit unit) =>
+      ref.read(settingsRepositoryProvider).setWeightUnit(unit);
 
   Future<void> _deleteSet(BuildContext context, ExerciseSet set) async {
     final messenger = ScaffoldMessenger.of(context);

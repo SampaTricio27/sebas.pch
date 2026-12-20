@@ -5,6 +5,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../workouts/data/workout_models.dart';
 import '../domain/training_stats.dart';
 import '../../progress/presentation/progress_view.dart';
+import '../../settings/presentation/settings_providers.dart';
 import 'history_providers.dart';
 import 'widgets/training_calendar.dart';
 import 'widgets/training_stats_row.dart';
@@ -109,6 +110,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         for (final summary in visible)
           WorkoutSummaryTile(
             summary: summary,
+            unit: ref.watch(weightUnitProvider),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => WorkoutDetailScreen(workoutId: summary.id),

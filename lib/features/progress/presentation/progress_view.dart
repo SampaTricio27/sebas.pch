@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/enum_labels.dart';
+import '../../../core/utils/weight_units.dart';
+import '../../settings/presentation/settings_providers.dart';
 import '../../../core/utils/number_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workouts/data/workout_models.dart';
@@ -180,17 +183,29 @@ class _ExerciseChart extends ConsumerWidget {
     if (progress == null || best == null) return const SizedBox(height: 180);
 
     final byWeight = progress.metric == ProgressMetric.weight;
+    // Weights are stored in kg; show them in the user's unit.
+    final unit = ref.watch(weightUnitProvider);
+    final unitLabel = unit.label(l10n);
     String format(double v) => byWeight
-        ? l10n.kgValue(formatWeight(v))
+        ? l10n.weightWithUnit(formatWeight(v), unitLabel)
         : l10n.repsValue(formatWeight(v));
-    final points = progress.points;
+    final points = byWeight
+        ? [
+            for (final p in progress.points)
+              ProgressPoint(p.date, unit.fromKg(p.value)),
+          ]
+        : progress.points;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
           byWeight
-              ? l10n.personalRecord(formatWeight(best.weightKg), best.reps)
+              ? l10n.personalRecord(
+                  formatWeight(unit.fromKg(best.weightKg)),
+                  unitLabel,
+                  best.reps,
+                )
               : l10n.bestReps(best.reps),
           style: theme.textTheme.titleMedium,
         ),
@@ -198,7 +213,7 @@ class _ExerciseChart extends ConsumerWidget {
           Text(
             l10n.changeSince(
               byWeight
-                  ? l10n.kgValue(_signed(changeOf(points)))
+                  ? l10n.weightWithUnit(_signed(changeOf(points)), unitLabel)
                   : l10n.repsValue(_signed(changeOf(points))),
               MaterialLocalizations.of(context)
                   .formatShortMonthDay(points.first.date.toLocal()),

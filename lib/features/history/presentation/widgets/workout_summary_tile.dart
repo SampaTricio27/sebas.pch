@@ -1,15 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/database/enums.dart';
+import '../../../../core/l10n/enum_labels.dart';
 import '../../../../core/utils/duration_format.dart';
 import '../../../../core/utils/number_format.dart';
+import '../../../../core/utils/weight_units.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workouts/data/workout_models.dart';
 
 /// One row of the history list.
 class WorkoutSummaryTile extends StatelessWidget {
-  const WorkoutSummaryTile({super.key, required this.summary, this.onTap});
+  const WorkoutSummaryTile({
+    super.key,
+    required this.summary,
+    this.unit = WeightUnit.kg,
+    this.onTap,
+  });
 
   final WorkoutSummary summary;
+
+  /// Unit for the volume.
+  final WeightUnit unit;
   final VoidCallback? onTap;
 
   @override
@@ -22,7 +33,10 @@ class WorkoutSummaryTile extends StatelessWidget {
       formatDurationShort(summary.duration),
       if (summary.exerciseCount > 0) l10n.exercisesCount(summary.exerciseCount),
       if (summary.volumeKg > 0)
-        l10n.volumeKg(formatThousands(summary.volumeKg)),
+        l10n.volumeValue(
+          formatThousands(unit.fromKg(summary.volumeKg)),
+          unit.label(l10n),
+        ),
     ];
 
     return ListTile(
