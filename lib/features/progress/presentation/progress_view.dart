@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/enum_labels.dart';
 import '../../../core/utils/weight_units.dart';
 import '../../settings/presentation/settings_providers.dart';
+import '../../../core/utils/duration_format.dart';
 import '../../../core/utils/number_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workouts/data/workout_models.dart';
@@ -178,43 +179,70 @@ class _ExerciseChart extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final progress = ref.watch(exerciseProgressProvider(exercise.id)).value;
+    final progress = ref
+        .watch(exerciseProgressProvider((exercise.id, exercise.tracking)))
+        .value;
     final best = progress?.best;
     if (progress == null || best == null) return const SizedBox(height: 180);
 
-    final byWeight = progress.metric == ProgressMetric.weight;
     // Weights are stored in kg; show them in the user's unit.
     final unit = ref.watch(weightUnitProvider);
     final unitLabel = unit.label(l10n);
-    String format(double v) => byWeight
-        ? l10n.weightWithUnit(formatWeight(v), unitLabel)
-        : l10n.repsValue(formatWeight(v));
-    final points = byWeight
+    final metric = progress.metric;
+    final points = metric == ProgressMetric.weight
         ? [
             for (final p in progress.points)
               ProgressPoint(p.date, unit.fromKg(p.value)),
           ]
         : progress.points;
 
+    // Number on the chart axis, and the same number with its unit.
+    String axis(double v) => switch (metric) {
+      ProgressMetric.duration => formatRest(v.round()),
+      _ => formatWeight(v),
+    };
+    String withUnit(String v) => switch (metric) {
+      ProgressMetric.weight => l10n.weightWithUnit(v, unitLabel),
+      ProgressMetric.reps => l10n.repsValue(v),
+      ProgressMetric.duration => v,
+      ProgressMetric.distance => l10n.kmValue(v),
+    };
+    String signedChange() {
+      final change = changeOf(points);
+      if (metric != ProgressMetric.duration) return _signed(change);
+      final sign = change > 0 ? '+' : (change < 0 ? '−' : '');
+      return '$sign${formatRest(change.abs().round())}';
+    }
+
+    final headline = switch (metric) {
+      ProgressMetric.weight => l10n.personalRecord(
+        formatWeight(unit.fromKg(best.weightKg)),
+        unitLabel,
+        best.reps,
+      ),
+      ProgressMetric.reps => l10n.bestReps(best.reps),
+      ProgressMetric.duration => l10n.bestDuration(
+        formatRest(best.durationSeconds ?? 0),
+      ),
+      ProgressMetric.distance => l10n.bestDistance(
+        formatWeight(best.distanceKm ?? 0),
+      ),
+    };
+    final caption = switch (metric) {
+      ProgressMetric.weight => l10n.chartHeaviestSet,
+      ProgressMetric.reps => l10n.chartMostReps,
+      ProgressMetric.duration => l10n.chartDuration,
+      ProgressMetric.distance => l10n.chartDistance,
+    };
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          byWeight
-              ? l10n.personalRecord(
-                  formatWeight(unit.fromKg(best.weightKg)),
-                  unitLabel,
-                  best.reps,
-                )
-              : l10n.bestReps(best.reps),
-          style: theme.textTheme.titleMedium,
-        ),
+        Text(headline, style: theme.textTheme.titleMedium),
         if (points.length > 1)
           Text(
             l10n.changeSince(
-              byWeight
-                  ? l10n.weightWithUnit(_signed(changeOf(points)), unitLabel)
-                  : l10n.repsValue(_signed(changeOf(points))),
+              withUnit(signedChange()),
               MaterialLocalizations.of(context)
                   .formatShortMonthDay(points.first.date.toLocal()),
             ),
@@ -224,7 +252,7 @@ class _ExerciseChart extends ConsumerWidget {
           ),
         const SizedBox(height: 4),
         Text(
-          byWeight ? l10n.chartHeaviestSet : l10n.chartMostReps,
+          caption,
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
@@ -232,8 +260,8 @@ class _ExerciseChart extends ConsumerWidget {
         const SizedBox(height: 12),
         ProgressChart(
           points: points,
-          formatValue: formatWeight,
-          semanticLabel: _semantics(context, points, format),
+          formatValue: axis,
+          semanticLabel: _semantics(context, points, (v) => withUnit(axis(v))),
         ),
       ],
     );

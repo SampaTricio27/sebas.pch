@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/database/enums.dart';
@@ -6,6 +5,7 @@ import '../../../../core/l10n/enum_labels.dart';
 import '../../../../core/utils/number_format.dart';
 import '../../../../core/utils/weight_units.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'stepper_field.dart';
 
 /// What the user decided in the set editor.
 /// A `sealed` class lets the caller handle every case with a `switch`.
@@ -27,6 +27,14 @@ class SaveSet extends SetEditorResult {
 
 class DeleteSet extends SetEditorResult {
   const DeleteSet();
+}
+
+/// A timed or cardio set, as decided in the sheet.
+class SaveTimedSet extends SetEditorResult {
+  const SaveTimedSet({required this.durationSeconds, this.distanceKm});
+
+  final int durationSeconds;
+  final double? distanceKm;
 }
 
 /// Opens the bottom sheet to create or edit a set.
@@ -166,7 +174,7 @@ class _SetEditorSheetState extends State<_SetEditorSheet> {
               ),
             ),
             const SizedBox(height: 8),
-            _StepperField(
+            StepperField(
               controller: _weight,
               label: l10n.weightInUnit(_unit.label(l10n)),
               helper: l10n.bodyweightHint,
@@ -181,7 +189,7 @@ class _SetEditorSheetState extends State<_SetEditorSheet> {
               },
             ),
             const SizedBox(height: 16),
-            _StepperField(
+            StepperField(
               controller: _reps,
               label: l10n.repsLabel,
               decimal: false,
@@ -216,63 +224,6 @@ class _SetEditorSheetState extends State<_SetEditorSheet> {
           ],
         ),
       ),
-    );
-  }
-}
-
-/// A number field with big − and + buttons on its sides.
-class _StepperField extends StatelessWidget {
-  const _StepperField({
-    required this.controller,
-    required this.label,
-    required this.decimal,
-    required this.onMinus,
-    required this.onPlus,
-    required this.validator,
-    this.helper,
-  });
-
-  final TextEditingController controller;
-  final String label;
-  final String? helper;
-  final bool decimal;
-  final VoidCallback onMinus;
-  final VoidCallback onPlus;
-  final FormFieldValidator<String> validator;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        IconButton.filledTonal(
-          iconSize: 28,
-          onPressed: onMinus,
-          icon: const Icon(Icons.remove),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: TextFormField(
-            controller: controller,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineSmall,
-            keyboardType: TextInputType.numberWithOptions(decimal: decimal),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(
-                decimal ? RegExp(r'[0-9.,]') : RegExp(r'[0-9]'),
-              ),
-            ],
-            decoration: InputDecoration(labelText: label, helperText: helper),
-            validator: validator,
-          ),
-        ),
-        const SizedBox(width: 12),
-        IconButton.filledTonal(
-          iconSize: 28,
-          onPressed: onPlus,
-          icon: const Icon(Icons.add),
-        ),
-      ],
     );
   }
 }

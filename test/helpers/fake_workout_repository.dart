@@ -32,6 +32,18 @@ final fakeCatalog = [
   fakeExercise('bench', 'Press de banca', MuscleGroup.chest),
   fakeExercise('squat', 'Sentadilla con barra', MuscleGroup.quadriceps),
   fakeExercise('row', 'Remo con barra', MuscleGroup.back),
+  fakeExercise(
+    'treadmill',
+    'Caminadora',
+    MuscleGroup.cardio,
+    tracking: ExerciseTracking.cardio,
+  ),
+  fakeExercise(
+    'plank',
+    'Plancha',
+    MuscleGroup.abs,
+    tracking: ExerciseTracking.time,
+  ),
 ];
 
 /// In-memory stand-in for [ExerciseRepository].
@@ -76,6 +88,9 @@ class FakeWorkoutRepository implements WorkoutRepository {
 
   Workout? _active;
   final _entries = <WorkoutExercise>[];
+
+  /// Ids of the exercises added to the active workout, in order.
+  List<String> get entryIds => [for (final e in _entries) e.id];
   final _sets = <ExerciseSet>[];
   final _changes = StreamController<WorkoutDetail?>.broadcast();
   var _nextId = 0;

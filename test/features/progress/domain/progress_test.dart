@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gym_app/core/database/enums.dart';
 import 'package:gym_app/features/progress/domain/progress.dart';
 
 void main() {
@@ -60,5 +61,42 @@ void main() {
     final flat = chartRange([ProgressPoint(d1, 0.5)]);
     expect(flat.min, 0);
     expect(flat.max, 1.5);
+  });
+
+  SetRecord timed(String w, DateTime d, int seconds, [double? km]) => SetRecord(
+    workoutId: w,
+    startedAt: d,
+    weightKg: 0,
+    reps: 0,
+    durationSeconds: seconds,
+    distanceKm: km,
+  );
+
+  test('timed exercises are measured by their longest set', () {
+    final progress = exerciseProgress([
+      timed('w1', d1, 30),
+      timed('w1', d1, 45),
+      timed('w2', d2, 60),
+    ], tracking: ExerciseTracking.time);
+    expect(progress.metric, ProgressMetric.duration);
+    expect(progress.points.map((p) => p.value), [45, 60]);
+    expect(progress.best!.durationSeconds, 60);
+  });
+
+  test('cardio with distance is measured in km', () {
+    final progress = exerciseProgress([
+      timed('w1', d1, 1200, 2.5),
+      timed('w2', d2, 1500, 3.1),
+    ], tracking: ExerciseTracking.cardio);
+    expect(progress.metric, ProgressMetric.distance);
+    expect(progress.points.map((p) => p.value), [2.5, 3.1]);
+  });
+
+  test('cardio without distance is measured by time', () {
+    final progress = exerciseProgress([
+      timed('w1', d1, 1800),
+    ], tracking: ExerciseTracking.cardio);
+    expect(progress.metric, ProgressMetric.duration);
+    expect(progress.points.single.value, 1800);
   });
 }

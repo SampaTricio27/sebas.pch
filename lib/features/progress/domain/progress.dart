@@ -1,6 +1,8 @@
 /// Pure logic for the progress charts (no Flutter, no database).
 library;
 
+import '../../../core/database/enums.dart';
+
 /// One working set (no warm-up) of an exercise, with its workout's date.
 class SetRecord {
   const SetRecord({
@@ -8,12 +10,16 @@ class SetRecord {
     required this.startedAt,
     required this.weightKg,
     required this.reps,
+    this.durationSeconds,
+    this.distanceKm,
   });
 
   final String workoutId;
   final DateTime startedAt;
   final double weightKg;
   final int reps;
+  final int? durationSeconds;
+  final double? distanceKm;
 }
 
 /// A point of a chart: a date and a value (kg or reps).
@@ -34,9 +40,11 @@ class ProgressPoint {
   String toString() => 'ProgressPoint($date, $value)';
 }
 
-/// What the exercise chart measures. Bodyweight exercises (always 0 kg)
-/// are measured by reps; everything else by weight.
-enum ProgressMetric { weight, reps }
+/// What the exercise chart measures:
+/// - weight: heaviest set (kg); bodyweight exercises (always 0 kg) by reps.
+/// - duration (seconds): timed exercises, and cardio without distance.
+/// - distance (km): cardio where a distance was written down.
+enum ProgressMetric { weight, reps, duration, distance }
 
 class ExerciseProgress {
   const ExerciseProgress({
@@ -54,36 +62,62 @@ class ExerciseProgress {
   final SetRecord? best;
 }
 
-/// The heaviest set wins; with the same weight, the one with more reps.
-bool _isBetter(SetRecord a, SetRecord b) =>
-    a.weightKg > b.weightKg || (a.weightKg == b.weightKg && a.reps > b.reps);
+/// The value of a set for [metric].
+double _valueOf(SetRecord set, ProgressMetric metric) => switch (metric) {
+  ProgressMetric.weight => set.weightKg,
+  ProgressMetric.reps => set.reps.toDouble(),
+  ProgressMetric.duration => (set.durationSeconds ?? 0).toDouble(),
+  ProgressMetric.distance => set.distanceKm ?? 0,
+};
 
-/// Best set of each workout, oldest workout first.
-ExerciseProgress exerciseProgress(Iterable<SetRecord> sets) {
+/// Picks the metric from how the exercise is recorded and from the data.
+ProgressMetric _metricFor(List<SetRecord> sets, ExerciseTracking tracking) {
+  switch (tracking) {
+    case ExerciseTracking.weightReps:
+      return sets.any((s) => s.weightKg > 0)
+          ? ProgressMetric.weight
+          : ProgressMetric.reps;
+    case ExerciseTracking.time:
+      return ProgressMetric.duration;
+    case ExerciseTracking.cardio:
+      return sets.any((s) => (s.distanceKm ?? 0) > 0)
+          ? ProgressMetric.distance
+          : ProgressMetric.duration;
+  }
+}
+
+/// Best set of each workout, oldest workout first. With equal weight, the
+/// set with more reps wins.
+ExerciseProgress exerciseProgress(
+  Iterable<SetRecord> sets, {
+  ExerciseTracking tracking = ExerciseTracking.weightReps,
+}) {
+  final all = sets.toList();
+  final metric = _metricFor(all, tracking);
+
+  bool isBetter(SetRecord a, SetRecord b) {
+    final va = _valueOf(a, metric);
+    final vb = _valueOf(b, metric);
+    return va > vb || (va == vb && a.reps > b.reps);
+  }
+
   final bestByWorkout = <String, SetRecord>{};
   SetRecord? best;
-  for (final set in sets) {
+  for (final set in all) {
     final current = bestByWorkout[set.workoutId];
-    if (current == null || _isBetter(set, current)) {
+    if (current == null || isBetter(set, current)) {
       bestByWorkout[set.workoutId] = set;
     }
-    if (best == null || _isBetter(set, best)) best = set;
+    if (best == null || isBetter(set, best)) best = set;
   }
 
   final sessions = bestByWorkout.values.toList()
     ..sort((a, b) => a.startedAt.compareTo(b.startedAt));
-  final metric = sessions.any((s) => s.weightKg > 0)
-      ? ProgressMetric.weight
-      : ProgressMetric.reps;
 
   return ExerciseProgress(
     metric: metric,
     points: [
-      for (final s in sessions)
-        ProgressPoint(
-          s.startedAt,
-          metric == ProgressMetric.weight ? s.weightKg : s.reps.toDouble(),
-        ),
+      for (final s in sessions) ProgressPoint(s.startedAt, _valueOf(s, metric)),
     ],
     best: best,
   );

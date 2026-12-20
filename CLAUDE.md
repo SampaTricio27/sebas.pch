@@ -133,10 +133,14 @@ lib/
 - Historial tiene dos sub-pestañas: **Calendario** y **Progreso**. Gráficas dibujadas a mano
   (`CustomPainter`, sin librería). Por ejercicio: la **serie más pesada** de cada
   entrenamiento terminado (sin calentamiento; a igual peso, más reps). Ejercicios sin
-  peso (todo 0 kg) se miden por repeticiones. Etiquetas = valor real más alto y más bajo.
-- **kg / lb**: preferencia global (`weightUnitProvider`), se cambia con el botón «kg/lb»
-  del entrenamiento o en el editor de series. Solo pesos del gym (series, volumen,
-  progreso por ejercicio); el peso corporal siempre en kg. Pasos ± 2,5 kg / 5 lb.
+  peso (todo 0 kg) se miden por repeticiones; los de tiempo, por el mayor tiempo; el
+  cardio, por la mayor distancia (o tiempo si nunca anotó km). Etiquetas = valor real
+  más alto y más bajo.
+- **Cardio/tiempo** en el entrenamiento: columnas Tiempo | Km. Editor propio
+  (`timed_set_sheet.dart`): cardio en minutos (± 5) + km opcional; tiempo en segundos (± 15).
+- **kg / lb**: preferencia global (`weightUnitProvider`), se cambia con «Cambiar a
+  libras» (menú ⋮ del entrenamiento) o en el editor de series. Solo pesos del gym
+  (series, volumen, progreso por ejercicio); el peso corporal siempre en kg. Pasos ± 2,5 kg / 5 lb.
   Conversión en `core/utils/weight_units.dart`; en la BD siempre kg.
 - Volumen = Σ peso × reps de series que no son de calentamiento.
 - Historial con SQL a mano (`customSelect` + `readsFrom`) para los totales con GROUP BY.
@@ -246,3 +250,4 @@ lib/
 | 2026-12-14 | Paso 9: gráficas de progreso (peso corporal, mejor serie por ejercicio) | Hecho |
 | 2026-12-20 | Pedidos de los dueños: rutinas guardadas, kg/lb, cardio, análisis | Aprobado |
 | 2026-12-20 | Paso 10: migración v5 (cardio, ajustes) + alternar kg/lb | Hecho |
+| 2026-12-20 | Paso 11: series de cardio y por tiempo, progreso de cardio | Hecho |

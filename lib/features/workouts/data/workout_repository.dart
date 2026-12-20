@@ -193,7 +193,7 @@ class WorkoutRepository {
   /// the most trained first.
   Stream<List<TrainedExercise>> watchTrainedExercises() {
     const sql = '''
-      SELECT e.id, e.name, COUNT(DISTINCT w.id) AS session_count,
+      SELECT e.id, e.name, e.tracking, COUNT(DISTINCT w.id) AS session_count,
              MAX(w.started_at) AS last_at
       FROM exercise_sets s
       JOIN workout_exercises we ON we.id = s.workout_exercise_id
@@ -223,6 +223,9 @@ class WorkoutRepository {
                 id: row.read<String>('id'),
                 name: row.read<String>('name'),
                 sessionCount: row.read<int>('session_count'),
+                tracking: _db.exercises.tracking.converter.fromSql(
+                  row.read<String>('tracking'),
+                ),
               ),
           ],
         );
@@ -232,7 +235,8 @@ class WorkoutRepository {
   /// The progress logic picks the best set of each workout.
   Stream<List<SetRecord>> watchExerciseSets(String exerciseId) {
     const sql = '''
-      SELECT w.id AS workout_id, w.started_at, s.weight_kg, s.reps
+      SELECT w.id AS workout_id, w.started_at, s.weight_kg, s.reps,
+             s.duration_seconds, s.distance_km
       FROM exercise_sets s
       JOIN workout_exercises we ON we.id = s.workout_exercise_id
       JOIN workouts w ON w.id = we.workout_id
@@ -257,6 +261,8 @@ class WorkoutRepository {
                 startedAt: row.read<DateTime>('started_at'),
                 weightKg: row.read<double>('weight_kg'),
                 reps: row.read<int>('reps'),
+                durationSeconds: row.readNullable<int>('duration_seconds'),
+                distanceKm: row.readNullable<double>('distance_km'),
               ),
           ],
         );

@@ -566,5 +566,52 @@
     }
   },
   "switchToLb": "Cambiar a libras",
-  "switchToKg": "Cambiar a kilos"
+  "switchToKg": "Cambiar a kilos",
+  "timeColumn": "Tiempo",
+  "distanceColumn": "Km",
+  "secondsLabel": "Segundos",
+  "minutesLabel": "Minutos",
+  "distanceKmLabel": "Distancia en km (opcional)",
+  "durationEquals": "= {time}",
+  "@durationEquals": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "bestDuration": "Mayor tiempo: {time}",
+  "@bestDuration": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "bestDistance": "Mayor distancia: {km} km",
+  "@bestDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "chartDuration": "Mayor tiempo de cada entrenamiento",
+  "chartDistance": "Distancia de cada entrenamiento (km)",
+  "minutesValue": "{minutes} min",
+  "@minutesValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kmValue": "{km} km",
+  "@kmValue": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  }
 }

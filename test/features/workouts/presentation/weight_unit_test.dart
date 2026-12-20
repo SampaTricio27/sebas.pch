@@ -52,9 +52,7 @@ void main() {
     await leave(tester);
   });
 
-  testWidgets('the app bar button switches the unit everywhere', (
-    tester,
-  ) async {
+  testWidgets('the menu switches the unit everywhere', (tester) async {
     await openSquat(tester, WeightUnit.kg);
     await tester.tap(find.text('Agregar serie'));
     await settle(tester);
@@ -66,7 +64,14 @@ void main() {
     await settle(tester);
     expect(find.text('100'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(OutlinedButton, 'kg'));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.byIcon(Icons.more_vert),
+      ),
+    );
+    await settle(tester);
+    await tester.tap(find.text('Cambiar a libras'));
     await settle(tester);
     expect(settings.weightUnit, WeightUnit.lb);
     expect(find.text('220,46'), findsOneWidget);

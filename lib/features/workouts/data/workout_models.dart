@@ -1,4 +1,5 @@
 import '../../../core/database/app_database.dart';
+import '../../../core/database/enums.dart';
 
 /// A workout with everything needed to show it on screen:
 /// its exercises (in order) and the sets of each exercise.
@@ -75,10 +76,12 @@ class TrainedExercise {
     required this.id,
     required this.name,
     required this.sessionCount,
+    this.tracking = ExerciseTracking.weightReps,
   });
 
   final String id;
   final String name;
+  final ExerciseTracking tracking;
 
   /// In how many finished workouts it was done.
   final int sessionCount;

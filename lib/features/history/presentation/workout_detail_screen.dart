@@ -125,8 +125,12 @@ class WorkoutDetailScreen extends ConsumerWidget {
                   if (item.sets.isNotEmpty)
                     SetRowLayout(
                       number: Text(l10n.setColumn),
-                      weight: Text(unit.label(l10n)),
-                      reps: Text(l10n.repsColumn),
+                      weight: Text(
+                        setColumnTitles(l10n, item.exercise.tracking, unit).$1,
+                      ),
+                      reps: Text(
+                        setColumnTitles(l10n, item.exercise.tracking, unit).$2,
+                      ),
                       style: theme.textTheme.labelMedium?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -136,8 +140,12 @@ class WorkoutDetailScreen extends ConsumerWidget {
                       number: Text(
                         set.isWarmup ? l10n.warmupShort : '${set.setNumber}',
                       ),
-                      weight: Text(formatWeight(unit.fromKg(set.weightKg))),
-                      reps: Text('${set.reps}'),
+                      weight: Text(
+                        setCells(set, item.exercise.tracking, unit).$1,
+                      ),
+                      reps: Text(
+                        setCells(set, item.exercise.tracking, unit).$2,
+                      ),
                       style: theme.textTheme.titleMedium,
                     ),
                 ],

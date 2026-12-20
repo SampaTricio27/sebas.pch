@@ -1,17 +1,17 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/database/app_database.dart';
 import '../../../../core/database/enums.dart';
 import '../../../../core/l10n/enum_labels.dart';
-import '../../../../core/utils/number_format.dart';
-import '../../../../core/utils/weight_units.dart';
 import '../../../settings/data/settings_repository.dart';
 import '../../../settings/presentation/settings_providers.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/workout_models.dart';
 import '../../data/workout_repository.dart';
 import 'set_editor_sheet.dart';
+import 'timed_set_sheet.dart';
 import 'set_row_layout.dart';
 
 enum _CardAction { remove }
@@ -43,6 +43,11 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
       for (final s in item.sets)
         if (!_hiddenSetIds.contains(s.id)) s,
     ];
+    final (col2, col3) = setColumnTitles(
+      l10n,
+      item.exercise.tracking,
+      ref.watch(weightUnitProvider),
+    );
 
     return Card.filled(
       margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
@@ -80,8 +85,8 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
             if (sets.isNotEmpty) ...[
               SetRowLayout(
                 number: Text(l10n.setColumn),
-                weight: Text(ref.watch(weightUnitProvider).label(l10n)),
-                reps: Text(l10n.repsColumn),
+                weight: Text(col2),
+                reps: Text(col3),
                 style: theme.textTheme.labelMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -105,6 +110,11 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
   Widget _buildSetRow(BuildContext context, ExerciseSet set) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final (col2, col3) = setCells(
+      set,
+      widget.item.exercise.tracking,
+      ref.watch(weightUnitProvider),
+    );
 
     return Dismissible(
       key: ValueKey(set.id),
@@ -120,19 +130,40 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
         onTap: () => _editSet(context, set),
         child: SetRowLayout(
           number: Text(set.isWarmup ? l10n.warmupShort : '${set.setNumber}'),
-          weight: Text(
-            formatWeight(ref.watch(weightUnitProvider).fromKg(set.weightKg)),
-          ),
-          reps: Text('${set.reps}'),
+          weight: Text(col2),
+          reps: Text(col3),
           style: theme.textTheme.titleMedium,
         ),
       ),
     );
   }
 
+  bool get _isTimed =>
+      widget.item.exercise.tracking != ExerciseTracking.weightReps;
+  bool get _isCardio =>
+      widget.item.exercise.tracking == ExerciseTracking.cardio;
+
   Future<void> _addSet(BuildContext context, List<ExerciseSet> sets) async {
     // Most people repeat the previous set: start from its values.
     final previous = sets.isEmpty ? null : sets.last;
+    if (_isTimed) {
+      final result = await showTimedSetEditor(
+        context,
+        isCardio: _isCardio,
+        // First time: 20 min of cardio or 30 s of plank.
+        durationSeconds: previous?.durationSeconds ?? (_isCardio ? 1200 : 30),
+        distanceKm: previous?.distanceKm,
+      );
+      if (result case SaveTimedSet(:final durationSeconds, :final distanceKm)) {
+        await _repo.addSet(
+          workoutExerciseId: widget.item.entry.id,
+          reps: 0,
+          durationSeconds: durationSeconds,
+          distanceKm: distanceKm,
+        );
+      }
+      return;
+    }
     final result = await showSetEditor(
       context,
       // First set: start from the bottom of the routine's target range.
@@ -152,15 +183,23 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
   }
 
   Future<void> _editSet(BuildContext context, ExerciseSet set) async {
-    final result = await showSetEditor(
-      context,
-      reps: set.reps,
-      weightKg: set.weightKg,
-      unit: ref.read(weightUnitProvider),
-      onUnitChanged: _saveUnit,
-      isWarmup: set.isWarmup,
-      setNumber: set.setNumber,
-    );
+    final result = _isTimed
+        ? await showTimedSetEditor(
+            context,
+            isCardio: _isCardio,
+            durationSeconds: set.durationSeconds ?? 0,
+            distanceKm: set.distanceKm,
+            setNumber: set.setNumber,
+          )
+        : await showSetEditor(
+            context,
+            reps: set.reps,
+            weightKg: set.weightKg,
+            unit: ref.read(weightUnitProvider),
+            onUnitChanged: _saveUnit,
+            isWarmup: set.isWarmup,
+            setNumber: set.setNumber,
+          );
     if (!context.mounted) return;
     switch (result) {
       case SaveSet(:final reps, :final weightKg, :final isWarmup):
@@ -169,6 +208,12 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
           reps: reps,
           weightKg: weightKg,
           isWarmup: isWarmup,
+        );
+      case SaveTimedSet(:final durationSeconds, :final distanceKm):
+        await _repo.updateSet(
+          set.id,
+          durationSeconds: Value(durationSeconds),
+          distanceKm: Value(distanceKm),
         );
       case DeleteSet():
         await _deleteSet(context, set);

@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_app/core/database/app_database.dart';
+import 'package:gym_app/core/database/enums.dart';
 import 'package:gym_app/core/database/seed/default_exercises.dart';
 import 'package:gym_app/features/workouts/data/workout_repository.dart';
 
@@ -378,6 +379,28 @@ void main() {
       final sets = await repo.watchExerciseSets(squat).first;
       expect(sets.map((s) => s.weightKg), [80, 82.5]);
       expect(sets.first.startedAt.isUtc, isTrue);
+    });
+
+    test('cardio sets carry duration, distance and tracking', () async {
+      final treadmill = defaultExerciseId('treadmill');
+      final workout = await repo.startWorkout();
+      final entry = await repo.addExercise(
+        workoutId: workout.id,
+        exerciseId: treadmill,
+      );
+      await repo.addSet(
+        workoutExerciseId: entry.id,
+        reps: 0,
+        durationSeconds: 1800,
+        distanceKm: 4,
+      );
+      await repo.finishWorkout(workout.id);
+
+      final trained = await repo.watchTrainedExercises().first;
+      expect(trained.single.tracking, ExerciseTracking.cardio);
+      final sets = await repo.watchExerciseSets(treadmill).first;
+      expect(sets.single.durationSeconds, 1800);
+      expect(sets.single.distanceKm, 4);
     });
 
     test('a discarded workout disappears from progress', () async {

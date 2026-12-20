@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_app/core/database/app_database.dart';
+import 'package:gym_app/core/database/enums.dart';
 import 'package:gym_app/features/history/presentation/history_screen.dart';
 import 'package:gym_app/features/progress/domain/progress.dart';
 import 'package:gym_app/features/progress/presentation/widgets/progress_chart.dart';
@@ -104,5 +105,35 @@ void main() {
     expect(find.text('Mejor serie: 8 repeticiones'), findsOneWidget);
     expect(find.textContaining('+2 reps desde'), findsOneWidget);
     expect(find.text('Más repeticiones de cada entrenamiento'), findsOneWidget);
+  });
+
+  testWidgets('cardio shows distance in km', (tester) async {
+    SetRecord run(String w, int d, int min, double km) => SetRecord(
+      workoutId: w,
+      startedAt: day(d),
+      weightKg: 0,
+      reps: 0,
+      durationSeconds: min * 60,
+      distanceKm: km,
+    );
+    await pumpProgress(
+      tester,
+      workouts: FakeWorkoutRepository(
+        trainedExercises: const [
+          TrainedExercise(
+            id: 'treadmill',
+            name: 'Caminadora',
+            sessionCount: 2,
+            tracking: ExerciseTracking.cardio,
+          ),
+        ],
+        exerciseSets: {
+          'treadmill': [run('w1', 2, 20, 2.5), run('w2', 6, 25, 3.1)],
+        },
+      ),
+    );
+    expect(find.text('Mayor distancia: 3,1 km'), findsOneWidget);
+    expect(find.textContaining('+0,6 km desde'), findsOneWidget);
+    expect(find.text('Distancia de cada entrenamiento (km)'), findsOneWidget);
   });
 }

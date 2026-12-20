@@ -932,4 +932,50 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get switchToKg => 'Cambiar a kilos';
+
+  @override
+  String get timeColumn => 'Tiempo';
+
+  @override
+  String get distanceColumn => 'Km';
+
+  @override
+  String get secondsLabel => 'Segundos';
+
+  @override
+  String get minutesLabel => 'Minutos';
+
+  @override
+  String get distanceKmLabel => 'Distancia en km (opcional)';
+
+  @override
+  String durationEquals(String time) {
+    return '= $time';
+  }
+
+  @override
+  String bestDuration(String time) {
+    return 'Mayor tiempo: $time';
+  }
+
+  @override
+  String bestDistance(String km) {
+    return 'Mayor distancia: $km km';
+  }
+
+  @override
+  String get chartDuration => 'Mayor tiempo de cada entrenamiento';
+
+  @override
+  String get chartDistance => 'Distancia de cada entrenamiento (km)';
+
+  @override
+  String minutesValue(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String kmValue(String km) {
+    return '$km km';
+  }
 }

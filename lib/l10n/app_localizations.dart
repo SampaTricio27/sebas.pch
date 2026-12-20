@@ -1650,6 +1650,78 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Cambiar a kilos'**
   String get switchToKg;
+
+  /// No description provided for @timeColumn.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo'**
+  String get timeColumn;
+
+  /// No description provided for @distanceColumn.
+  ///
+  /// In es, this message translates to:
+  /// **'Km'**
+  String get distanceColumn;
+
+  /// No description provided for @secondsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Segundos'**
+  String get secondsLabel;
+
+  /// No description provided for @minutesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Minutos'**
+  String get minutesLabel;
+
+  /// No description provided for @distanceKmLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Distancia en km (opcional)'**
+  String get distanceKmLabel;
+
+  /// No description provided for @durationEquals.
+  ///
+  /// In es, this message translates to:
+  /// **'= {time}'**
+  String durationEquals(String time);
+
+  /// No description provided for @bestDuration.
+  ///
+  /// In es, this message translates to:
+  /// **'Mayor tiempo: {time}'**
+  String bestDuration(String time);
+
+  /// No description provided for @bestDistance.
+  ///
+  /// In es, this message translates to:
+  /// **'Mayor distancia: {km} km'**
+  String bestDistance(String km);
+
+  /// No description provided for @chartDuration.
+  ///
+  /// In es, this message translates to:
+  /// **'Mayor tiempo de cada entrenamiento'**
+  String get chartDuration;
+
+  /// No description provided for @chartDistance.
+  ///
+  /// In es, this message translates to:
+  /// **'Distancia de cada entrenamiento (km)'**
+  String get chartDistance;
+
+  /// No description provided for @minutesValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{minutes} min'**
+  String minutesValue(String minutes);
+
+  /// No description provided for @kmValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{km} km'**
+  String kmValue(String km);
 }
 
 class _AppLocalizationsDelegate

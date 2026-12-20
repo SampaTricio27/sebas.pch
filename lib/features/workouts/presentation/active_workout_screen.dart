@@ -5,7 +5,6 @@ import '../../../core/database/app_database.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../../core/widgets/elapsed_time_text.dart';
 import '../../../core/database/enums.dart';
-import '../../../core/l10n/enum_labels.dart';
 import '../../../core/utils/weight_units.dart';
 import '../../settings/data/settings_repository.dart';
 import '../../settings/presentation/settings_providers.dart';
@@ -16,7 +15,7 @@ import '../data/workout_repository.dart';
 import 'widgets/exercise_card.dart';
 import 'workout_providers.dart';
 
-enum _MenuAction { discard }
+enum _MenuAction { switchUnit, discard }
 
 /// The workout in progress: stopwatch, exercises with their sets,
 /// and the actions to add exercises, finish or discard.
@@ -43,14 +42,28 @@ class ActiveWorkoutScreen extends ConsumerWidget {
         ),
         actions: [
           if (detail != null) ...[
-            _WeightUnitToggle(),
             TextButton(
               onPressed: () => _finish(context, ref, detail),
               child: Text(l10n.finishWorkout),
             ),
             PopupMenuButton<_MenuAction>(
-              onSelected: (_) => _discard(context, ref, detail),
+              onSelected: (action) => switch (action) {
+                // The choice is saved: every screen uses it from now on.
+                _MenuAction.switchUnit =>
+                  ref
+                      .read(settingsRepositoryProvider)
+                      .setWeightUnit(ref.read(weightUnitProvider).other),
+                _MenuAction.discard => _discard(context, ref, detail),
+              },
               itemBuilder: (context) => [
+                PopupMenuItem(
+                  value: _MenuAction.switchUnit,
+                  child: Text(
+                    ref.read(weightUnitProvider) == WeightUnit.kg
+                        ? l10n.switchToLb
+                        : l10n.switchToKg,
+                  ),
+                ),
                 PopupMenuItem(
                   value: _MenuAction.discard,
                   child: Text(l10n.discardWorkout),
@@ -137,27 +150,5 @@ class ActiveWorkoutScreen extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     Navigator.of(context).pop();
     messenger.showSnackBar(SnackBar(content: Text(message)));
-  }
-}
-
-/// Shows the current unit ("kg" / "lb"); tapping switches to the other one.
-/// The choice is saved, so every screen uses it from now on.
-class _WeightUnitToggle extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final unit = ref.watch(weightUnitProvider);
-    return Tooltip(
-      message: unit == WeightUnit.kg ? l10n.switchToLb : l10n.switchToKg,
-      child: OutlinedButton(
-        style: OutlinedButton.styleFrom(
-          minimumSize: const Size(48, 40),
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-        ),
-        onPressed: () =>
-            ref.read(settingsRepositoryProvider).setWeightUnit(unit.other),
-        child: Text(unit.label(l10n)),
-      ),
-    );
   }
 }
