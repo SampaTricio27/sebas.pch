@@ -130,6 +130,12 @@ lib/
   siguiente día; «Entrenamiento libre» sigue disponible. Al empezar un día, los ejercicios
   se copian al entrenamiento con su objetivo (series × reps) y la 1.ª serie se
   precarga con reps mínimas.
+- **Rutinas guardadas**: en el detalle de un entrenamiento hecho, «Repetir» (lo empieza
+  de nuevo con los mismos ejercicios) y «Guardar rutina» (agregarlo como día a la rutina
+  activa o crear una nueva). Objetivo = el de la rutina si tenía, si no las series de
+  trabajo hechas y reps mín.–máx. (`routine_from_workout.dart`). Tiempo/cardio: reps 0–0
+  («3 series»). Rutina → ⋮ → «Mis rutinas» para cambiar entre las guardadas o borrarlas;
+  ⋮ de cada día → «Quitar este día» (siempre queda al menos uno).
 - Historial tiene dos sub-pestañas: **Calendario** y **Progreso**. Gráficas dibujadas a mano
   (`CustomPainter`, sin librería). Por ejercicio: la **serie más pesada** de cada
   entrenamiento terminado (sin calentamiento; a igual peso, más reps). Ejercicios sin
@@ -156,6 +162,8 @@ lib/
   `settle()` (pump + 1 s) de `test/helpers/pump_app.dart`.
 - Riverpod 3 **pausa los providers de widgets ocultos** (p. ej. durante la animación de
   una pestaña): tras cambiar de sub-pestaña, hacer `settle()` dos veces.
+- Un provider que solo se **lee** (`ref.read`) en un callback está pausado y vacío: la
+  pantalla debe hacer `ref.watch` de él (p. ej. `activeRoutineProvider` en el detalle).
 - `Dismissible` necesita dos `settle()` (deslizar + encoger). El SnackBar también es un
   `Dismissible`: buscar dentro de la tarjeta.
 
@@ -251,3 +259,4 @@ lib/
 | 2026-12-20 | Pedidos de los dueños: rutinas guardadas, kg/lb, cardio, análisis | Aprobado |
 | 2026-12-20 | Paso 10: migración v5 (cardio, ajustes) + alternar kg/lb | Hecho |
 | 2026-12-20 | Paso 11: series de cardio y por tiempo, progreso de cardio | Hecho |
+| 2026-12-20 | Paso 12: repetir entrenamiento, guardarlo como rutina, «Mis rutinas» | Hecho |

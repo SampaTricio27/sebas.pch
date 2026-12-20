@@ -108,7 +108,12 @@ void main() {
       workouts: FakeWorkoutRepository(),
       routines: FakeRoutineRepository.withRoutine(),
     );
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.byIcon(Icons.more_vert),
+      ),
+    );
     await settle(tester);
     await tester.tap(find.text('Cambiar rutina'));
     await settle(tester);

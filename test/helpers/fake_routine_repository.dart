@@ -58,27 +58,104 @@ class FakeRoutineRepository implements RoutineRepository {
   }
 
   RoutineDetail? _active;
-  final _changes = StreamController<RoutineDetail?>.broadcast();
+
+  /// Routines that are not active, for "Mis rutinas".
+  final inactive = <RoutineDetail>[];
+  final _changes = StreamController<void>.broadcast();
   final savedDrafts = <RoutineDraft>[];
+  final addedDays = <RoutineDayDraft>[];
 
   RoutineDetail? get active => _active;
+
+  void _emit() => _changes.add(null);
+
+  void _setActive(RoutineDetail? routine) {
+    if (_active case final old?) {
+      inactive.insert(0, _withActive(old, false));
+    }
+    _active = routine;
+  }
+
+  RoutineDetail _withActive(RoutineDetail r, bool isActive) => RoutineDetail(
+    routine: r.routine.copyWith(isActive: isActive),
+    days: r.days,
+  );
 
   @override
   Future<Routine> saveRoutine(RoutineDraft draft) async {
     savedDrafts.add(draft);
-    _active = _toDetail(draft);
-    _changes.add(_active);
+    _setActive(_toDetail(draft));
+    _emit();
     return _active!.routine;
+  }
+
+  @override
+  Future<RoutineDay> addDay(String routineId, RoutineDayDraft draft) async {
+    addedDays.add(draft);
+    final routine = _active!;
+    final withDay = _toDetail(
+      RoutineDraft(name: routine.routine.name, days: [draft]),
+      routineId: routineId,
+      firstIndex: routine.days.length,
+    );
+    _active = RoutineDetail(
+      routine: routine.routine,
+      days: [...routine.days, ...withDay.days],
+    );
+    _emit();
+    return withDay.days.single.day;
+  }
+
+  @override
+  Future<void> removeDay(String dayId) async {
+    final routine = _active!;
+    _active = RoutineDetail(
+      routine: routine.routine,
+      days: [
+        for (final d in routine.days)
+          if (d.day.id != dayId) d,
+      ],
+    );
+    _emit();
+  }
+
+  @override
+  Stream<List<RoutineSummary>> watchRoutines() async* {
+    List<RoutineSummary> list() => [
+      for (final r in [?_active, ...inactive])
+        RoutineSummary(routine: r.routine, dayCount: r.days.length),
+    ];
+    yield list();
+    yield* _changes.stream.map((_) => list());
+  }
+
+  @override
+  Future<void> activateRoutine(String routineId) async {
+    final chosen = inactive.firstWhere((r) => r.routine.id == routineId);
+    inactive.remove(chosen);
+    _setActive(_withActive(chosen, true));
+    _emit();
+  }
+
+  @override
+  Future<void> deleteRoutine(String routineId) async {
+    if (_active?.routine.id == routineId) _active = null;
+    inactive.removeWhere((r) => r.routine.id == routineId);
+    _emit();
   }
 
   @override
   Stream<RoutineDetail?> watchActiveRoutine() async* {
     yield _active;
-    yield* _changes.stream;
+    yield* _changes.stream.map((_) => _active);
   }
 
-  RoutineDetail _toDetail(RoutineDraft draft) {
-    final routineId = 'r${savedDrafts.length}';
+  RoutineDetail _toDetail(
+    RoutineDraft draft, {
+    String? routineId,
+    int firstIndex = 0,
+  }) {
+    routineId ??= 'r${savedDrafts.length}';
     return RoutineDetail(
       routine: Routine(
         id: routineId,
@@ -88,48 +165,50 @@ class FakeRoutineRepository implements RoutineRepository {
         isActive: true,
       ),
       days: [
-        for (final (i, day) in draft.days.indexed)
-          RoutineDayDetail(
-            day: RoutineDay(
-              id: '$routineId-d$i',
-              createdAt: _date,
-              updatedAt: _date,
-              routineId: routineId,
-              dayIndex: i,
-              name: day.name,
-            ),
-            exercises: [
-              for (final (j, e) in day.exercises.indexed)
-                RoutineExerciseDetail(
-                  entry: RoutineDayExercise(
-                    id: '$routineId-d$i-e$j',
-                    createdAt: _date,
-                    updatedAt: _date,
-                    routineDayId: '$routineId-d$i',
-                    exerciseId: e.exerciseId,
-                    orderIndex: j,
-                    sets: e.sets,
-                    repsMin: e.repsMin,
-                    repsMax: e.repsMax,
-                    restSeconds: e.restSeconds,
-                  ),
-                  exercise: Exercise(
-                    id: e.exerciseId,
-                    createdAt: _date,
-                    updatedAt: _date,
-                    name:
-                        defaultExerciseNamesById[e.exerciseId] ?? e.exerciseId,
-                    muscleGroup: MuscleGroup.fullBody,
-                    equipment: Equipment.other,
-                    isCustom: false,
-                    tracking: ExerciseTracking.weightReps,
-                  ),
-                ),
-            ],
-          ),
+        for (final (j, day) in draft.days.indexed)
+          _day(routineId, firstIndex + j, day),
       ],
     );
   }
+
+  RoutineDayDetail _day(String routineId, int i, RoutineDayDraft day) =>
+      RoutineDayDetail(
+        day: RoutineDay(
+          id: '$routineId-d$i',
+          createdAt: _date,
+          updatedAt: _date,
+          routineId: routineId,
+          dayIndex: i,
+          name: day.name,
+        ),
+        exercises: [
+          for (final (j, e) in day.exercises.indexed)
+            RoutineExerciseDetail(
+              entry: RoutineDayExercise(
+                id: '$routineId-d$i-e$j',
+                createdAt: _date,
+                updatedAt: _date,
+                routineDayId: '$routineId-d$i',
+                exerciseId: e.exerciseId,
+                orderIndex: j,
+                sets: e.sets,
+                repsMin: e.repsMin,
+                repsMax: e.repsMax,
+                restSeconds: e.restSeconds,
+              ),
+              exercise: Exercise(
+                id: e.exerciseId,
+                createdAt: _date,
+                updatedAt: _date,
+                name: defaultExerciseNamesById[e.exerciseId] ?? e.exerciseId,
+                muscleGroup: MuscleGroup.fullBody,
+                equipment: Equipment.other,
+                isCustom: false,
+                tracking: ExerciseTracking.weightReps,
+              ),
+            ),
+        ],
+      );
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

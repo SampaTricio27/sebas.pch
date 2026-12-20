@@ -585,7 +585,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get routineEmptyBody =>
-      'Te armamos una rutina según tu objetivo, tu nivel y los días que tienes. Gratis y sin internet.';
+      'Te armamos una rutina según tu objetivo, tu nivel y los días que tienes. Gratis y sin internet. También puedes guardar como rutina un entrenamiento que ya hiciste (desde el Historial).';
 
   @override
   String get createMyRoutine => 'Crear mi rutina';
@@ -978,4 +978,112 @@ class AppLocalizationsEs extends AppLocalizations {
   String kmValue(String km) {
     return '$km km';
   }
+
+  @override
+  String setsOnly(int sets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sets,
+      locale: localeName,
+      other: '$sets series',
+      one: '1 serie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String targetSetsOnly(int sets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sets,
+      locale: localeName,
+      other: '$sets series',
+      one: '1 serie',
+    );
+    return 'Objetivo: $_temp0';
+  }
+
+  @override
+  String get repeatWorkout => 'Repetir';
+
+  @override
+  String get saveAsRoutine => 'Guardar como rutina';
+
+  @override
+  String get routineDayNameLabel => 'Nombre del día';
+
+  @override
+  String get routineNameLabel => 'Nombre de la rutina';
+
+  @override
+  String get defaultRoutineName => 'Mi rutina';
+
+  @override
+  String addToRoutineOption(String name) {
+    return 'Agregar como día a «$name»';
+  }
+
+  @override
+  String get newRoutineOption => 'Crear una rutina nueva';
+
+  @override
+  String routineDaySaved(String name) {
+    return 'Guardado en «$name»';
+  }
+
+  @override
+  String get myRoutines => 'Mis rutinas';
+
+  @override
+  String routineDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días',
+      one: '1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routineInUse => 'En uso';
+
+  @override
+  String get useRoutine => 'Usar esta rutina';
+
+  @override
+  String routineActivated(String name) {
+    return 'Ahora usas «$name»';
+  }
+
+  @override
+  String get deleteRoutine => 'Borrar rutina';
+
+  @override
+  String deleteRoutineConfirmTitle(String name) {
+    return '¿Borrar «$name»?';
+  }
+
+  @override
+  String get deleteRoutineConfirmBody =>
+      'Los entrenamientos que ya hiciste no se borran.';
+
+  @override
+  String get removeDay => 'Quitar este día';
+
+  @override
+  String removeDayConfirmTitle(String name) {
+    return '¿Quitar «$name» de la rutina?';
+  }
+
+  @override
+  String get removeDayConfirmBody =>
+      'Los entrenamientos que ya hiciste no se borran.';
+
+  @override
+  String get remove => 'Quitar';
+
+  @override
+  String get noSavedRoutines => 'Todavía no tienes rutinas guardadas.';
+
+  @override
+  String get saveRoutineButton => 'Guardar rutina';
 }

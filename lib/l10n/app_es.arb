@@ -262,7 +262,7 @@
       }
     }
   },
-  "routineEmptyBody": "Te armamos una rutina según tu objetivo, tu nivel y los días que tienes. Gratis y sin internet.",
+  "routineEmptyBody": "Te armamos una rutina según tu objetivo, tu nivel y los días que tienes. Gratis y sin internet. También puedes guardar como rutina un entrenamiento que ya hiciste (desde el Historial).",
   "createMyRoutine": "Crear mi rutina",
   "createRoutineNeedsProfile": "Primero cuéntanos tu objetivo",
   "presetsTitle": "Rutinas prediseñadas",
@@ -613,5 +613,85 @@
         "type": "String"
       }
     }
-  }
+  },
+  "setsOnly": "{sets, plural, =1{1 serie} other{{sets} series}}",
+  "@setsOnly": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "targetSetsOnly": "Objetivo: {sets, plural, =1{1 serie} other{{sets} series}}",
+  "@targetSetsOnly": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatWorkout": "Repetir",
+  "saveAsRoutine": "Guardar como rutina",
+  "routineDayNameLabel": "Nombre del día",
+  "routineNameLabel": "Nombre de la rutina",
+  "defaultRoutineName": "Mi rutina",
+  "addToRoutineOption": "Agregar como día a «{name}»",
+  "@addToRoutineOption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newRoutineOption": "Crear una rutina nueva",
+  "routineDaySaved": "Guardado en «{name}»",
+  "@routineDaySaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "myRoutines": "Mis rutinas",
+  "routineDayCount": "{count, plural, =1{1 día} other{{count} días}}",
+  "@routineDayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routineInUse": "En uso",
+  "useRoutine": "Usar esta rutina",
+  "routineActivated": "Ahora usas «{name}»",
+  "@routineActivated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRoutine": "Borrar rutina",
+  "deleteRoutineConfirmTitle": "¿Borrar «{name}»?",
+  "@deleteRoutineConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRoutineConfirmBody": "Los entrenamientos que ya hiciste no se borran.",
+  "removeDay": "Quitar este día",
+  "removeDayConfirmTitle": "¿Quitar «{name}» de la rutina?",
+  "@removeDayConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeDayConfirmBody": "Los entrenamientos que ya hiciste no se borran.",
+  "remove": "Quitar",
+  "noSavedRoutines": "Todavía no tienes rutinas guardadas.",
+  "saveRoutineButton": "Guardar rutina"
 }

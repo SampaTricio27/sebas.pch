@@ -1078,7 +1078,7 @@ abstract class AppLocalizations {
   /// No description provided for @routineEmptyBody.
   ///
   /// In es, this message translates to:
-  /// **'Te armamos una rutina según tu objetivo, tu nivel y los días que tienes. Gratis y sin internet.'**
+  /// **'Te armamos una rutina según tu objetivo, tu nivel y los días que tienes. Gratis y sin internet. También puedes guardar como rutina un entrenamiento que ya hiciste (desde el Historial).'**
   String get routineEmptyBody;
 
   /// No description provided for @createMyRoutine.
@@ -1722,6 +1722,150 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{km} km'**
   String kmValue(String km);
+
+  /// No description provided for @setsOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'{sets, plural, =1{1 serie} other{{sets} series}}'**
+  String setsOnly(int sets);
+
+  /// No description provided for @targetSetsOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo: {sets, plural, =1{1 serie} other{{sets} series}}'**
+  String targetSetsOnly(int sets);
+
+  /// No description provided for @repeatWorkout.
+  ///
+  /// In es, this message translates to:
+  /// **'Repetir'**
+  String get repeatWorkout;
+
+  /// No description provided for @saveAsRoutine.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar como rutina'**
+  String get saveAsRoutine;
+
+  /// No description provided for @routineDayNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del día'**
+  String get routineDayNameLabel;
+
+  /// No description provided for @routineNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de la rutina'**
+  String get routineNameLabel;
+
+  /// No description provided for @defaultRoutineName.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi rutina'**
+  String get defaultRoutineName;
+
+  /// No description provided for @addToRoutineOption.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar como día a «{name}»'**
+  String addToRoutineOption(String name);
+
+  /// No description provided for @newRoutineOption.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear una rutina nueva'**
+  String get newRoutineOption;
+
+  /// No description provided for @routineDaySaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardado en «{name}»'**
+  String routineDaySaved(String name);
+
+  /// No description provided for @myRoutines.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis rutinas'**
+  String get myRoutines;
+
+  /// No description provided for @routineDayCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 día} other{{count} días}}'**
+  String routineDayCount(int count);
+
+  /// No description provided for @routineInUse.
+  ///
+  /// In es, this message translates to:
+  /// **'En uso'**
+  String get routineInUse;
+
+  /// No description provided for @useRoutine.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar esta rutina'**
+  String get useRoutine;
+
+  /// No description provided for @routineActivated.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora usas «{name}»'**
+  String routineActivated(String name);
+
+  /// No description provided for @deleteRoutine.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar rutina'**
+  String get deleteRoutine;
+
+  /// No description provided for @deleteRoutineConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar «{name}»?'**
+  String deleteRoutineConfirmTitle(String name);
+
+  /// No description provided for @deleteRoutineConfirmBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Los entrenamientos que ya hiciste no se borran.'**
+  String get deleteRoutineConfirmBody;
+
+  /// No description provided for @removeDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar este día'**
+  String get removeDay;
+
+  /// No description provided for @removeDayConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quitar «{name}» de la rutina?'**
+  String removeDayConfirmTitle(String name);
+
+  /// No description provided for @removeDayConfirmBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Los entrenamientos que ya hiciste no se borran.'**
+  String get removeDayConfirmBody;
+
+  /// No description provided for @remove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar'**
+  String get remove;
+
+  /// No description provided for @noSavedRoutines.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no tienes rutinas guardadas.'**
+  String get noSavedRoutines;
+
+  /// No description provided for @saveRoutineButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar rutina'**
+  String get saveRoutineButton;
 }
 
 class _AppLocalizationsDelegate

@@ -11,6 +11,10 @@ import '../../settings/presentation/settings_providers.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workouts/data/workout_models.dart';
 import '../../workouts/data/workout_repository.dart';
+import '../../routines/domain/routine_from_workout.dart';
+import '../../routines/presentation/routine_providers.dart';
+import '../../routines/presentation/save_as_routine_dialog.dart';
+import '../../workouts/presentation/start_planned_workout.dart';
 import '../../workouts/presentation/widgets/set_row_layout.dart';
 import 'history_providers.dart';
 import 'widgets/stat_tile.dart';
@@ -27,6 +31,8 @@ class WorkoutDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final detail = ref.watch(workoutDetailProvider(workoutId)).value;
+    // Needed by «Guardar como rutina» (add a day to the active routine).
+    ref.watch(activeRoutineProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -45,12 +51,13 @@ class WorkoutDetailScreen extends ConsumerWidget {
       ),
       body: detail == null
           ? const SizedBox.shrink()
-          : _buildBody(context, detail, ref.watch(weightUnitProvider)),
+          : _buildBody(context, ref, detail, ref.watch(weightUnitProvider)),
     );
   }
 
   Widget _buildBody(
     BuildContext context,
+    WidgetRef ref,
     WorkoutDetail detail,
     WeightUnit unit,
   ) {
@@ -104,6 +111,41 @@ class WorkoutDetailScreen extends ConsumerWidget {
             ),
           ],
         ),
+        // Do it again, or keep it as a routine day, without looking for
+        // the exercises one by one.
+        if (detail.exercises.isNotEmpty && !detail.isInProgress) ...[
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.replay),
+                  label: Text(l10n.repeatWorkout),
+                  onPressed: () => startPlannedWorkout(
+                    context,
+                    ref,
+                    name: workout.name,
+                    routineDayId: workout.routineDayId,
+                    exercises: plannedFromWorkout(detail),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.bookmark_add_outlined),
+                  label: Text(l10n.saveRoutineButton),
+                  onPressed: () => saveWorkoutAsRoutine(
+                    context,
+                    ref,
+                    detail,
+                    defaultDayName: l10n.workoutDefaultName,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
         const SizedBox(height: 8),
         if (detail.exercises.isEmpty)
           Padding(

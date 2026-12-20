@@ -10,11 +10,15 @@ class RoutineDayCard extends StatelessWidget {
     super.key,
     required this.day,
     required this.onStart,
+    this.onRemove,
     this.highlighted = false,
   });
 
   final RoutineDayDetail day;
   final VoidCallback onStart;
+
+  /// "Quitar este día" in the card's menu (null = no menu).
+  final VoidCallback? onRemove;
 
   /// The next day to train gets a different color.
   final bool highlighted;
@@ -40,7 +44,20 @@ class RoutineDayCard extends StatelessWidget {
                   color: scheme.primary,
                 ),
               ),
-            Text(day.day.name, style: theme.textTheme.titleLarge),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(day.day.name, style: theme.textTheme.titleLarge),
+                ),
+                if (onRemove case final remove?)
+                  PopupMenuButton<bool>(
+                    onSelected: (_) => remove(),
+                    itemBuilder: (_) => [
+                      PopupMenuItem(value: true, child: Text(l10n.removeDay)),
+                    ],
+                  ),
+              ],
+            ),
             const SizedBox(height: 8),
             for (final e in day.exercises)
               Padding(
@@ -50,7 +67,7 @@ class RoutineDayCard extends StatelessWidget {
                   children: [
                     Text(e.exercise.name, style: theme.textTheme.bodyLarge),
                     Text(
-                      '${l10n.setsTimesReps(e.entry.sets, e.entry.repsMin, e.entry.repsMax)}'
+                      '${e.entry.repsMax == 0 ? l10n.setsOnly(e.entry.sets) : l10n.setsTimesReps(e.entry.sets, e.entry.repsMin, e.entry.repsMax)}'
                       ' · ${l10n.restTime(formatRest(e.entry.restSeconds))}',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: scheme.onSurfaceVariant,

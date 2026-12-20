@@ -52,3 +52,11 @@ class RoutineExerciseDetail {
   final RoutineDayExercise entry;
   final Exercise exercise;
 }
+
+/// A saved routine for the "Mis rutinas" list.
+class RoutineSummary {
+  const RoutineSummary({required this.routine, required this.dayCount});
+
+  final Routine routine;
+  final int dayCount;
+}

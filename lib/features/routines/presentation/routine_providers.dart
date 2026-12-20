@@ -23,3 +23,8 @@ final nextRoutineDayProvider = Provider<RoutineDayDetail?>((ref) {
   ], lastDayId);
   return routine.days[index];
 });
+
+/// Every saved routine ("Mis rutinas").
+final routinesProvider = StreamProvider<List<RoutineSummary>>(
+  (ref) => ref.watch(routineRepositoryProvider).watchRoutines(),
+);

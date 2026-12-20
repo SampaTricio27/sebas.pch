@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/database/enums.dart';
 import '../../../core/widgets/choice_card.dart';
+import '../../../core/widgets/confirm_dialog.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../nutrition/data/profile_repository.dart';
 import '../../nutrition/presentation/nutrition_providers.dart';
@@ -10,12 +11,13 @@ import '../../nutrition/presentation/profile_questionnaire_screen.dart';
 import '../data/routine_models.dart';
 import '../data/routine_repository.dart';
 import '../domain/routine_generator.dart';
+import 'my_routines_screen.dart';
 import 'routine_drafts.dart';
 import 'routine_providers.dart';
 import 'start_routine_day.dart';
 import 'widgets/routine_day_card.dart';
 
-enum _MenuAction { change }
+enum _MenuAction { change, myRoutines }
 
 /// The active routine, or the options to create one.
 class RoutineScreen extends ConsumerStatefulWidget {
@@ -43,16 +45,27 @@ class _RoutineScreenState extends ConsumerState<RoutineScreen> {
             ? BackButton(onPressed: () => setState(() => _changing = false))
             : null,
         actions: [
-          if (!showCreator)
-            PopupMenuButton<_MenuAction>(
-              onSelected: (_) => setState(() => _changing = true),
-              itemBuilder: (_) => [
+          PopupMenuButton<_MenuAction>(
+            onSelected: (action) => switch (action) {
+              _MenuAction.change => setState(() => _changing = true),
+              _MenuAction.myRoutines => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const MyRoutinesScreen(),
+                ),
+              ),
+            },
+            itemBuilder: (_) => [
+              if (!showCreator)
                 PopupMenuItem(
                   value: _MenuAction.change,
                   child: Text(l10n.changeRoutine),
                 ),
-              ],
-            ),
+              PopupMenuItem(
+                value: _MenuAction.myRoutines,
+                child: Text(l10n.myRoutines),
+              ),
+            ],
+          ),
         ],
       ),
       body: switch (routine) {
@@ -184,8 +197,28 @@ class _RoutineView extends ConsumerWidget {
             day: day,
             highlighted: day.day.id == next?.day.id,
             onStart: () => startRoutineDay(context, ref, day),
+            // A routine always keeps at least one day.
+            onRemove: routine.days.length > 1
+                ? () => _removeDay(context, ref, day)
+                : null,
           ),
       ],
     );
+  }
+
+  Future<void> _removeDay(
+    BuildContext context,
+    WidgetRef ref,
+    RoutineDayDetail day,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showConfirmDialog(
+      context,
+      title: l10n.removeDayConfirmTitle(day.day.name),
+      body: l10n.removeDayConfirmBody,
+      confirmLabel: l10n.remove,
+    );
+    if (!confirmed) return;
+    await ref.read(routineRepositoryProvider).removeDay(day.day.id);
   }
 }

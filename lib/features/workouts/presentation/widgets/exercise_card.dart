@@ -65,11 +65,14 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
                 [
                   item.exercise.muscleGroup.label(l10n),
                   if (item.entry.targetSets case final sets?)
-                    l10n.targetSetsReps(
-                      sets,
-                      item.entry.targetRepsMin ?? 0,
-                      item.entry.targetRepsMax ?? 0,
-                    ),
+                    // Time and cardio targets have no reps (0–0).
+                    (item.entry.targetRepsMax ?? 0) == 0
+                        ? l10n.targetSetsOnly(sets)
+                        : l10n.targetSetsReps(
+                            sets,
+                            item.entry.targetRepsMin ?? 0,
+                            item.entry.targetRepsMax ?? 0,
+                          ),
                 ].join(' · '),
               ),
               trailing: PopupMenuButton<_CardAction>(
