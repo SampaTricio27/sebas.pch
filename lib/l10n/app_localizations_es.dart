@@ -1086,4 +1086,75 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get saveRoutineButton => 'Guardar rutina';
+
+  @override
+  String get analysisTitle => 'Cómo te fue';
+
+  @override
+  String analysisImproved(int improved, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total ejercicios',
+      one: '1 ejercicio',
+    );
+    return 'Mejoraste en $improved de $_temp0';
+  }
+
+  @override
+  String analysisRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count récords nuevos',
+      one: '1 récord nuevo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightFirstTime => 'Primera vez: esta es tu marca a superar';
+
+  @override
+  String insightRecord(String value) {
+    return '¡Nuevo récord! $value';
+  }
+
+  @override
+  String insightBetter(String diff) {
+    return 'Mejor que la vez pasada ($diff)';
+  }
+
+  @override
+  String insightSame(String value) {
+    return 'Igual que la vez pasada ($value)';
+  }
+
+  @override
+  String insightWorse(String value) {
+    return 'Menos que la vez pasada ($value). Un mal día pasa: descansa y come bien.';
+  }
+
+  @override
+  String insightIncreaseWeight(int reps, String weight) {
+    return 'Hiciste $reps reps en todas las series: la próxima vez prueba con $weight';
+  }
+
+  @override
+  String insightMakeItHarder(int reps) {
+    return 'Hiciste $reps reps o más en todas las series: la próxima vez haz más o prueba una variante más difícil';
+  }
+
+  @override
+  String insightMissedSets(int done, int target) {
+    return 'Hiciste $done de $target series';
+  }
+
+  @override
+  String setWeightReps(String weight, int reps) {
+    return '$weight × $reps';
+  }
+
+  @override
+  String get analysisFooter => 'Análisis automático: funciona sin internet.';
 }

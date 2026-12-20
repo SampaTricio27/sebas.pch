@@ -268,6 +268,53 @@ class WorkoutRepository {
         );
   }
 
+  /// For the analysis of [workoutId]: working sets of the same exercises in
+  /// finished workouts that started before it, grouped by exercise id
+  /// (oldest first).
+  Stream<Map<String, List<SetRecord>>> watchPreviousSets(String workoutId) {
+    const sql = '''
+      SELECT we.exercise_id, w.id AS workout_id, w.started_at, s.weight_kg,
+             s.reps, s.duration_seconds, s.distance_km
+      FROM exercise_sets s
+      JOIN workout_exercises we ON we.id = s.workout_exercise_id
+      JOIN workouts w ON w.id = we.workout_id
+      WHERE we.exercise_id IN (
+              SELECT exercise_id FROM workout_exercises
+              WHERE workout_id = ?1 AND deleted_at IS NULL)
+        AND w.id <> ?1
+        AND w.started_at < (SELECT started_at FROM workouts WHERE id = ?1)
+        AND s.deleted_at IS NULL AND we.deleted_at IS NULL
+        AND w.deleted_at IS NULL AND w.ended_at IS NOT NULL
+        AND s.is_warmup = 0
+      ORDER BY w.started_at
+    ''';
+    return _db
+        .customSelect(
+          sql,
+          variables: [Variable.withString(workoutId)],
+          readsFrom: {_db.workouts, _db.workoutExercises, _db.exerciseSets},
+        )
+        .watch()
+        .map((rows) {
+          final byExercise = <String, List<SetRecord>>{};
+          for (final row in rows) {
+            byExercise
+                .putIfAbsent(row.read<String>('exercise_id'), () => [])
+                .add(
+                  SetRecord(
+                    workoutId: row.read<String>('workout_id'),
+                    startedAt: row.read<DateTime>('started_at'),
+                    weightKg: row.read<double>('weight_kg'),
+                    reps: row.read<int>('reps'),
+                    durationSeconds: row.readNullable<int>('duration_seconds'),
+                    distanceKm: row.readNullable<double>('distance_km'),
+                  ),
+                );
+          }
+          return byExercise;
+        });
+  }
+
   // ---------------------------------------------------------------------------
   // Exercises inside a workout
   // ---------------------------------------------------------------------------

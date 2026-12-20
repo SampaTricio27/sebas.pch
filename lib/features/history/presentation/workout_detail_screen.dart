@@ -11,6 +11,8 @@ import '../../settings/presentation/settings_providers.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workouts/data/workout_models.dart';
 import '../../workouts/data/workout_repository.dart';
+import '../../analysis/presentation/analysis_providers.dart';
+import '../../analysis/presentation/widgets/workout_analysis_card.dart';
 import '../../routines/domain/routine_from_workout.dart';
 import '../../routines/presentation/routine_providers.dart';
 import '../../routines/presentation/save_as_routine_dialog.dart';
@@ -146,6 +148,9 @@ class WorkoutDetailScreen extends ConsumerWidget {
             ],
           ),
         ],
+        if (ref.watch(workoutAnalysisProvider(workoutId)) case final analysis?
+            when analysis.exercises.any((e) => e.insights.isNotEmpty))
+          WorkoutAnalysisCard(analysis: analysis, unit: unit),
         const SizedBox(height: 8),
         if (detail.exercises.isEmpty)
           Padding(

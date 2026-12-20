@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../history/presentation/workout_detail_screen.dart';
+
 import '../../../core/database/app_database.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../../core/widgets/elapsed_time_text.dart';
@@ -123,7 +125,14 @@ class ActiveWorkoutScreen extends ConsumerWidget {
 
     await ref.read(workoutRepositoryProvider).finishWorkout(detail.workout.id);
     if (!context.mounted) return;
-    _closeWithMessage(context, l10n.workoutSaved);
+    // Show the finished workout with its analysis ("Cómo te fue").
+    final messenger = ScaffoldMessenger.of(context);
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => WorkoutDetailScreen(workoutId: detail.workout.id),
+      ),
+    );
+    messenger.showSnackBar(SnackBar(content: Text(l10n.workoutSaved)));
   }
 
   Future<void> _discard(

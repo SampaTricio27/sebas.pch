@@ -1,3 +1,4 @@
+import 'package:gym_app/features/history/presentation/workout_detail_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_app/core/widgets/elapsed_time_text.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,6 +34,10 @@ void main() {
 
     expect(repo.finishedIds, ['w1']);
     expect(find.text('¡Entrenamiento guardado!'), findsOneWidget);
+    // The finished workout opens (with its analysis); back goes home.
+    expect(find.byType(WorkoutDetailScreen), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
     expect(find.text('Empezar entrenamiento'), findsOneWidget);
   });
 

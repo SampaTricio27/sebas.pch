@@ -693,5 +693,100 @@
   "removeDayConfirmBody": "Los entrenamientos que ya hiciste no se borran.",
   "remove": "Quitar",
   "noSavedRoutines": "Todavía no tienes rutinas guardadas.",
-  "saveRoutineButton": "Guardar rutina"
+  "saveRoutineButton": "Guardar rutina",
+  "analysisTitle": "Cómo te fue",
+  "analysisImproved": "Mejoraste en {improved} de {total, plural, =1{1 ejercicio} other{{total} ejercicios}}",
+  "@analysisImproved": {
+    "placeholders": {
+      "improved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisRecords": "{count, plural, =1{1 récord nuevo} other{{count} récords nuevos}}",
+  "@analysisRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightFirstTime": "Primera vez: esta es tu marca a superar",
+  "insightRecord": "¡Nuevo récord! {value}",
+  "@insightRecord": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "insightBetter": "Mejor que la vez pasada ({diff})",
+  "@insightBetter": {
+    "placeholders": {
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "insightSame": "Igual que la vez pasada ({value})",
+  "@insightSame": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "insightWorse": "Menos que la vez pasada ({value}). Un mal día pasa: descansa y come bien.",
+  "@insightWorse": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "insightIncreaseWeight": "Hiciste {reps} reps en todas las series: la próxima vez prueba con {weight}",
+  "@insightIncreaseWeight": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "insightMakeItHarder": "Hiciste {reps} reps o más en todas las series: la próxima vez haz más o prueba una variante más difícil",
+  "@insightMakeItHarder": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "insightMissedSets": "Hiciste {done} de {target} series",
+  "@insightMissedSets": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "setWeightReps": "{weight} × {reps}",
+  "@setWeightReps": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisFooter": "Análisis automático: funciona sin internet."
 }

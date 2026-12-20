@@ -63,7 +63,7 @@ class ExerciseProgress {
 }
 
 /// The value of a set for [metric].
-double _valueOf(SetRecord set, ProgressMetric metric) => switch (metric) {
+double metricValue(SetRecord set, ProgressMetric metric) => switch (metric) {
   ProgressMetric.weight => set.weightKg,
   ProgressMetric.reps => set.reps.toDouble(),
   ProgressMetric.duration => (set.durationSeconds ?? 0).toDouble(),
@@ -71,7 +71,7 @@ double _valueOf(SetRecord set, ProgressMetric metric) => switch (metric) {
 };
 
 /// Picks the metric from how the exercise is recorded and from the data.
-ProgressMetric _metricFor(List<SetRecord> sets, ExerciseTracking tracking) {
+ProgressMetric metricFor(List<SetRecord> sets, ExerciseTracking tracking) {
   switch (tracking) {
     case ExerciseTracking.weightReps:
       return sets.any((s) => s.weightKg > 0)
@@ -86,6 +86,22 @@ ProgressMetric _metricFor(List<SetRecord> sets, ExerciseTracking tracking) {
   }
 }
 
+/// True if [a] beats [b] for [metric]; with the same value, more reps win.
+bool isBetterSet(SetRecord a, SetRecord b, ProgressMetric metric) {
+  final va = metricValue(a, metric);
+  final vb = metricValue(b, metric);
+  return va > vb || (va == vb && a.reps > b.reps);
+}
+
+/// The best of [sets] for [metric] (null if empty).
+SetRecord? bestSetOf(Iterable<SetRecord> sets, ProgressMetric metric) {
+  SetRecord? best;
+  for (final s in sets) {
+    if (best == null || isBetterSet(s, best, metric)) best = s;
+  }
+  return best;
+}
+
 /// Best set of each workout, oldest workout first. With equal weight, the
 /// set with more reps wins.
 ExerciseProgress exerciseProgress(
@@ -93,13 +109,9 @@ ExerciseProgress exerciseProgress(
   ExerciseTracking tracking = ExerciseTracking.weightReps,
 }) {
   final all = sets.toList();
-  final metric = _metricFor(all, tracking);
+  final metric = metricFor(all, tracking);
 
-  bool isBetter(SetRecord a, SetRecord b) {
-    final va = _valueOf(a, metric);
-    final vb = _valueOf(b, metric);
-    return va > vb || (va == vb && a.reps > b.reps);
-  }
+  bool isBetter(SetRecord a, SetRecord b) => isBetterSet(a, b, metric);
 
   final bestByWorkout = <String, SetRecord>{};
   SetRecord? best;
@@ -117,7 +129,8 @@ ExerciseProgress exerciseProgress(
   return ExerciseProgress(
     metric: metric,
     points: [
-      for (final s in sessions) ProgressPoint(s.startedAt, _valueOf(s, metric)),
+      for (final s in sessions)
+        ProgressPoint(s.startedAt, metricValue(s, metric)),
     ],
     best: best,
   );

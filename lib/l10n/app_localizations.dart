@@ -1866,6 +1866,84 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Guardar rutina'**
   String get saveRoutineButton;
+
+  /// No description provided for @analysisTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo te fue'**
+  String get analysisTitle;
+
+  /// No description provided for @analysisImproved.
+  ///
+  /// In es, this message translates to:
+  /// **'Mejoraste en {improved} de {total, plural, =1{1 ejercicio} other{{total} ejercicios}}'**
+  String analysisImproved(int improved, int total);
+
+  /// No description provided for @analysisRecords.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 récord nuevo} other{{count} récords nuevos}}'**
+  String analysisRecords(int count);
+
+  /// No description provided for @insightFirstTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Primera vez: esta es tu marca a superar'**
+  String get insightFirstTime;
+
+  /// No description provided for @insightRecord.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Nuevo récord! {value}'**
+  String insightRecord(String value);
+
+  /// No description provided for @insightBetter.
+  ///
+  /// In es, this message translates to:
+  /// **'Mejor que la vez pasada ({diff})'**
+  String insightBetter(String diff);
+
+  /// No description provided for @insightSame.
+  ///
+  /// In es, this message translates to:
+  /// **'Igual que la vez pasada ({value})'**
+  String insightSame(String value);
+
+  /// No description provided for @insightWorse.
+  ///
+  /// In es, this message translates to:
+  /// **'Menos que la vez pasada ({value}). Un mal día pasa: descansa y come bien.'**
+  String insightWorse(String value);
+
+  /// No description provided for @insightIncreaseWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Hiciste {reps} reps en todas las series: la próxima vez prueba con {weight}'**
+  String insightIncreaseWeight(int reps, String weight);
+
+  /// No description provided for @insightMakeItHarder.
+  ///
+  /// In es, this message translates to:
+  /// **'Hiciste {reps} reps o más en todas las series: la próxima vez haz más o prueba una variante más difícil'**
+  String insightMakeItHarder(int reps);
+
+  /// No description provided for @insightMissedSets.
+  ///
+  /// In es, this message translates to:
+  /// **'Hiciste {done} de {target} series'**
+  String insightMissedSets(int done, int target);
+
+  /// No description provided for @setWeightReps.
+  ///
+  /// In es, this message translates to:
+  /// **'{weight} × {reps}'**
+  String setWeightReps(String weight, int reps);
+
+  /// No description provided for @analysisFooter.
+  ///
+  /// In es, this message translates to:
+  /// **'Análisis automático: funciona sin internet.'**
+  String get analysisFooter;
 }
 
 class _AppLocalizationsDelegate

@@ -136,6 +136,16 @@ lib/
   trabajo hechas y reps mín.–máx. (`routine_from_workout.dart`). Tiempo/cardio: reps 0–0
   («3 series»). Rutina → ⋮ → «Mis rutinas» para cambiar entre las guardadas o borrarlas;
   ⋮ de cada día → «Quitar este día» (siempre queda al menos uno).
+- **«Cómo te fue»** (análisis por reglas, sin internet; base para la IA de la fase 2):
+  al terminar un entrenamiento se abre su detalle con la tarjeta de análisis.
+  `features/analysis/domain/workout_analysis.dart` compara cada ejercicio con los
+  entrenamientos terminados **anteriores** (`watchPreviousSets`), con la misma métrica de
+  las gráficas: primera vez, récord nuevo o comparación con la última vez (mejor/igual/
+  menos). Si todas las series de trabajo llegan al tope de reps (objetivo de la rutina,
+  o 12 sin rutina) y se hicieron las series del objetivo → «prueba con» peso redondeado
+  al paso (2,5 kg / 5 lb) + un paso; sin peso → «haz más o una variante más difícil».
+  Avisa si faltaron series del objetivo. La IA futura leerá estos `Insight` en vez de
+  calcular por su cuenta.
 - Historial tiene dos sub-pestañas: **Calendario** y **Progreso**. Gráficas dibujadas a mano
   (`CustomPainter`, sin librería). Por ejercicio: la **serie más pesada** de cada
   entrenamiento terminado (sin calentamiento; a igual peso, más reps). Ejercicios sin
@@ -260,3 +270,4 @@ lib/
 | 2026-12-20 | Paso 10: migración v5 (cardio, ajustes) + alternar kg/lb | Hecho |
 | 2026-12-20 | Paso 11: series de cardio y por tiempo, progreso de cardio | Hecho |
 | 2026-12-20 | Paso 12: repetir entrenamiento, guardarlo como rutina, «Mis rutinas» | Hecho |
+| 2026-12-20 | Paso 13: análisis «Cómo te fue» por reglas al terminar | Hecho |

@@ -67,6 +67,7 @@ class FakeWorkoutRepository implements WorkoutRepository {
     Map<String, WorkoutDetail> details = const {},
     this.trainedExercises = const [],
     this.exerciseSets = const {},
+    this.previousSets = const {},
   }) : _active = activeWorkout,
        _history = [...history],
        _details = {...details};
@@ -76,6 +77,13 @@ class FakeWorkoutRepository implements WorkoutRepository {
   /// Data for the progress charts.
   final List<TrainedExercise> trainedExercises;
   final Map<String, List<SetRecord>> exerciseSets;
+
+  /// For the analysis: workout id → (exercise id → earlier sets).
+  final Map<String, Map<String, List<SetRecord>>> previousSets;
+
+  @override
+  Stream<Map<String, List<SetRecord>>> watchPreviousSets(String workoutId) =>
+      Stream.value(previousSets[workoutId] ?? const {});
 
   @override
   Stream<List<TrainedExercise>> watchTrainedExercises() =>
@@ -172,6 +180,13 @@ class FakeWorkoutRepository implements WorkoutRepository {
   @override
   Future<void> finishWorkout(String workoutId) async {
     finishedIds.add(workoutId);
+    // Keep it, finished, so its detail screen can show it.
+    if (_detail case final d?) {
+      _details[workoutId] = WorkoutDetail(
+        workout: d.workout.copyWith(endedAt: Value(DateTime.now().toUtc())),
+        exercises: d.exercises,
+      );
+    }
     _active = null;
     _emit();
   }
