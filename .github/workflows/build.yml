@@ -1,0 +1,86 @@
+# On every push to main, GitHub's servers:
+#   1. check: analyze + tests (if they fail, nothing is published)
+#   2. apk:   build the Android app → release "ultima-version" (gym_app.apk)
+#   3. web:   build the web version → https://sampatricio27.github.io/sebas.pch/
+name: Compilar y publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # also from the "Actions" tab, with "Run workflow"
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.3
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  apk:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to publish the release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get
+      # Release mode: fast and small. It is signed with the debug key, which
+      # is fine for installing by hand (not for Google Play).
+      - run: flutter build apk --release
+      - name: Publicar en "ultima-version"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk gym_app.apk
+          gh release delete ultima-version --yes --cleanup-tag || true
+          gh release create ultima-version gym_app.apk \
+            --prerelease \
+            --title "Última versión" \
+            --notes "Compilada automáticamente desde ${GITHUB_SHA::7}. Descarga gym_app.apk en el teléfono para instalarla. Versión web: https://sampatricio27.github.io/sebas.pch/"
+
+  web:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write    # to publish on GitHub Pages
+      id-token: write # proves the upload comes from this repository
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get
+      - run: BASE_HREF="/${{ github.event.repository.name }}/" tool/build_web.sh
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+      - id: deploy
+        uses: actions/deploy-pages@v4

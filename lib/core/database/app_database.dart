@@ -98,5 +98,14 @@ class AppDatabase extends _$AppDatabase {
     },
   );
 
-  static QueryExecutor _openConnection() => driftDatabase(name: 'gym_app');
+  /// On the phone: a SQLite file. On the web: SQLite compiled to
+  /// WebAssembly (`web/sqlite3.wasm`), run by `web/drift_worker.js`, saved in
+  /// the browser's storage (OPFS or IndexedDB, whichever the browser has).
+  static QueryExecutor _openConnection() => driftDatabase(
+    name: 'gym_app',
+    web: DriftWebOptions(
+      sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+      driftWorker: Uri.parse('drift_worker.js'),
+    ),
+  );
 }

@@ -13,7 +13,8 @@ y por qué en cada paso.
 - **Interfaz en español**. El código (clases, variables, archivos, tablas) va en inglés.
 
 ## Stack
-- Flutter, solo Android por ahora (`flutter create --platforms android`, org `com.gymapp`).
+- Flutter para **Android y web** (org `com.gymapp`). La web sirve para probar sin instalar
+  el APK y para iPhone (Safari → «Agregar a pantalla de inicio»).
 - Almacenamiento local: **Drift (SQLite)**. Relacional, consultas SQL para gráficas,
   migraciones, `watch()` reactivo y mapeo directo a Postgres/Supabase.
 - Estado: **Riverpod** (`flutter_riverpod`, sin generación de código por ahora).
@@ -240,6 +241,25 @@ lib/
 - Paso 4→5: agrega ejercicios nuevos con SQL a mano y columnas fijas
   (`seedExercisesV5`), así un cambio futuro de la tabla no rompe ese paso.
 
+## Versión web (2026-12-20)
+- Publicada en GitHub Pages: https://sampatricio27.github.io/sebas.pch/ (workflow
+  `build.yml`, job `web`). Pages debe estar activado en Settings → Pages → Source:
+  **GitHub Actions** (solo un dueño puede activarlo).
+- Compilar: `tool/build_web.sh` (`BASE_HREF=/` para probar local con
+  `cd build/web && python3 -m http.server`). Usa `--no-web-resources-cdn`: CanvasKit va
+  con la app y no se descarga de Google (funciona sin internet).
+- BD en el navegador: `web/sqlite3.wasm` + `web/drift_worker.js` (Drift elige OPFS o
+  IndexedDB). **Deben coincidir con las versiones de `pubspec.lock`**: al actualizar
+  `sqlite3` o `drift`, bajar de nuevo de las releases de GitHub
+  (`simolus3/sqlite3.dart` tag `sqlite3-X`, `simolus3/drift` tag `drift-X`).
+- Sin internet: service worker propio `web/offline_worker.js` (registrado en
+  `index.html`; el de Flutter está obsoleto y se borra). Caché por versión (commit) y
+  CanvasKit aparte por versión del motor. Una versión nueva se instala en segundo plano
+  y se ve la **siguiente** vez que se abre. En desarrollo (`flutter run -d chrome`) no
+  guarda nada en caché.
+- Primera visita ≈ 4 MB comprimidos; después solo lo que cambia (~1 MB por versión).
+- Los datos viven en ESE navegador: borrar datos del sitio = perderlos (hasta Supabase).
+
 ## Generación de código
 - Tras cambiar tablas: `dart run build_runner build`.
 - Los archivos `*.g.dart` **se suben al repo**, para que el proyecto compile al clonarlo.
@@ -271,3 +291,4 @@ lib/
 | 2026-12-20 | Paso 11: series de cardio y por tiempo, progreso de cardio | Hecho |
 | 2026-12-20 | Paso 12: repetir entrenamiento, guardarlo como rutina, «Mis rutinas» | Hecho |
 | 2026-12-20 | Paso 13: análisis «Cómo te fue» por reglas al terminar | Hecho |
+| 2026-12-20 | Versión web en GitHub Pages, funciona sin internet | Hecho |
