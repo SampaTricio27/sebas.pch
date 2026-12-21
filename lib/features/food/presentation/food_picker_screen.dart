@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/biggie.dart';
+
 import '../../../core/database/enums.dart';
 import '../../../core/l10n/enum_labels.dart';
 import '../../../core/utils/number_format.dart';
@@ -47,7 +49,12 @@ class _FoodPickerScreenState extends ConsumerState<FoodPickerScreen> {
       ),
       body: switch (foods) {
         AsyncData(:final value) => _buildList(context, value),
-        AsyncError() => Center(child: Text(l10n.genericError)),
+        AsyncError() => Center(
+          child: BiggieMessage(
+            mood: BiggieMood.outOfBreath,
+            text: l10n.genericError,
+          ),
+        ),
         _ => const Center(child: CircularProgressIndicator()),
       },
     );

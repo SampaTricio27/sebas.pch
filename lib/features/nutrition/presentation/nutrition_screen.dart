@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/biggie.dart';
+
 import '../../../core/theme/app_theme.dart';
 
 import '../../../core/utils/number_format.dart';
@@ -52,7 +54,12 @@ class NutritionScreen extends ConsumerWidget {
                 onPressed: () => _openQuestionnaire(context, null),
               ),
               AsyncData(:final value?) => _buildPlan(context, ref, value),
-              AsyncError() => Center(child: Text(l10n.genericError)),
+              AsyncError() => Center(
+                child: BiggieMessage(
+                  mood: BiggieMood.outOfBreath,
+                  text: l10n.genericError,
+                ),
+              ),
               _ => const Center(child: CircularProgressIndicator()),
             },
           ],
@@ -154,8 +161,10 @@ class _CreatePlan extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(Icons.restaurant, size: 64, color: theme.colorScheme.primary),
-          const SizedBox(height: 16),
+          const Center(
+            child: Biggie(mood: BiggieMood.ready, size: 120, decorative: true),
+          ),
+          const SizedBox(height: 8),
           Text(
             l10n.createPlanTitle,
             textAlign: TextAlign.center,

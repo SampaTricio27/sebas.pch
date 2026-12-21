@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/biggie.dart';
+
 import '../../../core/database/enums.dart';
 import '../../../core/widgets/choice_card.dart';
 import '../../../core/widgets/confirm_dialog.dart';
@@ -40,7 +42,22 @@ class _RoutineScreenState extends ConsumerState<RoutineScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(current?.routine.name ?? l10n.navRoutine),
+        // Small Biggie next to the title; without a routine he is big in
+        // the empty state instead (one Biggie per screen).
+        title: showCreator
+            ? Text(current?.routine.name ?? l10n.navRoutine)
+            : Row(
+                children: [
+                  const Biggie(mood: BiggieMood.ready, size: 40),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: Text(
+                      current.routine.name,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
         leading: _changing
             ? BackButton(onPressed: () => setState(() => _changing = false))
             : null,
@@ -69,9 +86,17 @@ class _RoutineScreenState extends ConsumerState<RoutineScreen> {
         ],
       ),
       body: switch (routine) {
-        AsyncError() => Center(child: Text(l10n.genericError)),
+        AsyncError() => Center(
+          child: BiggieMessage(
+            mood: BiggieMood.outOfBreath,
+            text: l10n.genericError,
+          ),
+        ),
         AsyncLoading() => const Center(child: CircularProgressIndicator()),
-        _ when showCreator => _RoutineCreator(onCreate: _create),
+        _ when showCreator => _RoutineCreator(
+          onCreate: _create,
+          showBiggie: current == null,
+        ),
         _ => _RoutineView(routine: current),
       },
     );
@@ -92,9 +117,12 @@ class _RoutineScreenState extends ConsumerState<RoutineScreen> {
 
 /// "Create my routine" (from the profile) plus the ready-made ones.
 class _RoutineCreator extends ConsumerWidget {
-  const _RoutineCreator({required this.onCreate});
+  const _RoutineCreator({required this.onCreate, this.showBiggie = false});
 
   final Future<void> Function(RoutineRequest request, String name) onCreate;
+
+  /// True when there is no routine yet (empty state).
+  final bool showBiggie;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -105,6 +133,8 @@ class _RoutineCreator extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        if (showBiggie)
+          const Center(child: Biggie(mood: BiggieMood.ready, size: 160)),
         Text(l10n.routineEmptyBody, style: theme.textTheme.bodyLarge),
         const SizedBox(height: 16),
         FilledButton.icon(

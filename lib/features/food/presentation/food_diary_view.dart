@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/biggie.dart';
+
 import '../../../core/database/enums.dart';
 import '../../../core/l10n/enum_labels.dart';
 import '../../../core/utils/number_format.dart';
@@ -45,7 +47,12 @@ class _FoodDiaryViewState extends ConsumerState<FoodDiaryView> {
 
     return switch (entries) {
       AsyncData(:final value) => _buildDiary(context, value, plan),
-      AsyncError() => Center(child: Text(l10n.genericError)),
+      AsyncError() => Center(
+        child: BiggieMessage(
+          mood: BiggieMood.outOfBreath,
+          text: l10n.genericError,
+        ),
+      ),
       _ => const Center(child: CircularProgressIndicator()),
     };
   }
@@ -76,11 +83,7 @@ class _FoodDiaryViewState extends ConsumerState<FoodDiaryView> {
           onPressed: () => _addFood(context),
         ),
         const SizedBox(height: 8),
-        if (entries.isEmpty)
-          Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(l10n.diaryEmpty, textAlign: TextAlign.center),
-          ),
+        if (entries.isEmpty) BiggieMessage(text: l10n.diaryEmpty),
         for (final meal in Meal.values)
           if (entries.any((e) => e.meal == meal)) ...[
             Padding(

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/biggie.dart';
+
 import '../../../core/l10n/enum_labels.dart';
 import '../../../core/utils/duration_format.dart';
 import '../../../core/utils/number_format.dart';
@@ -77,9 +79,28 @@ class WorkoutDetailScreen extends ConsumerWidget {
         .where((s) => !s.isWarmup)
         .fold<double>(0, (total, s) => total + s.weightKg * s.reps);
 
+    final analysis = ref.watch(workoutAnalysisProvider(workoutId));
+    final record = (analysis?.recordCount ?? 0) > 0;
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
       children: [
+        // Biggie is the star of the summary: «¡Racha!» with a record,
+        // otherwise «¡Vamos!».
+        if (!detail.isInProgress && detail.exercises.isNotEmpty) ...[
+          Center(
+            child: Biggie(
+              mood: record ? BiggieMood.streak : BiggieMood.letsGo,
+              size: 160,
+            ),
+          ),
+          Text(
+            record ? l10n.biggieNewRecord : l10n.biggieWorkoutDone,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium,
+          ),
+          const SizedBox(height: 16),
+        ],
         Text(
           '${material.formatFullDate(started)} · '
           '${material.formatTimeOfDay(TimeOfDay.fromDateTime(started))}',
@@ -148,8 +169,8 @@ class WorkoutDetailScreen extends ConsumerWidget {
             ],
           ),
         ],
-        if (ref.watch(workoutAnalysisProvider(workoutId)) case final analysis?
-            when analysis.exercises.any((e) => e.insights.isNotEmpty))
+        if (analysis != null &&
+            analysis.exercises.any((e) => e.insights.isNotEmpty))
           WorkoutAnalysisCard(analysis: analysis, unit: unit),
         const SizedBox(height: 8),
         if (detail.exercises.isEmpty)

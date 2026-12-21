@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/biggie.dart';
+
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/routine_models.dart';
@@ -24,12 +26,7 @@ class MyRoutinesScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.myRoutines)),
       body: switch (routines) {
         null => const SizedBox.shrink(),
-        [] => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(l10n.noSavedRoutines, textAlign: TextAlign.center),
-          ),
-        ),
+        [] => Center(child: BiggieMessage(text: l10n.noSavedRoutines)),
         _ => ListView(
           padding: const EdgeInsets.symmetric(vertical: 8),
           children: [

@@ -5,7 +5,7 @@
     "description": "Nombre de la app (provisional)."
   },
   "cancel": "Cancelar",
-  "genericError": "Algo salió mal. Intenta de nuevo.",
+  "genericError": "Algo salió mal. Respira e intenta de nuevo.",
   "startWorkout": "Empezar entrenamiento",
   "continueWorkout": "Continuar entrenamiento",
   "workoutInProgressSince": "En curso desde las {time}",
@@ -788,5 +788,28 @@
       }
     }
   },
-  "analysisFooter": "Análisis automático: funciona sin internet."
+  "analysisFooter": "Análisis automático: funciona sin internet.",
+  "biggieAltReady": "Biggie, la mascota, listo para entrenar",
+  "biggieAltLetsGo": "Biggie, la mascota, celebrando con la boca abierta",
+  "biggieAltOutOfBreath": "Biggie, la mascota, sin aire y sudando",
+  "biggieAltStreak": "Biggie, la mascota, con estrellas en los ojos",
+  "biggieHomeNextDay": "¡Epa! Hoy toca {day}. Yo ya calenté… creo.",
+  "@biggieHomeNextDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "biggieHomeStreak": "{weeks, plural, =1{¡Ya entrenaste esta semana! Estás más papeado que yo.} other{¡{weeks} semanas seguidas! Estás más papeado que yo.}}",
+  "@biggieHomeStreak": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "biggieHomeMissed": "Te extrañé en el gym. ¿Le damos suave hoy?",
+  "biggieWorkoutDone": "¡Eso es! Me dejaste sin aire y yo solo estaba mirando.",
+  "biggieNewRecord": "¡Rompiste un récord! Estás más papeado que yo."
 }

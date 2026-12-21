@@ -16,7 +16,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cancel => 'Cancelar';
 
   @override
-  String get genericError => 'Algo salió mal. Intenta de nuevo.';
+  String get genericError => 'Algo salió mal. Respira e intenta de nuevo.';
 
   @override
   String get startWorkout => 'Empezar entrenamiento';
@@ -1157,4 +1157,44 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get analysisFooter => 'Análisis automático: funciona sin internet.';
+
+  @override
+  String get biggieAltReady => 'Biggie, la mascota, listo para entrenar';
+
+  @override
+  String get biggieAltLetsGo =>
+      'Biggie, la mascota, celebrando con la boca abierta';
+
+  @override
+  String get biggieAltOutOfBreath => 'Biggie, la mascota, sin aire y sudando';
+
+  @override
+  String get biggieAltStreak => 'Biggie, la mascota, con estrellas en los ojos';
+
+  @override
+  String biggieHomeNextDay(String day) {
+    return '¡Epa! Hoy toca $day. Yo ya calenté… creo.';
+  }
+
+  @override
+  String biggieHomeStreak(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '¡$weeks semanas seguidas! Estás más papeado que yo.',
+      one: '¡Ya entrenaste esta semana! Estás más papeado que yo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get biggieHomeMissed => 'Te extrañé en el gym. ¿Le damos suave hoy?';
+
+  @override
+  String get biggieWorkoutDone =>
+      '¡Eso es! Me dejaste sin aire y yo solo estaba mirando.';
+
+  @override
+  String get biggieNewRecord =>
+      '¡Rompiste un récord! Estás más papeado que yo.';
 }

@@ -1,15 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/biggie.dart';
+
 import '../../../core/theme/app_theme.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../history/domain/training_stats.dart';
 import '../../history/presentation/history_providers.dart';
 import '../../history/presentation/widgets/training_stats_row.dart';
+import '../../routines/data/routine_models.dart';
 import '../../routines/presentation/routine_providers.dart';
 import '../../routines/presentation/start_routine_day.dart';
 import '../../routines/presentation/widgets/routine_day_card.dart';
+import '../../workouts/data/workout_models.dart';
 import '../../workouts/data/workout_repository.dart';
+import '../domain/home_greeting.dart';
 import '../../workouts/presentation/active_workout_screen.dart';
 import '../../workouts/presentation/workout_providers.dart';
 
@@ -44,20 +50,7 @@ class HomeScreen extends ConsumerWidget {
                           today: DateTime.now(),
                         ),
                       const Spacer(),
-                      Text(
-                        value == null
-                            ? l10n.homeNoWorkoutHint
-                            : l10n.workoutInProgressSince(
-                                MaterialLocalizations.of(context)
-                                    .formatTimeOfDay(
-                                      TimeOfDay.fromDateTime(
-                                        value.workout.startedAt.toLocal(),
-                                      ),
-                                    ),
-                              ),
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodyLarge,
-                      ),
+                      ..._greeting(context, value, history, nextDay),
                       const SizedBox(height: 16),
                       if (value == null && nextDay != null) ...[
                         RoutineDayCard(
@@ -94,11 +87,62 @@ class HomeScreen extends ConsumerWidget {
               ),
             ],
           ),
-          AsyncError() => Center(child: Text(l10n.genericError)),
+          AsyncError() => Center(
+            child: BiggieMessage(
+              mood: BiggieMood.outOfBreath,
+              text: l10n.genericError,
+            ),
+          ),
           _ => const Center(child: CircularProgressIndicator()),
         },
       ),
     );
+  }
+
+  /// Biggie and his line, chosen by [homeGreeting].
+  List<Widget> _greeting(
+    BuildContext context,
+    WorkoutDetail? active,
+    List<WorkoutSummary> history,
+    RoutineDayDetail? nextDay,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final now = DateTime.now();
+    final days = [for (final w in history) w.startedAt.toLocal()];
+    final greeting = homeGreeting(
+      workoutInProgress: active != null,
+      trainingDays: days,
+      now: now,
+      hasNextDay: nextDay != null,
+    );
+    final (mood, text) = switch (greeting) {
+      HomeGreeting.inProgress => (
+        BiggieMood.ready,
+        l10n.workoutInProgressSince(
+          MaterialLocalizations.of(context).formatTimeOfDay(
+            TimeOfDay.fromDateTime(active!.workout.startedAt.toLocal()),
+          ),
+        ),
+      ),
+      HomeGreeting.missedYou => (BiggieMood.outOfBreath, l10n.biggieHomeMissed),
+      HomeGreeting.streak => (
+        BiggieMood.streak,
+        l10n.biggieHomeStreak(weeklyStreak(days, now).current),
+      ),
+      HomeGreeting.nextDay => (
+        BiggieMood.ready,
+        l10n.biggieHomeNextDay(nextDay!.day.name),
+      ),
+      HomeGreeting.ready => (BiggieMood.ready, l10n.homeNoWorkoutHint),
+    };
+    return [
+      Center(child: Biggie(mood: mood, size: 88)),
+      Text(
+        text,
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.bodyLarge,
+      ),
+    ];
   }
 
   /// Starts a workout (or resumes the one in progress) and opens it.

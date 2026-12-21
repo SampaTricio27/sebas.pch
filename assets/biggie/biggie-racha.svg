@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="576" viewBox="112 46 136 144" role="img" aria-label="Biggie gorila con ojos de estrella"><path d="M166 72 L170 56 L178 70 L186 54 L190 72" fill="#7A4E32" stroke="#3A2418" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="180" cy="118" rx="58" ry="52" fill="#7A4E32" stroke="#3A2418" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="180" cy="148" rx="54" ry="32" fill="#F3CF9E" stroke="#3A2418" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="180" cy="120" rx="40" ry="30" fill="#F3CF9E"/>
+<ellipse cx="136" cy="150" rx="10" ry="6" fill="#F29C9C" opacity="0.7"/><ellipse cx="224" cy="150" rx="10" ry="6" fill="#F29C9C" opacity="0.7"/>
+<path d="M126 96 Q180 66 234 96 L236 110 Q180 82 124 110 Z" fill="#FF5A1F" stroke="#3A2418" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="172" cy="146" rx="4" ry="3" fill="#3A2418"/><ellipse cx="188" cy="146" rx="4" ry="3" fill="#3A2418"/>
+<path d="M160.0 105.0 L164.5 115.8 L176.2 116.7 L167.3 124.4 L170.0 135.8 L160.0 129.7 L150.0 135.8 L152.7 124.4 L143.8 116.7 L155.5 115.8 Z" fill="#B8F04A" stroke="#3A2418" stroke-width="3" stroke-linejoin="round"/><path d="M203.0 100.0 L208.3 112.7 L222.0 113.8 L211.6 122.8 L214.8 136.2 L203.0 129.0 L191.2 136.2 L194.4 122.8 L184.0 113.8 L197.7 112.7 Z" fill="#B8F04A" stroke="#3A2418" stroke-width="3" stroke-linejoin="round"/><path d="M160 160 Q180 180 200 160" fill="none" stroke="#3A2418" stroke-width="5" stroke-linecap="round"/></svg>

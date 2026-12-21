@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/biggie.dart';
+
 import '../../../l10n/app_localizations.dart';
 import '../../workouts/data/workout_models.dart';
 import '../domain/training_stats.dart';
@@ -49,7 +51,12 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           children: [
             switch (history) {
               AsyncData(:final value) => _buildContent(context, value),
-              AsyncError() => Center(child: Text(l10n.genericError)),
+              AsyncError() => Center(
+                child: BiggieMessage(
+                  mood: BiggieMood.outOfBreath,
+                  text: l10n.genericError,
+                ),
+              ),
               _ => const Center(child: CircularProgressIndicator()),
             },
             const ProgressView(),
@@ -100,7 +107,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         ),
         const Divider(height: 32),
         if (history.isEmpty)
-          _Message(l10n.historyEmpty)
+          BiggieMessage(text: l10n.historyEmpty)
         else if (visible.isEmpty)
           _Message(
             selected != null

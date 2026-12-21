@@ -106,7 +106,7 @@ abstract class AppLocalizations {
   /// No description provided for @genericError.
   ///
   /// In es, this message translates to:
-  /// **'Algo salió mal. Intenta de nuevo.'**
+  /// **'Algo salió mal. Respira e intenta de nuevo.'**
   String get genericError;
 
   /// No description provided for @startWorkout.
@@ -1944,6 +1944,60 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Análisis automático: funciona sin internet.'**
   String get analysisFooter;
+
+  /// No description provided for @biggieAltReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Biggie, la mascota, listo para entrenar'**
+  String get biggieAltReady;
+
+  /// No description provided for @biggieAltLetsGo.
+  ///
+  /// In es, this message translates to:
+  /// **'Biggie, la mascota, celebrando con la boca abierta'**
+  String get biggieAltLetsGo;
+
+  /// No description provided for @biggieAltOutOfBreath.
+  ///
+  /// In es, this message translates to:
+  /// **'Biggie, la mascota, sin aire y sudando'**
+  String get biggieAltOutOfBreath;
+
+  /// No description provided for @biggieAltStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'Biggie, la mascota, con estrellas en los ojos'**
+  String get biggieAltStreak;
+
+  /// No description provided for @biggieHomeNextDay.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Epa! Hoy toca {day}. Yo ya calenté… creo.'**
+  String biggieHomeNextDay(String day);
+
+  /// No description provided for @biggieHomeStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'{weeks, plural, =1{¡Ya entrenaste esta semana! Estás más papeado que yo.} other{¡{weeks} semanas seguidas! Estás más papeado que yo.}}'**
+  String biggieHomeStreak(int weeks);
+
+  /// No description provided for @biggieHomeMissed.
+  ///
+  /// In es, this message translates to:
+  /// **'Te extrañé en el gym. ¿Le damos suave hoy?'**
+  String get biggieHomeMissed;
+
+  /// No description provided for @biggieWorkoutDone.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Eso es! Me dejaste sin aire y yo solo estaba mirando.'**
+  String get biggieWorkoutDone;
+
+  /// No description provided for @biggieNewRecord.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Rompiste un récord! Estás más papeado que yo.'**
+  String get biggieNewRecord;
 }
 
 class _AppLocalizationsDelegate
