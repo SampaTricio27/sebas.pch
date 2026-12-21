@@ -8,21 +8,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="App de gimnasio: entrenamientos, rutinas, progreso y calorías con comida venezolana.">
-  <meta name="theme-color" content="#2E7D32">
+  <meta name="theme-color" content="#FFFFFF">
 
   <!-- iPhone: "Compartir → Agregar a pantalla de inicio" opens it like an app. -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Gym App">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <!-- iPhone rounds the corners itself: full-bleed version. -->
+  <link rel="apple-touch-icon" href="icons/Icon-maskable-192.png">
 
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <title>Gym App</title>
   <link rel="manifest" href="manifest.json">
 </head>
-<body style="background-color: #F6FBF3;">
+<body style="margin: 0; background-color: #FFFFFF;">
+  <!-- Loading screen: Biggie's icon while Flutter starts (≈4 MB the first
+       time). Removed on Flutter's first frame. -->
+  <style>
+    #loading {
+      position: fixed; inset: 0; display: flex;
+      align-items: center; justify-content: center; background: #FFFFFF;
+    }
+    #loading img { width: 120px; height: 120px; }
+    @media (prefers-color-scheme: dark) { #loading { background: #0F1E3D; } }
+  </style>
+  <div id="loading"><img src="icons/Icon-192.png" alt="Gym App"></div>
+  <script>
+    window.addEventListener('flutter-first-frame', () => {
+      document.getElementById('loading')?.remove();
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
   <script>
     // Keeps a copy of the app so it opens without internet (see offline_worker.js).

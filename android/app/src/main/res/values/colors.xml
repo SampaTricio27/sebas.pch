@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette (lib/core/theme/app_colors.dart). -->
+    <color name="ic_launcher_background">#FF5A1F</color>
+    <color name="blanco">#FFFFFF</color>
+    <color name="azul_oscuro">#0F1E3D</color>
+</resources>

@@ -31,6 +31,7 @@ const CORE = [
   'manifest.json',
   'favicon.png',
   'icons/Icon-192.png',
+  'icons/Icon-maskable-192.png',
   'sqlite3.wasm',
   'drift_worker.js',
   'assets/AssetManifest.bin',

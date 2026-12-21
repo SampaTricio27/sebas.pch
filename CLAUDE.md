@@ -103,13 +103,38 @@ lib/
 - Textos: `lib/l10n/app_es.arb` → `flutter gen-l10n` (automático con `generate: true`).
   Usar `AppLocalizations.of(context).clave`. Nunca escribir textos fijos en los widgets.
   No hace falta `flutter_localizations`: `material_ui` ya trae las traducciones.
-- Tema en `core/theme/app_theme.dart` (un color semilla, claro/oscuro según el sistema).
+- Tema en `core/theme/app_theme.dart` con la **paleta de Biggie** (`core/theme/app_colors.dart`):
+  blanco, azul oscuro #0F1E3D (texto, pestaña activa), gris azulado #F1F4F9 (tarjetas),
+  texto secundario #55607A, **naranja #FF5A1F solo como acento** (botón principal con
+  texto azul oscuro, progreso, FAB), naranja-texto #C2410C (texto/ícono naranja sobre
+  blanco), lima #B8F04A (récords, con texto azul). Nunca texto #FF5A1F sobre blanco.
+  Modo oscuro (sigue al sistema): fondo azul oscuro, superficies #1A2B52, texto blanco.
+  `FilledButton.tonal` también sale naranja: usar `AppTheme.secondaryButton` /
+  `tertiaryButton`.
 - Botones grandes (56 px): se usan con las manos sudadas en el gym.
 - En el tema, modificar estilos con `base.textTheme.x.copyWith(...)`; un `TextStyle`
   nuevo pierde la fuente.
 - Números como en Venezuela: coma decimal (`formatWeight`, `parseDecimal` en `core/utils`).
 - Búsquedas sin acentos ni mayúsculas (`matchesSearch`).
 - Nombres de enums en español: extensiones `label(l10n)` en `core/l10n/enum_labels.dart`.
+
+## Biggie, la mascota (guía de los dueños, 2026-12-21)
+- Gorila «reconchito pero papeado»; bonachón, motivador, despistado. **Nunca regaña.**
+  Tono: corto, de tú, humor venezolano suave, celebra el esfuerzo.
+- SVG en `assets/biggie/` (no redibujarlo ni cambiarle colores en código; solo escalar).
+  Widget `Biggie(mood:, size:)` en `core/widgets/biggie.dart` (margen 10 %, texto
+  alternativo) y `BiggieMessage` (Biggie + texto) para vacíos y errores.
+  Ánimos: `ready` (Listo), `letsGo` (¡Vamos!), `outOfBreath` (Sin aire), `streak` (¡Racha!).
+- **Máximo uno por pantalla, nunca durante el entrenamiento en curso**, nunca sobre naranja.
+- Dónde está: Inicio (`home_greeting.dart`: Listo / ¡Racha! con racha activa / Sin aire
+  tras 10 días sin entrenar, con su frase); Rutina (40 px junto al título, 160 px sin
+  rutina); resumen del entrenamiento (¡Vamos! 160 px, o ¡Racha! con récord); vacíos
+  (historial, diario, Mis rutinas, crear plan) y errores (Sin aire).
+- Ícono: Android adaptativo (fondo naranja + cara, `mipmap-*/ic_launcher_foreground`),
+  web `icons/`; carga: ícono centrado sobre blanco (azul oscuro en modo oscuro).
+  PNG generados desde los SVG con Chromium (no hay herramienta en el repo; ver commit).
+- No existen aún: temporizador de descanso (Sin aire), logros, perfil/ajustes,
+  notificaciones push. Cuando se hagan, seguir la tabla de la guía.
 
 ## Decisiones de producto
 - **Racha semanal**, no diaria: semanas seguidas con ≥1 entrenamiento (los días de
@@ -292,3 +317,4 @@ lib/
 | 2026-12-20 | Paso 12: repetir entrenamiento, guardarlo como rutina, «Mis rutinas» | Hecho |
 | 2026-12-20 | Paso 13: análisis «Cómo te fue» por reglas al terminar | Hecho |
 | 2026-12-20 | Versión web en GitHub Pages, funciona sin internet | Hecho |
+| 2026-12-21 | Paleta y mascota Biggie (guía de los dueños), ícono y carga | Hecho |
