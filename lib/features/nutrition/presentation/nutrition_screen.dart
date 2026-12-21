@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/app_theme.dart';
+
 import '../../../core/utils/number_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../food/presentation/food_diary_view.dart';
@@ -84,7 +86,9 @@ class NutritionScreen extends ConsumerWidget {
             title: Text(l10n.yourWeight),
             subtitle: Text(weight == null ? '—' : '${formatWeight(weight)} kg'),
             trailing: FilledButton.tonal(
-              style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
+              style: AppTheme.secondaryButton(theme.colorScheme).copyWith(
+                minimumSize: const WidgetStatePropertyAll(Size(0, 40)),
+              ),
               onPressed: () => _logWeight(context, ref, weight),
               child: Text(l10n.logWeight),
             ),

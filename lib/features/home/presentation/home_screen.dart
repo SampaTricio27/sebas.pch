@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/app_theme.dart';
+
 import '../../../l10n/app_localizations.dart';
 import '../../history/presentation/history_providers.dart';
 import '../../history/presentation/widgets/training_stats_row.dart';
@@ -65,6 +67,9 @@ class HomeScreen extends ConsumerWidget {
                         ),
                         // With a routine, a free workout is the secondary option.
                         FilledButton.tonalIcon(
+                          style: AppTheme.tertiaryButton(
+                            Theme.of(context).colorScheme,
+                          ),
                           icon: const Icon(Icons.fitness_center),
                           label: Text(l10n.freeWorkout),
                           onPressed: () => _openWorkout(context, ref),

@@ -31,7 +31,13 @@ class RoutineDayCard extends StatelessWidget {
 
     return Card.filled(
       margin: const EdgeInsets.only(bottom: 12),
-      color: highlighted ? scheme.primaryContainer : null,
+      // The next day stands out with a dark-blue border.
+      shape: highlighted
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: scheme.primary, width: 2),
+            )
+          : null,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
         child: Column(

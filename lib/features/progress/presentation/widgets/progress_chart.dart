@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/theme/app_colors.dart';
+
 import '../../domain/progress.dart';
 
 /// A small line chart drawn by hand with a [CustomPainter]: no chart
@@ -59,7 +61,8 @@ class ProgressChart extends StatelessWidget {
               lastDate: points.isEmpty
                   ? ''
                   : material.formatShortMonthDay(points.last.date.toLocal()),
-              lineColor: theme.colorScheme.primary,
+              // Orange = progress (palette accent); it is a line, not text.
+              lineColor: AppColors.naranja,
               gridColor: theme.colorScheme.outlineVariant,
               labelStyle: theme.textTheme.labelSmall!.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
